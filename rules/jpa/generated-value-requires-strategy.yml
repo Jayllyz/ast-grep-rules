@@ -24,6 +24,7 @@ rule:
                 field: name
                 regex: "^GeneratedValue$"
             - any:
+                # A named generator carries its own strategy.
                 - not:
                     has:
                       field: arguments
@@ -31,7 +32,7 @@ rule:
                         kind: element_value_pair
                         has:
                           field: key
-                          regex: "^strategy$"
+                          regex: "^(strategy|generator)$"
                 - has:
                     field: arguments
                     has:

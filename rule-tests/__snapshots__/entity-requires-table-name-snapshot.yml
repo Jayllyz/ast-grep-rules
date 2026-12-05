@@ -1,13 +1,7 @@
 id: entity-requires-table-name
 snapshots:
-  ? |
-    @Entity
-    @Table
-    class BareTableAnnotation {
-        @Id
-        private Long id;
-    }
-  : labels:
+  "@Entity\n@Table\nclass BareTableAnnotation {\n    @Id\n    private Long id;\n}\n":
+    labels:
     - source: |-
         @Entity
         @Table
@@ -22,7 +16,7 @@ snapshots:
       style: secondary
       start: 1
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
@@ -32,14 +26,8 @@ snapshots:
       style: secondary
       start: 0
       end: 14
-  ? |
-    @Entity
-    @Table()
-    class EmptyTableAnnotation {
-        @Id
-        private Long id;
-    }
-  : labels:
+  "@Entity\n@Table()\nclass EmptyTableAnnotation {\n    @Id\n    private Long id;\n}\n":
+    labels:
     - source: |-
         @Entity
         @Table()
@@ -54,7 +42,7 @@ snapshots:
       style: secondary
       start: 1
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
@@ -64,14 +52,8 @@ snapshots:
       style: secondary
       start: 0
       end: 16
-  ? |
-    @Entity
-    @Table(schema = "public")
-    class TableMissingName {
-        @Id
-        private Long id;
-    }
-  : labels:
+  "@Entity\n@Table(schema = \"public\")\nclass TableMissingName {\n    @Id\n    private Long id;\n}\n":
+    labels:
     - source: |-
         @Entity
         @Table(schema = "public")
@@ -86,7 +68,7 @@ snapshots:
       style: secondary
       start: 1
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
@@ -96,13 +78,8 @@ snapshots:
       style: secondary
       start: 0
       end: 33
-  ? |
-    @Entity
-    class MissingTableName {
-        @Id
-        private Long id;
-    }
-  : labels:
+  "@Entity\nclass MissingTableName {\n    @Id\n    private Long id;\n}\n":
+    labels:
     - source: |-
         @Entity
         class MissingTableName {
@@ -116,11 +93,34 @@ snapshots:
       style: secondary
       start: 1
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
+  "@Entity(name = \"Foo\")\nclass Foo {\n    @Id\n    private Long id;\n}\n":
+    labels:
+    - source: |-
+        @Entity(name = "Foo")
+        class Foo {
+            @Id
+            private Long id;
+        }
+      style: primary
+      start: 0
+      end: 64
+    - source: Entity
+      style: secondary
+      start: 1
+      end: 7
+    - source: "@Entity(name = \"Foo\")"
+      style: secondary
+      start: 0
+      end: 21
+    - source: "@Entity(name = \"Foo\")"
+      style: secondary
+      start: 0
+      end: 21

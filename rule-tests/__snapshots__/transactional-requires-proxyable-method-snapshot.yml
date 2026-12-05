@@ -1,12 +1,7 @@
 id: transactional-requires-proxyable-method
 snapshots:
-  ? |
-    class Foo {
-        @Transactional
-        @Override
-        private void bar() {}
-    }
-  : labels:
+  "class Foo {\n    @Transactional\n    @Override\n    private void bar() {}\n}\n":
+    labels:
     - source: |-
         @Transactional
             @Override
@@ -18,10 +13,14 @@ snapshots:
       style: secondary
       start: 17
       end: 30
-    - source: '@Transactional'
+    - source: "@Transactional"
       style: secondary
       start: 16
       end: 30
+    - source: private
+      style: secondary
+      start: 49
+      end: 56
     - source: |-
         @Transactional
             @Override
@@ -29,12 +28,8 @@ snapshots:
       style: secondary
       start: 16
       end: 56
-  ? |
-    class Foo {
-        @Transactional
-        private static void bar() {}
-    }
-  : labels:
+  "class Foo {\n    @Transactional\n    private static void bar() {}\n}\n":
+    labels:
     - source: |-
         @Transactional
             private static void bar() {}
@@ -45,22 +40,22 @@ snapshots:
       style: secondary
       start: 17
       end: 30
-    - source: '@Transactional'
+    - source: "@Transactional"
       style: secondary
       start: 16
       end: 30
+    - source: private
+      style: secondary
+      start: 35
+      end: 42
     - source: |-
         @Transactional
             private static
       style: secondary
       start: 16
       end: 49
-  ? |
-    class Foo {
-        @Transactional
-        private void bar() {}
-    }
-  : labels:
+  "class Foo {\n    @Transactional\n    private void bar() {}\n}\n":
+    labels:
     - source: |-
         @Transactional
             private void bar() {}
@@ -71,22 +66,22 @@ snapshots:
       style: secondary
       start: 17
       end: 30
-    - source: '@Transactional'
+    - source: "@Transactional"
       style: secondary
       start: 16
       end: 30
+    - source: private
+      style: secondary
+      start: 35
+      end: 42
     - source: |-
         @Transactional
             private
       style: secondary
       start: 16
       end: 42
-  ? |
-    class Foo {
-        @Transactional
-        public final void bar() {}
-    }
-  : labels:
+  "class Foo {\n    @Transactional\n    public final void bar() {}\n}\n":
+    labels:
     - source: |-
         @Transactional
             public final void bar() {}
@@ -97,22 +92,22 @@ snapshots:
       style: secondary
       start: 17
       end: 30
-    - source: '@Transactional'
+    - source: "@Transactional"
       style: secondary
       start: 16
       end: 30
+    - source: final
+      style: secondary
+      start: 42
+      end: 47
     - source: |-
         @Transactional
             public final
       style: secondary
       start: 16
       end: 47
-  ? |
-    class Foo {
-        @Transactional
-        public static void bar() {}
-    }
-  : labels:
+  "class Foo {\n    @Transactional\n    public static void bar() {}\n}\n":
+    labels:
     - source: |-
         @Transactional
             public static void bar() {}
@@ -123,22 +118,22 @@ snapshots:
       style: secondary
       start: 17
       end: 30
-    - source: '@Transactional'
+    - source: "@Transactional"
       style: secondary
       start: 16
       end: 30
+    - source: static
+      style: secondary
+      start: 42
+      end: 48
     - source: |-
         @Transactional
             public static
       style: secondary
       start: 16
       end: 48
-  ? |
-    class Foo {
-        @Transactional(readOnly = true)
-        private Order find() { return null; }
-    }
-  : labels:
+  "class Foo {\n    @Transactional(readOnly = true)\n    private Order find() { return null; }\n}\n":
+    labels:
     - source: |-
         @Transactional(readOnly = true)
             private Order find() { return null; }
@@ -149,22 +144,22 @@ snapshots:
       style: secondary
       start: 17
       end: 30
-    - source: '@Transactional(readOnly = true)'
+    - source: "@Transactional(readOnly = true)"
       style: secondary
       start: 16
       end: 47
+    - source: private
+      style: secondary
+      start: 52
+      end: 59
     - source: |-
         @Transactional(readOnly = true)
             private
       style: secondary
       start: 16
       end: 59
-  ? |
-    class Foo {
-        @Transactional(rollbackFor = Exception.class)
-        private void bar() throws Exception {}
-    }
-  : labels:
+  "class Foo {\n    @Transactional(rollbackFor = Exception.class)\n    private void bar() throws Exception {}\n}\n":
+    labels:
     - source: |-
         @Transactional(rollbackFor = Exception.class)
             private void bar() throws Exception {}
@@ -175,22 +170,22 @@ snapshots:
       style: secondary
       start: 17
       end: 30
-    - source: '@Transactional(rollbackFor = Exception.class)'
+    - source: "@Transactional(rollbackFor = Exception.class)"
       style: secondary
       start: 16
       end: 61
+    - source: private
+      style: secondary
+      start: 66
+      end: 73
     - source: |-
         @Transactional(rollbackFor = Exception.class)
             private
       style: secondary
       start: 16
       end: 73
-  ? |
-    class Foo {
-        @org.springframework.transaction.annotation.Transactional
-        private void bar() {}
-    }
-  : labels:
+  "class Foo {\n    @org.springframework.transaction.annotation.Transactional\n    private void bar() {}\n}\n":
+    labels:
     - source: |-
         @org.springframework.transaction.annotation.Transactional
             private void bar() {}
@@ -201,23 +196,22 @@ snapshots:
       style: secondary
       start: 17
       end: 73
-    - source: '@org.springframework.transaction.annotation.Transactional'
+    - source: "@org.springframework.transaction.annotation.Transactional"
       style: secondary
       start: 16
       end: 73
+    - source: private
+      style: secondary
+      start: 78
+      end: 85
     - source: |-
         @org.springframework.transaction.annotation.Transactional
             private
       style: secondary
       start: 16
       end: 85
-  ? |
-    class Foo {
-        private void bar() {}
-        @Transactional
-        private final void baz() {}
-    }
-  : labels:
+  "class Foo {\n    private void bar() {}\n    @Transactional\n    private final void baz() {}\n}\n":
+    labels:
     - source: |-
         @Transactional
             private final void baz() {}
@@ -228,10 +222,14 @@ snapshots:
       style: secondary
       start: 43
       end: 56
-    - source: '@Transactional'
+    - source: "@Transactional"
       style: secondary
       start: 42
       end: 56
+    - source: private
+      style: secondary
+      start: 61
+      end: 68
     - source: |-
         @Transactional
             private final

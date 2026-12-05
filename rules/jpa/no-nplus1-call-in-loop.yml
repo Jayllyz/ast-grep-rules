@@ -24,14 +24,34 @@ rule:
   all:
     - has:
         field: name
-        regex: "^(find|get|exists|count|delete|read|query|search|fetch|load)[A-Z].*$"
-    - inside:
-        any:
-          - kind: enhanced_for_statement
-          - kind: for_statement
-          - kind: while_statement
-          - kind: do_statement
-        stopBy: end
+        regex: "^(find|get|exists|count|delete|read|query|search|fetch|load)([A-Z].*)?$"
+    - any:
+        - inside:
+            kind: enhanced_for_statement
+            field: body
+            stopBy: end
+        - inside:
+            kind: for_statement
+            field: body
+            stopBy: end
+        - inside:
+            kind: while_statement
+            field: body
+            stopBy: end
+        - inside:
+            kind: do_statement
+            field: body
+            stopBy: end
+        - inside:
+            kind: lambda_expression
+            stopBy: end
+            inside:
+              kind: argument_list
+              inside:
+                kind: method_invocation
+                has:
+                  field: name
+                  regex: "^(forEach|map)$"
     - has:
         field: object
         regex: "(?i).*(repository|repo|dao)$"

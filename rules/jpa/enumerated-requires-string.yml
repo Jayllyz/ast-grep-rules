@@ -28,22 +28,22 @@ rule:
                   field: arguments
                   has:
                     any:
-                      - kind: field_access
-                        all:
-                          - has:
-                              field: object
-                              regex: "(^|\\.)EnumType$"
-                          - has:
-                              field: field
-                              regex: "^STRING$"
+                      - matches: string-type
                       - kind: element_value_pair
                         has:
                           field: value
-                          kind: field_access
-                          all:
-                            - has:
-                                field: object
-                                regex: "(^|\\.)EnumType$"
-                            - has:
-                                field: field
-                                regex: "^STRING$"
+                          matches: string-type
+utils:
+  # Bare STRING covers a static import of EnumType.STRING.
+  string-type:
+    any:
+      - kind: identifier
+        regex: "^STRING$"
+      - kind: field_access
+        all:
+          - has:
+              field: object
+              regex: "(^|\\.)EnumType$"
+          - has:
+              field: field
+              regex: "^STRING$"

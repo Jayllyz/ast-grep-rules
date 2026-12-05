@@ -19,6 +19,16 @@ valid:
     class Order {
         private Status status;
     }
+  - |
+    class Order {
+        @Enumerated(STRING)
+        private Status status;
+    }
+  - |
+    class Order {
+        @Enumerated(value = STRING)
+        private Status status;
+    }
 invalid:
   - |
     class Order {
@@ -43,5 +53,10 @@ invalid:
   - |
     class Order {
         @Enumerated(jakarta.persistence.EnumType.ORDINAL)
+        private Status status;
+    }
+  - |
+    class Order {
+        @Enumerated(ORDINAL)
         private Status status;
     }

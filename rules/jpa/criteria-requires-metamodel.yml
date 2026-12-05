@@ -17,7 +17,7 @@ message: >-
   Criteria API attribute "name" is a string, so a rename or typo only
   fails at runtime. Use the JPA static metamodel instead:
   root.get(Order_.name). (Only flags root/join/from/path-shaped receivers
-  in files that import jakarta.persistence or javax.persistence.)
+  in files that import jakarta.persistence.criteria or javax.persistence.criteria.)
 metadata:
   category: jpa
 rule:
@@ -38,4 +38,4 @@ rule:
         stopBy: end
         has:
           kind: import_declaration
-          regex: "(jakarta|javax)\\.persistence"
+          regex: "(jakarta|javax)\\.persistence\\.criteria"

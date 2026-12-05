@@ -1,12 +1,8 @@
 id: no-query-string-concatenation
 snapshots:
-  ? |
-    interface OrderRepository {
-        @Query("select o from Order o " + "where o.status = " + STATUS + " order by o.id")
-        List<Order> find();
-    }
-  : labels:
-    - source: '@Query("select o from Order o " + "where o.status = " + STATUS + " order by o.id")'
+  "interface OrderRepository {\n    @Query(\"select o from Order o \" + \"where o.status = \" + STATUS + \" order by o.id\")\n    List<Order> find();\n}\n":
+    labels:
+    - source: "@Query(\"select o from Order o \" + \"where o.status = \" + STATUS + \" order by o.id\")"
       style: primary
       start: 32
       end: 114
@@ -18,21 +14,39 @@ snapshots:
       style: secondary
       start: 88
       end: 94
-    - source: '"select o from Order o " + "where o.status = " + STATUS'
+    - source: "\"select o from Order o \" + \"where o.status = \" + STATUS"
       style: secondary
       start: 39
       end: 94
-    - source: '"select o from Order o " + "where o.status = " + STATUS'
+    - source: "\"select o from Order o \" + \"where o.status = \" + STATUS"
       style: secondary
       start: 39
       end: 94
-  ? |
-    interface OrderRepository {
-        @Query("select o from Order o where o." + FIELD + " = :value order by o." + ORDER)
-        List<Order> find(String field, String order);
-    }
-  : labels:
-    - source: '@Query("select o from Order o where o." + FIELD + " = :value order by o." + ORDER)'
+  "interface OrderRepository {\n    @Query(\"select o from Order o \" + \"where o.status = \" + status + \" order by o.id\")\n    List<Order> find();\n}\n":
+    labels:
+    - source: "@Query(\"select o from Order o \" + \"where o.status = \" + status + \" order by o.id\")"
+      style: primary
+      start: 32
+      end: 114
+    - source: Query
+      style: secondary
+      start: 33
+      end: 38
+    - source: status
+      style: secondary
+      start: 88
+      end: 94
+    - source: "\"select o from Order o \" + \"where o.status = \" + status"
+      style: secondary
+      start: 39
+      end: 94
+    - source: "\"select o from Order o \" + \"where o.status = \" + status"
+      style: secondary
+      start: 39
+      end: 94
+  "interface OrderRepository {\n    @Query(\"select o from Order o where o.\" + FIELD + \" = :value order by o.\" + ORDER)\n    List<Order> find(String field, String order);\n}\n":
+    labels:
+    - source: "@Query(\"select o from Order o where o.\" + FIELD + \" = :value order by o.\" + ORDER)"
       style: primary
       start: 32
       end: 114
@@ -44,21 +58,39 @@ snapshots:
       style: secondary
       start: 108
       end: 113
-    - source: '"select o from Order o where o." + FIELD + " = :value order by o." + ORDER'
+    - source: "\"select o from Order o where o.\" + FIELD + \" = :value order by o.\" + ORDER"
       style: secondary
       start: 39
       end: 113
-    - source: '"select o from Order o where o." + FIELD + " = :value order by o." + ORDER'
+    - source: "\"select o from Order o where o.\" + FIELD + \" = :value order by o.\" + ORDER"
       style: secondary
       start: 39
       end: 113
-  ? |
-    interface OrderRepository {
-        @Query("select o from Order o where o.status = " + STATUS)
-        List<Order> find();
-    }
-  : labels:
-    - source: '@Query("select o from Order o where o.status = " + STATUS)'
+  "interface OrderRepository {\n    @Query(\"select o from Order o where o.\" + field + \" = :value order by o.\" + order)\n    List<Order> find(String field, String order);\n}\n":
+    labels:
+    - source: "@Query(\"select o from Order o where o.\" + field + \" = :value order by o.\" + order)"
+      style: primary
+      start: 32
+      end: 114
+    - source: Query
+      style: secondary
+      start: 33
+      end: 38
+    - source: order
+      style: secondary
+      start: 108
+      end: 113
+    - source: "\"select o from Order o where o.\" + field + \" = :value order by o.\" + order"
+      style: secondary
+      start: 39
+      end: 113
+    - source: "\"select o from Order o where o.\" + field + \" = :value order by o.\" + order"
+      style: secondary
+      start: 39
+      end: 113
+  "interface OrderRepository {\n    @Query(\"select o from Order o where o.status = \" + STATUS)\n    List<Order> find();\n}\n":
+    labels:
+    - source: "@Query(\"select o from Order o where o.status = \" + STATUS)"
       style: primary
       start: 32
       end: 90
@@ -70,21 +102,39 @@ snapshots:
       style: secondary
       start: 83
       end: 89
-    - source: '"select o from Order o where o.status = " + STATUS'
+    - source: "\"select o from Order o where o.status = \" + STATUS"
       style: secondary
       start: 39
       end: 89
-    - source: '"select o from Order o where o.status = " + STATUS'
+    - source: "\"select o from Order o where o.status = \" + STATUS"
       style: secondary
       start: 39
       end: 89
-  ? |
-    interface OrderRepository {
-        @Query(value = "select * from orders where status = '" + status + "'", nativeQuery = true)
-        List<Order> find(String status);
-    }
-  : labels:
-    - source: '@Query(value = "select * from orders where status = ''" + status + "''", nativeQuery = true)'
+  "interface OrderRepository {\n    @Query(\"select o from Order o where o.status = \" + status)\n    List<Order> find();\n}\n":
+    labels:
+    - source: "@Query(\"select o from Order o where o.status = \" + status)"
+      style: primary
+      start: 32
+      end: 90
+    - source: Query
+      style: secondary
+      start: 33
+      end: 38
+    - source: status
+      style: secondary
+      start: 83
+      end: 89
+    - source: "\"select o from Order o where o.status = \" + status"
+      style: secondary
+      start: 39
+      end: 89
+    - source: "\"select o from Order o where o.status = \" + status"
+      style: secondary
+      start: 39
+      end: 89
+  "interface OrderRepository {\n    @Query(value = \"select * from orders where status = '\" + status + \"'\", nativeQuery = true)\n    List<Order> find(String status);\n}\n":
+    labels:
+    - source: "@Query(value = \"select * from orders where status = '\" + status + \"'\", nativeQuery = true)"
       style: primary
       start: 32
       end: 122
@@ -96,11 +146,11 @@ snapshots:
       style: secondary
       start: 89
       end: 95
-    - source: '"select * from orders where status = ''" + status'
+    - source: "\"select * from orders where status = '\" + status"
       style: secondary
       start: 47
       end: 95
-    - source: '"select * from orders where status = ''" + status'
+    - source: "\"select * from orders where status = '\" + status"
       style: secondary
       start: 47
       end: 95

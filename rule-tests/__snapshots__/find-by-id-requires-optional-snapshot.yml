@@ -1,10 +1,7 @@
 id: find-by-id-requires-optional
 snapshots:
-  ? |
-    interface CustomerRepository {
-        Customer findById(Long id);
-    }
-  : labels:
+  "interface CustomerRepository {\n    Customer findById(Long id);\n}\n":
+    labels:
     - source: Customer findById(Long id);
       style: primary
       start: 35
@@ -13,11 +10,8 @@ snapshots:
       style: secondary
       start: 44
       end: 52
-  ? |
-    interface CustomerRepository {
-        Customer getById(Long id);
-    }
-  : labels:
+  "interface CustomerRepository {\n    Customer getById(Long id);\n}\n":
+    labels:
     - source: Customer getById(Long id);
       style: primary
       start: 35
@@ -26,11 +20,8 @@ snapshots:
       style: secondary
       start: 44
       end: 51
-  ? |
-    interface CustomerRepository {
-        Customer queryById(Long id);
-    }
-  : labels:
+  "interface CustomerRepository {\n    Customer queryById(Long id);\n}\n":
+    labels:
     - source: Customer queryById(Long id);
       style: primary
       start: 35
@@ -39,11 +30,8 @@ snapshots:
       style: secondary
       start: 44
       end: 53
-  ? |
-    interface CustomerRepository {
-        Customer readById(Long id);
-    }
-  : labels:
+  "interface CustomerRepository {\n    Customer readById(Long id);\n}\n":
+    labels:
     - source: Customer readById(Long id);
       style: primary
       start: 35
@@ -52,11 +40,8 @@ snapshots:
       style: secondary
       start: 44
       end: 52
-  ? |
-    interface CustomerRepository {
-        Customer[] findById(Long id);
-    }
-  : labels:
+  "interface CustomerRepository {\n    Customer[] findById(Long id);\n}\n":
+    labels:
     - source: Customer[] findById(Long id);
       style: primary
       start: 35
@@ -65,11 +50,8 @@ snapshots:
       style: secondary
       start: 46
       end: 54
-  ? |
-    interface CustomerRepository {
-        List<Customer> findById(Long id);
-    }
-  : labels:
+  "interface CustomerRepository {\n    List<Customer> findById(Long id);\n}\n":
+    labels:
     - source: List<Customer> findById(Long id);
       style: primary
       start: 35

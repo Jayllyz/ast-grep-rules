@@ -21,19 +21,33 @@ message: >-
 metadata:
   category: jpa
 rule:
+  kind: binary_expression
   any:
-    - pattern: $C.$M($A) > 0
-    - pattern: $C.$M($A) != 0
-    - pattern: $C.$M($A) >= 1
-    - pattern: $C.$M() > 0
-    - pattern: $C.$M() != 0
-    - pattern: $C.$M() >= 1
-    - pattern: 0 < $C.$M($A)
-    - pattern: 0 != $C.$M($A)
-    - pattern: 1 <= $C.$M($A)
-    - pattern: 0 < $C.$M()
-    - pattern: 0 != $C.$M()
-    - pattern: 1 <= $C.$M()
+    - matches: count-gt-zero
+    - matches: count-ge-one
+utils:
+  # count(...) compared so that it asks "is there any row": > 0, != 0,
+  # == 0, >= 1, < 1, with the literal on either side and an optional L.
+  count-gt-zero:
+    any:
+      - all:
+          - has: { field: left, pattern: $C.$M($$$A) }
+          - has: { field: operator, regex: "^(>|!=|==)$" }
+          - has: { field: right, regex: "^0L?$" }
+      - all:
+          - has: { field: right, pattern: $C.$M($$$A) }
+          - has: { field: operator, regex: "^(<|!=|==)$" }
+          - has: { field: left, regex: "^0L?$" }
+  count-ge-one:
+    any:
+      - all:
+          - has: { field: left, pattern: $C.$M($$$A) }
+          - has: { field: operator, regex: "^(>=|<)$" }
+          - has: { field: right, regex: "^1L?$" }
+      - all:
+          - has: { field: right, pattern: $C.$M($$$A) }
+          - has: { field: operator, regex: "^(<=|>)$" }
+          - has: { field: left, regex: "^1L?$" }
 constraints:
   M:
     regex: "^count(By.*)?$"

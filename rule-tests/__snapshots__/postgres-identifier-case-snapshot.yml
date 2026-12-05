@@ -1,14 +1,8 @@
 id: postgres-identifier-case
 snapshots:
-  ? |
-    @Entity
-    @Table(name = "userAccounts")
-    class BadTableName {
-        @Id
-        private Long id;
-    }
-  : labels:
-    - source: '@Table(name = "userAccounts")'
+  "@Entity\n@Table(name = \"userAccounts\")\nclass BadTableName {\n    @Id\n    private Long id;\n}\n":
+    labels:
+    - source: "@Table(name = \"userAccounts\")"
       style: primary
       start: 8
       end: 37
@@ -20,7 +14,7 @@ snapshots:
       style: secondary
       start: 15
       end: 19
-    - source: '"userAccounts"'
+    - source: "\"userAccounts\""
       style: secondary
       start: 22
       end: 36
@@ -32,14 +26,9 @@ snapshots:
       style: secondary
       start: 15
       end: 36
-  ? |
-    @Entity
-    class BadColumnName {
-        @Column(name = "firstName")
-        private String firstName;
-    }
-  : labels:
-    - source: '@Column(name = "firstName")'
+  "@Entity\nclass BadColumnName {\n    @Column(name = \"firstName\")\n    private String firstName;\n}\n":
+    labels:
+    - source: "@Column(name = \"firstName\")"
       style: primary
       start: 34
       end: 61
@@ -51,7 +40,7 @@ snapshots:
       style: secondary
       start: 42
       end: 46
-    - source: '"firstName"'
+    - source: "\"firstName\""
       style: secondary
       start: 49
       end: 60
@@ -63,14 +52,9 @@ snapshots:
       style: secondary
       start: 42
       end: 60
-  ? |
-    @Entity
-    class BadColumnNameWithExtraArgs {
-        @Column(name = "firstName", nullable = false)
-        private String firstName;
-    }
-  : labels:
-    - source: '@Column(name = "firstName", nullable = false)'
+  "@Entity\nclass BadColumnNameWithExtraArgs {\n    @Column(name = \"firstName\", nullable = false)\n    private String firstName;\n}\n":
+    labels:
+    - source: "@Column(name = \"firstName\", nullable = false)"
       style: primary
       start: 47
       end: 92
@@ -82,7 +66,7 @@ snapshots:
       style: secondary
       start: 55
       end: 59
-    - source: '"firstName"'
+    - source: "\"firstName\""
       style: secondary
       start: 62
       end: 73
@@ -94,14 +78,9 @@ snapshots:
       style: secondary
       start: 55
       end: 73
-  ? |
-    @Entity
-    class BadJoinColumnName {
-        @JoinColumn(name = "accountId")
-        private Long accountId;
-    }
-  : labels:
-    - source: '@JoinColumn(name = "accountId")'
+  "@Entity\nclass BadJoinColumnName {\n    @JoinColumn(name = \"accountId\")\n    private Long accountId;\n}\n":
+    labels:
+    - source: "@JoinColumn(name = \"accountId\")"
       style: primary
       start: 38
       end: 69
@@ -113,7 +92,7 @@ snapshots:
       style: secondary
       start: 50
       end: 54
-    - source: '"accountId"'
+    - source: "\"accountId\""
       style: secondary
       start: 57
       end: 68
@@ -125,14 +104,9 @@ snapshots:
       style: secondary
       start: 50
       end: 68
-  ? |
-    @Entity
-    class BadJoinColumnNameWithExtraArgs {
-        @JoinColumn(name = "accountId", nullable = false)
-        private Long accountId;
-    }
-  : labels:
-    - source: '@JoinColumn(name = "accountId", nullable = false)'
+  "@Entity\nclass BadJoinColumnNameWithExtraArgs {\n    @JoinColumn(name = \"accountId\", nullable = false)\n    private Long accountId;\n}\n":
+    labels:
+    - source: "@JoinColumn(name = \"accountId\", nullable = false)"
       style: primary
       start: 51
       end: 100
@@ -144,7 +118,7 @@ snapshots:
       style: secondary
       start: 63
       end: 67
-    - source: '"accountId"'
+    - source: "\"accountId\""
       style: secondary
       start: 70
       end: 81

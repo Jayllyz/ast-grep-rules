@@ -1,12 +1,7 @@
 id: bigdecimal-requires-precision-scale
 snapshots:
-  ? |
-    @Entity
-    class Order {
-        @Column(name = "amount")
-        private BigDecimal amount;
-    }
-  : labels:
+  "@Entity\nclass Order {\n    @Column(name = \"amount\")\n    private BigDecimal amount;\n}\n":
+    labels:
     - source: |-
         @Column(name = "amount")
             private BigDecimal amount;
@@ -21,11 +16,11 @@ snapshots:
       style: secondary
       start: 1
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
@@ -38,13 +33,16 @@ snapshots:
       style: secondary
       start: 0
       end: 83
-  ? |
-    @Entity
-    class Order {
-        @Column(name = "amount", precision = 12)
-        private BigDecimal amount;
-    }
-  : labels:
+    - source: |-
+        {
+            @Column(name = "amount")
+            private BigDecimal amount;
+        }
+      style: secondary
+      start: 20
+      end: 83
+  "@Entity\nclass Order {\n    @Column(name = \"amount\", precision = 12)\n    private BigDecimal amount;\n}\n":
+    labels:
     - source: |-
         @Column(name = "amount", precision = 12)
             private BigDecimal amount;
@@ -59,11 +57,11 @@ snapshots:
       style: secondary
       start: 1
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
@@ -76,13 +74,16 @@ snapshots:
       style: secondary
       start: 0
       end: 99
-  ? |
-    @Entity
-    class Order {
-        @Column(name = "amount", scale = 2)
-        private BigDecimal amount;
-    }
-  : labels:
+    - source: |-
+        {
+            @Column(name = "amount", precision = 12)
+            private BigDecimal amount;
+        }
+      style: secondary
+      start: 20
+      end: 99
+  "@Entity\nclass Order {\n    @Column(name = \"amount\", scale = 2)\n    private BigDecimal amount;\n}\n":
+    labels:
     - source: |-
         @Column(name = "amount", scale = 2)
             private BigDecimal amount;
@@ -97,11 +98,11 @@ snapshots:
       style: secondary
       start: 1
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
@@ -114,12 +115,16 @@ snapshots:
       style: secondary
       start: 0
       end: 94
-  ? |
-    @Entity
-    class Order {
-        private BigDecimal amount;
-    }
-  : labels:
+    - source: |-
+        {
+            @Column(name = "amount", scale = 2)
+            private BigDecimal amount;
+        }
+      style: secondary
+      start: 20
+      end: 94
+  "@Entity\nclass Order {\n    private BigDecimal amount;\n}\n":
+    labels:
     - source: private BigDecimal amount;
       style: primary
       start: 26
@@ -132,11 +137,11 @@ snapshots:
       style: secondary
       start: 1
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
@@ -148,12 +153,15 @@ snapshots:
       style: secondary
       start: 0
       end: 54
-  ? |
-    class Order {
-        @Column(name = "amount")
-        private BigDecimal amount;
-    }
-  : labels:
+    - source: |-
+        {
+            private BigDecimal amount;
+        }
+      style: secondary
+      start: 20
+      end: 54
+  "class Order {\n    @Column(name = \"amount\")\n    private BigDecimal amount;\n}\n":
+    labels:
     - source: |-
         @Column(name = "amount")
             private BigDecimal amount;
@@ -164,12 +172,8 @@ snapshots:
       style: secondary
       start: 55
       end: 65
-  ? |
-    class Order {
-        @Column(name = "amount", precision = 12)
-        private BigDecimal amount;
-    }
-  : labels:
+  "class Order {\n    @Column(name = \"amount\", precision = 12)\n    private BigDecimal amount;\n}\n":
+    labels:
     - source: |-
         @Column(name = "amount", precision = 12)
             private BigDecimal amount;
@@ -180,12 +184,8 @@ snapshots:
       style: secondary
       start: 71
       end: 81
-  ? |
-    class Order {
-        @Column(name = "amount", scale = 2)
-        private BigDecimal amount;
-    }
-  : labels:
+  "class Order {\n    @Column(name = \"amount\", scale = 2)\n    private BigDecimal amount;\n}\n":
+    labels:
     - source: |-
         @Column(name = "amount", scale = 2)
             private BigDecimal amount;
@@ -196,11 +196,8 @@ snapshots:
       style: secondary
       start: 66
       end: 76
-  ? |
-    class Order {
-        private BigDecimal amount;
-    }
-  : labels:
+  "class Order {\n    private BigDecimal amount;\n}\n":
+    labels:
     - source: private BigDecimal amount;
       style: primary
       start: 18

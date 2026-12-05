@@ -16,6 +16,18 @@ valid:
         @JoinColumn(name = "customer_id")
         private Customer customer;
     }
+  - |
+    class Customer {
+        @OneToMany
+        @JoinColumn(name = "customer_id")
+        private List<Order> orders;
+    }
+  - |
+    class Customer {
+        @OneToMany
+        @JoinTable(name = "customer_orders")
+        private List<Order> orders;
+    }
 invalid:
   - |
     class Customer {

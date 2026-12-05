@@ -29,10 +29,20 @@ valid:
         @Query(value = "select * from logs " + "where id = ?1", nativeQuery = true)
         Log find(Long id);
     }
+  - |
+    interface R {
+        @Query("select u from U u where u.t = " + Const.X)
+        List<U> a();
+    }
+  - |
+    interface R {
+        @Query(value = "select * from " + TABLE + " where x = ?1", nativeQuery = true)
+        List<U> b(String x);
+    }
 invalid:
   - |
     interface OrderRepository {
-        @Query("select o from Order o where o.status = " + STATUS)
+        @Query("select o from Order o where o.status = " + status)
         List<Order> find();
     }
   - |
@@ -42,11 +52,11 @@ invalid:
     }
   - |
     interface OrderRepository {
-        @Query("select o from Order o where o." + FIELD + " = :value order by o." + ORDER)
+        @Query("select o from Order o where o." + field + " = :value order by o." + order)
         List<Order> find(String field, String order);
     }
   - |
     interface OrderRepository {
-        @Query("select o from Order o " + "where o.status = " + STATUS + " order by o.id")
+        @Query("select o from Order o " + "where o.status = " + status + " order by o.id")
         List<Order> find();
     }

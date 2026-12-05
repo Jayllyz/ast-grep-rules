@@ -20,6 +20,27 @@ valid:
             return repo.findAll();
         }
     }
+  - |
+    class Foo {
+        @Transactional
+        public User findOrCreate(String n) { return null; }
+    }
+  - |
+    class Foo {
+        @Transactional
+        public User getAndSave(String n) { return null; }
+    }
+  - |
+    class Foo {
+        @Transactional
+        public User loadOrUpdate(String n) { return null; }
+    }
+  - |
+    import jakarta.transaction.Transactional;
+    class Foo {
+        @Transactional
+        public User findUser(String n) { return null; }
+    }
 invalid:
   - |
     class CustomerService {

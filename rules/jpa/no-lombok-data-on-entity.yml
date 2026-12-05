@@ -15,7 +15,9 @@ rule:
     - has:
         kind: modifiers
         has:
-          kind: marker_annotation
+          any:
+            - kind: marker_annotation
+            - kind: annotation
           has:
             field: name
             regex: "^Entity$"

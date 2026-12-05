@@ -22,14 +22,21 @@ rule:
 utils:
   # Literal-only concatenation is a compile-time constant, so only flag
   # a binary_expression with an operand that is not a literal or a nested
-  # concatenation (nested ones are checked on their own).
+  # concatenation (nested ones are checked on their own). Annotation values
+  # must be constants, so UPPER_SNAKE names (static final fields) are safe.
   runtime-concat:
     kind: binary_expression
     has:
       any:
         - kind: identifier
+          not:
+            regex: "^[A-Z][A-Z0-9_]*$"
         - kind: method_invocation
         - kind: field_access
+          not:
+            has:
+              field: field
+              regex: "^[A-Z][A-Z0-9_]*$"
         - kind: parenthesized_expression
         - kind: array_access
         - kind: ternary_expression

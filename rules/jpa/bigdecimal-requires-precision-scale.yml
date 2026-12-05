@@ -32,17 +32,45 @@ rule:
           kind: modifiers
           regex: "\\bstatic\\b"
     - inside:
-        kind: class_declaration
-        stopBy: end
+        # Only the immediate enclosing class counts, so nested DTOs are skipped.
+        kind: class_body
+        inside:
+          kind: class_declaration
+          has:
+            kind: modifiers
+            has:
+              any:
+                - kind: marker_annotation
+                - kind: annotation
+              has:
+                field: name
+                regex: "^(Entity|MappedSuperclass|Embeddable)$"
+    # Not persisted by Hibernate, or its column is fully defined elsewhere.
+    - not:
         has:
           kind: modifiers
           has:
             any:
               - kind: marker_annotation
+                has:
+                  field: name
+                  regex: "^(Transient|Formula)$"
               - kind: annotation
-            has:
-              field: name
-              regex: "^(Entity|MappedSuperclass|Embeddable)$"
+                has:
+                  field: name
+                  regex: "^Formula$"
+              - kind: annotation
+                all:
+                  - has:
+                      field: name
+                      regex: "^Column$"
+                  - has:
+                      field: arguments
+                      has:
+                        kind: element_value_pair
+                        has:
+                          field: key
+                          regex: "^columnDefinition$"
     - not:
         has:
           kind: modifiers

@@ -1,57 +1,164 @@
 id: prefer-exists-over-count
 snapshots:
-  ? |
-    class Foo {
-        boolean bar(OrderRepository repo) {
-            return 1 <= repo.countByActiveTrue();
-        }
-    }
-  : labels:
+  "class Foo {\n    boolean bar(OrderRepository repo) {\n        return 1 <= repo.countByActiveTrue();\n    }\n}\n":
+    labels:
     - source: 1 <= repo.countByActiveTrue()
       style: primary
       start: 67
       end: 96
-  ? |
-    class Foo {
-        boolean bar(OrderRepository repo) {
-            return repo.count() > 0;
-        }
-    }
-  : labels:
+    - source: repo.countByActiveTrue()
+      style: secondary
+      start: 72
+      end: 96
+    - source: <=
+      style: secondary
+      start: 69
+      end: 71
+    - source: "1"
+      style: secondary
+      start: 67
+      end: 68
+  "class Foo {\n    boolean bar(OrderRepository repo) {\n        return repo.count() > 0;\n    }\n}\n":
+    labels:
     - source: repo.count() > 0
       style: primary
       start: 67
       end: 83
-  ? |
-    class Foo {
-        boolean bar(OrderRepository repo) {
-            return repo.count() >= 1;
-        }
-    }
-  : labels:
+    - source: repo.count()
+      style: secondary
+      start: 67
+      end: 79
+    - source: ">"
+      style: secondary
+      start: 80
+      end: 81
+    - source: "0"
+      style: secondary
+      start: 82
+      end: 83
+  "class Foo {\n    boolean bar(OrderRepository repo) {\n        return repo.count() >= 1;\n    }\n}\n":
+    labels:
     - source: repo.count() >= 1
       style: primary
       start: 67
       end: 84
-  ? |
-    class Foo {
-        boolean bar(OrderRepository repo, String status) {
-            return 0 < repo.count(status);
-        }
-    }
-  : labels:
+    - source: repo.count()
+      style: secondary
+      start: 67
+      end: 79
+    - source: ">="
+      style: secondary
+      start: 80
+      end: 82
+    - source: "1"
+      style: secondary
+      start: 83
+      end: 84
+  "class Foo {\n    boolean bar(OrderRepository repo, String a) {\n        return repo.countByX(a) < 1;\n    }\n}\n":
+    labels:
+    - source: repo.countByX(a) < 1
+      style: primary
+      start: 77
+      end: 97
+    - source: repo.countByX(a)
+      style: secondary
+      start: 77
+      end: 93
+    - source: <
+      style: secondary
+      start: 94
+      end: 95
+    - source: "1"
+      style: secondary
+      start: 96
+      end: 97
+  "class Foo {\n    boolean bar(OrderRepository repo, String a) {\n        return repo.countByX(a) == 0;\n    }\n}\n":
+    labels:
+    - source: repo.countByX(a) == 0
+      style: primary
+      start: 77
+      end: 98
+    - source: repo.countByX(a)
+      style: secondary
+      start: 77
+      end: 93
+    - source: ==
+      style: secondary
+      start: 94
+      end: 96
+    - source: "0"
+      style: secondary
+      start: 97
+      end: 98
+  "class Foo {\n    boolean bar(OrderRepository repo, String a) {\n        return repo.countByX(a) > 0L;\n    }\n}\n":
+    labels:
+    - source: repo.countByX(a) > 0L
+      style: primary
+      start: 77
+      end: 98
+    - source: repo.countByX(a)
+      style: secondary
+      start: 77
+      end: 93
+    - source: ">"
+      style: secondary
+      start: 94
+      end: 95
+    - source: 0L
+      style: secondary
+      start: 96
+      end: 98
+  "class Foo {\n    boolean bar(OrderRepository repo, String a, String b) {\n        return repo.countByXAndY(a, b) > 0;\n    }\n}\n":
+    labels:
+    - source: repo.countByXAndY(a, b) > 0
+      style: primary
+      start: 87
+      end: 114
+    - source: repo.countByXAndY(a, b)
+      style: secondary
+      start: 87
+      end: 110
+    - source: ">"
+      style: secondary
+      start: 111
+      end: 112
+    - source: "0"
+      style: secondary
+      start: 113
+      end: 114
+  "class Foo {\n    boolean bar(OrderRepository repo, String status) {\n        return 0 < repo.count(status);\n    }\n}\n":
+    labels:
     - source: 0 < repo.count(status)
       style: primary
       start: 82
       end: 104
-  ? |
-    class Foo {
-        boolean bar(OrderRepository repo, String status) {
-            return repo.countByStatus(status) != 0;
-        }
-    }
-  : labels:
+    - source: repo.count(status)
+      style: secondary
+      start: 86
+      end: 104
+    - source: <
+      style: secondary
+      start: 84
+      end: 85
+    - source: "0"
+      style: secondary
+      start: 82
+      end: 83
+  "class Foo {\n    boolean bar(OrderRepository repo, String status) {\n        return repo.countByStatus(status) != 0;\n    }\n}\n":
+    labels:
     - source: repo.countByStatus(status) != 0
       style: primary
       start: 82
+      end: 113
+    - source: repo.countByStatus(status)
+      style: secondary
+      start: 82
+      end: 108
+    - source: "!="
+      style: secondary
+      start: 109
+      end: 111
+    - source: "0"
+      style: secondary
+      start: 112
       end: 113

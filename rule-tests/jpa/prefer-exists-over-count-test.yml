@@ -24,6 +24,12 @@ valid:
             return consumer.count() > 0;
         }
     }
+  - |
+    class Foo {
+        boolean bar(OrderRepository repo) {
+            return repo.count() > 1;
+        }
+    }
 invalid:
   - |
     class Foo {
@@ -53,5 +59,29 @@ invalid:
     class Foo {
         boolean bar(OrderRepository repo) {
             return 1 <= repo.countByActiveTrue();
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(OrderRepository repo, String a) {
+            return repo.countByX(a) > 0L;
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(OrderRepository repo, String a, String b) {
+            return repo.countByXAndY(a, b) > 0;
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(OrderRepository repo, String a) {
+            return repo.countByX(a) < 1;
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(OrderRepository repo, String a) {
+            return repo.countByX(a) == 0;
         }
     }

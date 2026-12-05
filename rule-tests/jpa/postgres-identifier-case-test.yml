@@ -23,6 +23,9 @@ valid:
         @JoinColumn(name = "account_id", nullable = false)
         private Long accountId;
     }
+  - |
+    @Table(name = "\"UserData\"")
+    class Foo {}
 invalid:
   - |
     @Entity

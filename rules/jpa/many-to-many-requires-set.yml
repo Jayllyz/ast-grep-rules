@@ -23,4 +23,15 @@ rule:
                 regex: "^ManyToMany$"
     - has:
         field: type
-        regex: "^(List|Collection|ArrayList|LinkedList)(<.*)?$"
+        regex: '^(java\.util\.)?(List|Collection|ArrayList|LinkedList)(<.*)?$'
+    # @OrderColumn needs a List to keep its ordering.
+    - not:
+        has:
+          kind: modifiers
+          has:
+            any:
+              - kind: marker_annotation
+              - kind: annotation
+            has:
+              field: name
+              regex: "^OrderColumn$"

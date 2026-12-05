@@ -21,13 +21,17 @@ message: >-
 metadata:
   category: jpa
 rule:
-  any:
-    - pattern: $R.findAll($$$A).size()
-    - pattern: $R.findAll($$$A).isEmpty()
-    - pattern: $R.findAll($$$A).stream().count()
-    - pattern: $R.findAll($$$A).stream().filter($$$B)
-    - pattern: $R.findAll($$$A).stream().anyMatch($$$B)
-    - pattern: $R.findAll($$$A).stream().noneMatch($$$B)
+  all:
+    - any:
+        - pattern: $R.findAll($$$A).size()
+        - pattern: $R.findAll($$$A).isEmpty()
+        - pattern: $R.findAll($$$A).stream().count()
+        - pattern: $R.findAll($$$A).stream().filter($$$B)
+        - pattern: $R.findAll($$$A).stream().anyMatch($$$B)
+        - pattern: $R.findAll($$$A).stream().noneMatch($$$B)
+    # A paged findAll does not load every row.
+    - not:
+        regex: '(?i)findAll\([^)]*(pageable|PageRequest)'
 constraints:
   R:
     regex: "(?i).*(repository|repo|dao)$"

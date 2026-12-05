@@ -34,6 +34,12 @@ valid:
         @ManyToMany
         private SortedSet<Role> roles;
     }
+  - |
+    class Foo {
+        @ManyToMany
+        @OrderColumn
+        private List<Role> roles;
+    }
 invalid:
   - |
     class Foo {
@@ -70,4 +76,9 @@ invalid:
     class Foo {
         @ManyToMany
         List<Role> roles;
+    }
+  - |
+    class Foo {
+        @ManyToMany
+        private java.util.List<Role> roles;
     }

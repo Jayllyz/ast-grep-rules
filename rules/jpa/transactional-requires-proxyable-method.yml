@@ -35,4 +35,6 @@ rule:
               has:
                 field: name
                 regex: "(^|\\.)Transactional$"
-      - regex: "(^|\\s)(private|static|final)(\\s|$)"
+      # Match keyword tokens only: annotation text may contain "final".
+      - has:
+          regex: "^(private|static|final)$"

@@ -44,3 +44,8 @@ invalid:
     @Data(staticConstructor = "of")
     class Order {
     }
+  - |
+    @Entity(name = "Foo")
+    @Data
+    class Foo {
+    }

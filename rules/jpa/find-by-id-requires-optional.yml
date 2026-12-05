@@ -22,6 +22,4 @@ rule:
         has:
           field: type
           kind: generic_type
-          has:
-            kind: type_identifier
-            regex: "^Optional$"
+          regex: '^([a-z]\w*\.)*(Optional|Mono|Uni|CompletableFuture)<'

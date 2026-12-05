@@ -60,6 +60,18 @@ valid:
             return orders.stream().anyMatch(Order::isOpen);
         }
     }
+  - |
+    class Foo {
+        boolean bar(OrderRepository repo, Pageable pageable) {
+            return repo.findAll(pageable).isEmpty();
+        }
+    }
+  - |
+    class Foo {
+        int bar(OrderRepository repo) {
+            return repo.findAll(PageRequest.of(0, 10)).getContent().size();
+        }
+    }
 invalid:
   - |
     class Foo {

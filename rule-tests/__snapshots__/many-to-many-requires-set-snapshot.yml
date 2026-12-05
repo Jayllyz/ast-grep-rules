@@ -1,12 +1,7 @@
 id: many-to-many-requires-set
 snapshots:
-  ? |
-    class Foo {
-        @ManyToMany
-        @JoinTable(name = "user_role")
-        private List<Role> roles;
-    }
-  : labels:
+  "class Foo {\n    @ManyToMany\n    @JoinTable(name = \"user_role\")\n    private List<Role> roles;\n}\n":
+    labels:
     - source: |-
         @ManyToMany
             @JoinTable(name = "user_role")
@@ -18,7 +13,7 @@ snapshots:
       style: secondary
       start: 17
       end: 27
-    - source: '@ManyToMany'
+    - source: "@ManyToMany"
       style: secondary
       start: 16
       end: 27
@@ -33,12 +28,8 @@ snapshots:
       style: secondary
       start: 75
       end: 85
-  ? |
-    class Foo {
-        @ManyToMany
-        List<Role> roles;
-    }
-  : labels:
+  "class Foo {\n    @ManyToMany\n    List<Role> roles;\n}\n":
+    labels:
     - source: |-
         @ManyToMany
             List<Role> roles;
@@ -49,11 +40,11 @@ snapshots:
       style: secondary
       start: 17
       end: 27
-    - source: '@ManyToMany'
+    - source: "@ManyToMany"
       style: secondary
       start: 16
       end: 27
-    - source: '@ManyToMany'
+    - source: "@ManyToMany"
       style: secondary
       start: 16
       end: 27
@@ -61,12 +52,8 @@ snapshots:
       style: secondary
       start: 32
       end: 42
-  ? |
-    class Foo {
-        @ManyToMany
-        private ArrayList<Role> roles;
-    }
-  : labels:
+  "class Foo {\n    @ManyToMany\n    private ArrayList<Role> roles;\n}\n":
+    labels:
     - source: |-
         @ManyToMany
             private ArrayList<Role> roles;
@@ -77,7 +64,7 @@ snapshots:
       style: secondary
       start: 17
       end: 27
-    - source: '@ManyToMany'
+    - source: "@ManyToMany"
       style: secondary
       start: 16
       end: 27
@@ -91,12 +78,8 @@ snapshots:
       style: secondary
       start: 40
       end: 55
-  ? |
-    class Foo {
-        @ManyToMany
-        private List<Role> roles;
-    }
-  : labels:
+  "class Foo {\n    @ManyToMany\n    private List<Role> roles;\n}\n":
+    labels:
     - source: |-
         @ManyToMany
             private List<Role> roles;
@@ -107,7 +90,7 @@ snapshots:
       style: secondary
       start: 17
       end: 27
-    - source: '@ManyToMany'
+    - source: "@ManyToMany"
       style: secondary
       start: 16
       end: 27
@@ -121,12 +104,34 @@ snapshots:
       style: secondary
       start: 40
       end: 50
-  ? |
-    class Foo {
-        @ManyToMany(cascade = CascadeType.PERSIST)
-        protected List<Role> roles;
-    }
-  : labels:
+  "class Foo {\n    @ManyToMany\n    private java.util.List<Role> roles;\n}\n":
+    labels:
+    - source: |-
+        @ManyToMany
+            private java.util.List<Role> roles;
+      style: primary
+      start: 16
+      end: 67
+    - source: ManyToMany
+      style: secondary
+      start: 17
+      end: 27
+    - source: "@ManyToMany"
+      style: secondary
+      start: 16
+      end: 27
+    - source: |-
+        @ManyToMany
+            private
+      style: secondary
+      start: 16
+      end: 39
+    - source: java.util.List<Role>
+      style: secondary
+      start: 40
+      end: 60
+  "class Foo {\n    @ManyToMany(cascade = CascadeType.PERSIST)\n    protected List<Role> roles;\n}\n":
+    labels:
     - source: |-
         @ManyToMany(cascade = CascadeType.PERSIST)
             protected List<Role> roles;
@@ -137,7 +142,7 @@ snapshots:
       style: secondary
       start: 17
       end: 27
-    - source: '@ManyToMany(cascade = CascadeType.PERSIST)'
+    - source: "@ManyToMany(cascade = CascadeType.PERSIST)"
       style: secondary
       start: 16
       end: 58
@@ -151,12 +156,8 @@ snapshots:
       style: secondary
       start: 73
       end: 83
-  ? |
-    class Foo {
-        @ManyToMany(fetch = FetchType.LAZY)
-        private List<Role> roles = new ArrayList<>();
-    }
-  : labels:
+  "class Foo {\n    @ManyToMany(fetch = FetchType.LAZY)\n    private List<Role> roles = new ArrayList<>();\n}\n":
+    labels:
     - source: |-
         @ManyToMany(fetch = FetchType.LAZY)
             private List<Role> roles = new ArrayList<>();
@@ -167,7 +168,7 @@ snapshots:
       style: secondary
       start: 17
       end: 27
-    - source: '@ManyToMany(fetch = FetchType.LAZY)'
+    - source: "@ManyToMany(fetch = FetchType.LAZY)"
       style: secondary
       start: 16
       end: 51
@@ -181,12 +182,8 @@ snapshots:
       style: secondary
       start: 64
       end: 74
-  ? |
-    class Foo {
-        @ManyToMany(mappedBy = "roles")
-        private Collection<User> users;
-    }
-  : labels:
+  "class Foo {\n    @ManyToMany(mappedBy = \"roles\")\n    private Collection<User> users;\n}\n":
+    labels:
     - source: |-
         @ManyToMany(mappedBy = "roles")
             private Collection<User> users;
@@ -197,7 +194,7 @@ snapshots:
       style: secondary
       start: 17
       end: 27
-    - source: '@ManyToMany(mappedBy = "roles")'
+    - source: "@ManyToMany(mappedBy = \"roles\")"
       style: secondary
       start: 16
       end: 47
