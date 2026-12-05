@@ -44,6 +44,18 @@ valid:
                 + "it should not run with this profile");
         }
     }
+  - |
+    class Foo {
+        void bar(List<Item> items) {
+            log.warn("items: {}", items.stream().map(i -> i.getName() + ": " + i.getValue()).toList());
+        }
+    }
+  - |
+    class Foo {
+        void bar(String trigger, boolean all, List<String> p) {
+            log.info("[{}] update {}", trigger, all ? "all" : "params: " + String.join(", ", p));
+        }
+    }
 invalid:
   - |
     class Foo {

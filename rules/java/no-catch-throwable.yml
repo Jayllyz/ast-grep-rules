@@ -31,3 +31,17 @@ rule:
         has:
           field: name
           regex: "(?i)^(expected|ignored|ignore|ok|tolerated)$"
+    - has:
+        field: name
+        pattern: $NAME
+    - not:
+        inside:
+          kind: catch_clause
+          has:
+            field: body
+            all:
+              - has:
+                  pattern: throw $NAME;
+              - not:
+                  has:
+                    nthChild: 2

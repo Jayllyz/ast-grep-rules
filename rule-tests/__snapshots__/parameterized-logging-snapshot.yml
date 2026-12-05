@@ -1,17 +1,12 @@
 id: parameterized-logging
 snapshots:
-  ? |
-    class Foo {
-        void bar(Exception ex) {
-            log.error("failed: " + ex.getMessage(), ex);
-        }
-    }
-  : labels:
-    - source: 'log.error("failed: " + ex.getMessage(), ex)'
+  "class Foo {\n    void bar(Exception ex) {\n        log.error(\"failed: \" + ex.getMessage(), ex);\n    }\n}\n":
+    labels:
+    - source: "log.error(\"failed: \" + ex.getMessage(), ex)"
       style: primary
       start: 49
       end: 92
-    - source: '"failed: "'
+    - source: "\"failed: \""
       style: secondary
       start: 59
       end: 69
@@ -19,26 +14,21 @@ snapshots:
       style: secondary
       start: 72
       end: 74
-    - source: '"failed: " + ex.getMessage()'
+    - source: "\"failed: \" + ex.getMessage()"
       style: secondary
       start: 59
       end: 87
-    - source: '"failed: " + ex.getMessage()'
+    - source: "\"failed: \" + ex.getMessage()"
       style: secondary
       start: 59
       end: 87
-  ? |
-    class Foo {
-        void bar(String value) {
-            log.debug("value=" + value);
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(String value) {\n        log.debug(\"value=\" + value);\n    }\n}\n":
+    labels:
     - source: log.debug("value=" + value)
       style: primary
       start: 49
       end: 76
-    - source: '"value="'
+    - source: "\"value=\""
       style: secondary
       start: 59
       end: 67
@@ -46,26 +36,21 @@ snapshots:
       style: secondary
       start: 70
       end: 75
-    - source: '"value=" + value'
+    - source: "\"value=\" + value"
       style: secondary
       start: 59
       end: 75
-    - source: '"value=" + value'
+    - source: "\"value=\" + value"
       style: secondary
       start: 59
       end: 75
-  ? |
-    class Foo {
-        void bar(int count) {
-            logger.info("count=" + count);
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(int count) {\n        logger.info(\"count=\" + count);\n    }\n}\n":
+    labels:
     - source: logger.info("count=" + count)
       style: primary
       start: 46
       end: 75
-    - source: '"count="'
+    - source: "\"count=\""
       style: secondary
       start: 58
       end: 66
@@ -73,26 +58,21 @@ snapshots:
       style: secondary
       start: 69
       end: 74
-    - source: '"count=" + count'
+    - source: "\"count=\" + count"
       style: secondary
       start: 58
       end: 74
-    - source: '"count=" + count'
+    - source: "\"count=\" + count"
       style: secondary
       start: 58
       end: 74
-  ? |
-    class Foo {
-        void bar(int x, int y) {
-            log.warn("x=" + x + " y=" + y);
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(int x, int y) {\n        log.warn(\"x=\" + x + \" y=\" + y);\n    }\n}\n":
+    labels:
     - source: log.warn("x=" + x + " y=" + y)
       style: primary
       start: 49
       end: 79
-    - source: '"x="'
+    - source: "\"x=\""
       style: secondary
       start: 58
       end: 62
@@ -100,26 +80,21 @@ snapshots:
       style: secondary
       start: 65
       end: 66
-    - source: '"x=" + x + " y=" + y'
+    - source: "\"x=\" + x + \" y=\" + y"
       style: secondary
       start: 58
       end: 78
-    - source: '"x=" + x + " y=" + y'
+    - source: "\"x=\" + x + \" y=\" + y"
       style: secondary
       start: 58
       end: 78
-  ? |
-    class Foo {
-        void bar(long id) {
-            LOG.trace("id=" + id);
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(long id) {\n        LOG.trace(\"id=\" + id);\n    }\n}\n":
+    labels:
     - source: LOG.trace("id=" + id)
       style: primary
       start: 44
       end: 65
-    - source: '"id="'
+    - source: "\"id=\""
       style: secondary
       start: 54
       end: 59
@@ -127,11 +102,11 @@ snapshots:
       style: secondary
       start: 62
       end: 64
-    - source: '"id=" + id'
+    - source: "\"id=\" + id"
       style: secondary
       start: 54
       end: 64
-    - source: '"id=" + id'
+    - source: "\"id=\" + id"
       style: secondary
       start: 54
       end: 64

@@ -37,5 +37,3 @@ rule:
             - has:
                 kind: array_access
                 stopBy: end
-      stopBy: end
-    stopBy: end

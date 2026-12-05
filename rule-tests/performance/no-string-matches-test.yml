@@ -36,6 +36,18 @@ valid:
             return s.replaceAll(regex, "");
         }
     }
+  - |
+    class Foo {
+        String bar(String ip) {
+            return ip.split(",")[0];
+        }
+    }
+  - |
+    class Foo {
+        String[] bar(String s) {
+            return s.split("\\.");
+        }
+    }
 invalid:
   - |
     class Foo {
@@ -58,6 +70,6 @@ invalid:
   - |
     class Foo {
         String[] bar(String s) {
-            return s.split(",");
+            return s.split(",\\s*");
         }
     }

@@ -39,6 +39,16 @@ valid:
             }
         }
     }
+  - |
+    class Foo {
+        void bar() {
+            try {
+                compute();
+            } catch (RuntimeException | Error e) {
+                throw e;
+            }
+        }
+    }
 invalid:
   - |
     class Foo {
