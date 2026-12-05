@@ -1,0 +1,94 @@
+id: no-containskey-then-get
+valid:
+  - |
+    class Foo {
+        Object bar(Map<String, Object> m, Map<String, Object> other, String k, String j) {
+            Object v = m.get(k);
+            if (v != null) {
+                use(v);
+            }
+            return null;
+        }
+    }
+  - |
+    class Foo {
+        Object bar(Map<String, Object> m, Map<String, Object> other, String k, String j) {
+            m.computeIfAbsent(k, x -> new Object());
+            return null;
+        }
+    }
+  - |
+    class Foo {
+        Object bar(Map<String, Object> m, Map<String, Object> other, String k, String j) {
+            if (m.containsKey(k)) {
+                use(other.get(k));
+            }
+            return null;
+        }
+    }
+  - |
+    class Foo {
+        Object bar(Map<String, Object> m, Map<String, Object> other, String k, String j) {
+            if (m.containsKey(k)) {
+                use(m.get(j));
+            }
+            return null;
+        }
+    }
+  - |
+    class Foo {
+        Object bar(Map<String, Object> m, Map<String, Object> other, String k, String j) {
+            if (m.containsKey(k)) {
+                throw new IllegalStateException(k);
+            }
+            return null;
+        }
+    }
+  - |
+    class Foo {
+        Object bar(Map<String, Object> m, Map<String, Object> other, String k, String j) {
+            return m.getOrDefault(k, "x");
+            return null;
+        }
+    }
+invalid:
+  - |
+    class Foo {
+        Object bar(Map<String, Object> m, Map<String, Object> other, String k, String j) {
+            if (m.containsKey(k)) {
+                return m.get(k);
+            }
+            return null;
+        }
+    }
+  - |
+    class Foo {
+        Object bar(Map<String, Object> m, Map<String, Object> other, String k, String j) {
+            if (!m.containsKey(k)) {
+                m.put(k, new Object());
+            }
+            return null;
+        }
+    }
+  - |
+    class Foo {
+        Object bar(Map<String, Object> m, Map<String, Object> other, String k, String j) {
+            if (m.containsKey(k)) {
+                return m.get(k);
+            } else {
+                Object v = new Object();
+                m.put(k, v);
+                return v;
+            }
+            return null;
+        }
+    }
+  - |
+    class Foo {
+        Object bar(Map<String, Object> m, Map<String, Object> other, String k, String j) {
+            if (this.m.containsKey(k) && this.m.get(k) != null) {
+                use(this.m.get(k));
+            }
+            return null;
+        }
+    }

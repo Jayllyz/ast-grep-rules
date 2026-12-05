@@ -1,0 +1,74 @@
+id: no-containskey-then-get
+snapshots:
+  "class Foo {\n    Object bar(Map<String, Object> m, Map<String, Object> other, String k, String j) {\n        if (!m.containsKey(k)) {\n            m.put(k, new Object());\n        }\n        return null;\n    }\n}\n":
+    labels:
+    - source: |-
+        if (!m.containsKey(k)) {
+                    m.put(k, new Object());
+                }
+      style: primary
+      start: 107
+      end: 177
+    - source: m.containsKey(k)
+      style: secondary
+      start: 112
+      end: 128
+    - source: m.put(k, new Object())
+      style: secondary
+      start: 144
+      end: 166
+  "class Foo {\n    Object bar(Map<String, Object> m, Map<String, Object> other, String k, String j) {\n        if (m.containsKey(k)) {\n            return m.get(k);\n        }\n        return null;\n    }\n}\n":
+    labels:
+    - source: |-
+        if (m.containsKey(k)) {
+                    return m.get(k);
+                }
+      style: primary
+      start: 107
+      end: 169
+    - source: m.containsKey(k)
+      style: secondary
+      start: 111
+      end: 127
+    - source: m.get(k)
+      style: secondary
+      start: 150
+      end: 158
+  "class Foo {\n    Object bar(Map<String, Object> m, Map<String, Object> other, String k, String j) {\n        if (m.containsKey(k)) {\n            return m.get(k);\n        } else {\n            Object v = new Object();\n            m.put(k, v);\n            return v;\n        }\n        return null;\n    }\n}\n":
+    labels:
+    - source: |-
+        if (m.containsKey(k)) {
+                    return m.get(k);
+                } else {
+                    Object v = new Object();
+                    m.put(k, v);
+                    return v;
+                }
+      style: primary
+      start: 107
+      end: 270
+    - source: m.containsKey(k)
+      style: secondary
+      start: 111
+      end: 127
+    - source: m.get(k)
+      style: secondary
+      start: 150
+      end: 158
+  "class Foo {\n    Object bar(Map<String, Object> m, Map<String, Object> other, String k, String j) {\n        if (this.m.containsKey(k) && this.m.get(k) != null) {\n            use(this.m.get(k));\n        }\n        return null;\n    }\n}\n":
+    labels:
+    - source: |-
+        if (this.m.containsKey(k) && this.m.get(k) != null) {
+                    use(this.m.get(k));
+                }
+      style: primary
+      start: 107
+      end: 202
+    - source: this.m.containsKey(k)
+      style: secondary
+      start: 111
+      end: 132
+    - source: this.m.get(k)
+      style: secondary
+      start: 177
+      end: 190
