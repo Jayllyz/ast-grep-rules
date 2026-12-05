@@ -1,61 +1,81 @@
 id: no-java-deserialization
 snapshots:
-  ? |
-    class Foo extends ObjectInputStream {
-        Object bar() throws Exception {
-            return readObject();
-        }
-    }
-  : labels:
+  "class Foo extends ObjectInputStream {\n    Object bar() throws Exception {\n        return readObject();\n    }\n}\n":
+    labels:
     - source: readObject()
       style: primary
       start: 89
       end: 101
-  ? |
-    class Foo {
-        Object bar(InputStream in) throws Exception {
-            ObjectInputStream ois = new ObjectInputStream(in);
-            return ois.readObject();
+    - source: |
+        class Foo extends ObjectInputStream {
+            Object bar() throws Exception {
+                return readObject();
+            }
         }
-    }
-  : labels:
+      style: secondary
+      start: 0
+      end: 111
+  "class Foo {\n    Object bar(InputStream in) throws Exception {\n        ObjectInputStream ois = new ObjectInputStream(in);\n        return ois.readObject();\n    }\n}\n":
+    labels:
     - source: ois.readObject()
       style: primary
       start: 136
       end: 152
-  ? |
-    class Foo {
-        Object bar(InputStream in) throws Exception {
-            ObjectInputStream ois = new ObjectInputStream(in);
-            return ois.readUnshared();
+    - source: |
+        class Foo {
+            Object bar(InputStream in) throws Exception {
+                ObjectInputStream ois = new ObjectInputStream(in);
+                return ois.readObject();
+            }
         }
-    }
-  : labels:
+      style: secondary
+      start: 0
+      end: 162
+  "class Foo {\n    Object bar(InputStream in) throws Exception {\n        ObjectInputStream ois = new ObjectInputStream(in);\n        return ois.readUnshared();\n    }\n}\n":
+    labels:
     - source: ois.readUnshared()
       style: primary
       start: 136
       end: 154
-  ? |
-    class Foo {
-        Object bar(InputStream in) throws Exception {
-            return new ObjectInputStream(in).readObject();
+    - source: |
+        class Foo {
+            Object bar(InputStream in) throws Exception {
+                ObjectInputStream ois = new ObjectInputStream(in);
+                return ois.readUnshared();
+            }
         }
-    }
-  : labels:
+      style: secondary
+      start: 0
+      end: 164
+  "class Foo {\n    Object bar(InputStream in) throws Exception {\n        return new ObjectInputStream(in).readObject();\n    }\n}\n":
+    labels:
     - source: new ObjectInputStream(in).readObject()
       style: primary
       start: 77
       end: 115
-  ? |
-    class Foo {
-        Object bar(InputStream in) throws Exception {
-            try (ObjectInputStream ois = new ObjectInputStream(in)) {
-                return ois.readObject();
+    - source: |
+        class Foo {
+            Object bar(InputStream in) throws Exception {
+                return new ObjectInputStream(in).readObject();
             }
         }
-    }
-  : labels:
+      style: secondary
+      start: 0
+      end: 125
+  "class Foo {\n    Object bar(InputStream in) throws Exception {\n        try (ObjectInputStream ois = new ObjectInputStream(in)) {\n            return ois.readObject();\n        }\n    }\n}\n":
+    labels:
     - source: ois.readObject()
       style: primary
       start: 147
       end: 163
+    - source: |
+        class Foo {
+            Object bar(InputStream in) throws Exception {
+                try (ObjectInputStream ois = new ObjectInputStream(in)) {
+                    return ois.readObject();
+                }
+            }
+        }
+      style: secondary
+      start: 0
+      end: 183

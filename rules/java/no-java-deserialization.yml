@@ -29,3 +29,8 @@ rule:
     - pattern: $STREAM.readUnshared()
     - pattern: readObject()
     - pattern: readUnshared()
+  # readObject() is also JSON-P JsonReader API; require the stream type in the file.
+  inside:
+    kind: program
+    stopBy: end
+    regex: ObjectInputStream

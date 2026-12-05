@@ -1,12 +1,21 @@
 id: no-new-string
 snapshots:
-  ? |
-    class Foo {
-        void bar() {
-            String s = new String("hello");
-        }
-    }
-  : labels:
+  "class Foo {\n    String s = new String();\n}\n":
+    labels:
+    - source: new String()
+      style: primary
+      start: 27
+      end: 39
+    - source: String
+      style: secondary
+      start: 31
+      end: 37
+    - source: ()
+      style: secondary
+      start: 37
+      end: 39
+  "class Foo {\n    void bar() {\n        String s = new String(\"hello\");\n    }\n}\n":
+    labels:
     - source: new String("hello")
       style: primary
       start: 48
@@ -15,7 +24,7 @@ snapshots:
       style: secondary
       start: 52
       end: 58
-    - source: '"hello"'
+    - source: "\"hello\""
       style: secondary
       start: 59
       end: 66
@@ -23,13 +32,8 @@ snapshots:
       style: secondary
       start: 58
       end: 67
-  ? |
-    class Foo {
-        void bar() {
-            String s = new java.lang.String("hello");
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar() {\n        String s = new java.lang.String(\"hello\");\n    }\n}\n":
+    labels:
     - source: new java.lang.String("hello")
       style: primary
       start: 48
@@ -38,7 +42,7 @@ snapshots:
       style: secondary
       start: 52
       end: 68
-    - source: '"hello"'
+    - source: "\"hello\""
       style: secondary
       start: 69
       end: 76
@@ -46,13 +50,8 @@ snapshots:
       style: secondary
       start: 68
       end: 77
-  ? |
-    class Foo {
-        void bar(byte[] bytes) {
-            String s = new String(bytes);
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(byte[] bytes) {\n        String s = new String(bytes);\n    }\n}\n":
+    labels:
     - source: new String(bytes)
       style: primary
       start: 60
@@ -61,13 +60,8 @@ snapshots:
       style: secondary
       start: 64
       end: 70
-  ? |
-    class Foo {
-        void bar(byte[] bytes) {
-            String s = new String(bytes, java.nio.charset.StandardCharsets.UTF_8);
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(byte[] bytes) {\n        String s = new String(bytes, java.nio.charset.StandardCharsets.UTF_8);\n    }\n}\n":
+    labels:
     - source: new String(bytes, java.nio.charset.StandardCharsets.UTF_8)
       style: primary
       start: 60

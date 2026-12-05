@@ -1,59 +1,37 @@
 id: no-optional-get
 snapshots:
-  ? |
-    class Foo {
-        private Optional<String> nameOpt;
-        String bar() {
-            return nameOpt.get();
-        }
-    }
-  : labels:
+  "class A {\n    int f(List<Integer> l) {\n        return l.stream().max(Comparator.naturalOrder()).get() + l.stream().reduce(Integer::sum).get();\n    }\n}\n":
+    labels:
+    - source: l.stream().max(Comparator.naturalOrder()).get()
+      style: primary
+      start: 54
+      end: 101
+  "class Foo {\n    private Optional<String> nameOpt;\n    String bar() {\n        return nameOpt.get();\n    }\n}\n":
+    labels:
     - source: nameOpt.get()
       style: primary
       start: 84
       end: 97
-  ? |
-    class Foo {
-        void bar() {
-            String s = Optional.of("x").get();
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar() {\n        String s = Optional.of(\"x\").get();\n    }\n}\n":
+    labels:
     - source: Optional.of("x").get()
       style: primary
       start: 48
       end: 70
-  ? |
-    class Foo {
-        void bar(List<String> names) {
-            String first = names.stream().findFirst().get();
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(List<String> names) {\n        String first = names.stream().findFirst().get();\n    }\n}\n":
+    labels:
     - source: names.stream().findFirst().get()
       style: primary
       start: 70
       end: 102
-  ? |
-    class Foo {
-        void bar(Optional<String> opt) {
-            String s = opt.get();
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(Optional<String> opt) {\n        String s = opt.get();\n    }\n}\n":
+    labels:
     - source: opt.get()
       style: primary
       start: 68
       end: 77
-  ? |
-    class Foo {
-        void bar(Optional<String> opt) {
-            if (opt.get().isEmpty()) {
-                return;
-            }
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(Optional<String> opt) {\n        if (opt.get().isEmpty()) {\n            return;\n        }\n    }\n}\n":
+    labels:
     - source: opt.get()
       style: primary
       start: 61

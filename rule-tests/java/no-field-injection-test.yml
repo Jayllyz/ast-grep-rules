@@ -56,3 +56,13 @@ invalid:
         @Autowired(required = false)
         private BarService bar;
     }
+  - |
+    class A {
+        @org.springframework.beans.factory.annotation.Autowired
+        private Foo foo;
+    }
+  - |
+    class A {
+        @javax.inject.Inject
+        private Foo foo;
+    }

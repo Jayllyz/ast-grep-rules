@@ -1,27 +1,17 @@
 id: no-thread-stop
 snapshots:
-  ? |
-    class Foo {
-        void bar() {
-            Thread.currentThread().resume();
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar() {\n        Thread.currentThread().resume();\n    }\n}\n":
+    labels:
     - source: Thread.currentThread().resume()
       style: primary
       start: 37
       end: 68
-    - source: Thread
+    - source: Thread.currentThread()
       style: secondary
       start: 37
-      end: 43
-  ? |
-    class Foo {
-        void bar(Thread myThread) {
-            myThread.stop();
-        }
-    }
-  : labels:
+      end: 59
+  "class Foo {\n    void bar(Thread myThread) {\n        myThread.stop();\n    }\n}\n":
+    labels:
     - source: myThread.stop()
       style: primary
       start: 52
@@ -30,13 +20,8 @@ snapshots:
       style: secondary
       start: 52
       end: 60
-  ? |
-    class Foo {
-        void bar(Thread thread) {
-            thread.stop();
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(Thread thread) {\n        thread.stop();\n    }\n}\n":
+    labels:
     - source: thread.stop()
       style: primary
       start: 50
@@ -45,13 +30,8 @@ snapshots:
       style: secondary
       start: 50
       end: 56
-  ? |
-    class Foo {
-        void bar(Thread workerThread) {
-            workerThread.suspend();
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(Thread workerThread) {\n        workerThread.suspend();\n    }\n}\n":
+    labels:
     - source: workerThread.suspend()
       style: primary
       start: 56
@@ -60,13 +40,8 @@ snapshots:
       style: secondary
       start: 56
       end: 68
-  ? |
-    class Foo {
-        void bar(Worker worker) {
-            worker.suspend();
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(Worker worker) {\n        worker.suspend();\n    }\n}\n":
+    labels:
     - source: worker.suspend()
       style: primary
       start: 50

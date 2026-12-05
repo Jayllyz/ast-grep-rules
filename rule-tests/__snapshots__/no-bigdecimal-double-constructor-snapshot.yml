@@ -1,10 +1,7 @@
 id: no-bigdecimal-double-constructor
 snapshots:
-  ? |
-    class Foo {
-        BigDecimal a = new BigDecimal(0.1);
-    }
-  : labels:
+  "class Foo {\n    BigDecimal a = new BigDecimal(0.1);\n}\n":
+    labels:
     - source: new BigDecimal(0.1)
       style: primary
       start: 31
@@ -13,19 +10,16 @@ snapshots:
       style: secondary
       start: 35
       end: 45
-    - source: '0.1'
+    - source: "0.1"
       style: secondary
       start: 46
       end: 49
-    - source: '0.1'
+    - source: "0.1"
       style: secondary
       start: 46
       end: 49
-  ? |
-    class Foo {
-        BigDecimal b = new BigDecimal(0.1f);
-    }
-  : labels:
+  "class Foo {\n    BigDecimal b = new BigDecimal(0.1f);\n}\n":
+    labels:
     - source: new BigDecimal(0.1f)
       style: primary
       start: 31
@@ -42,11 +36,8 @@ snapshots:
       style: secondary
       start: 46
       end: 50
-  ? |
-    class Foo {
-        BigDecimal c = new BigDecimal(0.1d);
-    }
-  : labels:
+  "class Foo {\n    BigDecimal c = new BigDecimal(0.1d);\n}\n":
+    labels:
     - source: new BigDecimal(0.1d)
       style: primary
       start: 31
@@ -63,11 +54,8 @@ snapshots:
       style: secondary
       start: 46
       end: 50
-  ? |
-    class Foo {
-        BigDecimal d = new java.math.BigDecimal(0.1);
-    }
-  : labels:
+  "class Foo {\n    BigDecimal d = new java.math.BigDecimal(0.1);\n}\n":
+    labels:
     - source: new java.math.BigDecimal(0.1)
       style: primary
       start: 31
@@ -76,11 +64,33 @@ snapshots:
       style: secondary
       start: 35
       end: 55
-    - source: '0.1'
+    - source: "0.1"
       style: secondary
       start: 56
       end: 59
-    - source: '0.1'
+    - source: "0.1"
       style: secondary
       start: 56
       end: 59
+  "class Foo {\n    BigDecimal e = new BigDecimal(-0.1);\n}\n":
+    labels:
+    - source: new BigDecimal(-0.1)
+      style: primary
+      start: 31
+      end: 51
+    - source: BigDecimal
+      style: secondary
+      start: 35
+      end: 45
+    - source: "0.1"
+      style: secondary
+      start: 47
+      end: 50
+    - source: "-0.1"
+      style: secondary
+      start: 46
+      end: 50
+    - source: "-0.1"
+      style: secondary
+      start: 46
+      end: 50

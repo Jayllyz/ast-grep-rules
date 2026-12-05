@@ -17,6 +17,9 @@ rule:
         regex: "^default$"
     - has:
         kind: throw_statement
+        stopBy:
+          not:
+            kind: block
         has:
           kind: object_creation_expression
           has:
@@ -31,4 +34,6 @@ rule:
         has:
           kind: pattern
           has:
-            kind: type_pattern
+            any:
+              - kind: type_pattern
+              - kind: record_pattern

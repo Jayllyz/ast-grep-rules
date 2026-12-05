@@ -14,5 +14,4 @@ rule:
     - pattern: $T.resume()
   has:
     field: object
-    regex: "(?i).*thread$"
-    stopBy: end
+    regex: "(?i)thread(\\(\\))?$"

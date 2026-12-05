@@ -16,6 +16,9 @@ rule:
         field: name
         regex: "^finalize$"
     - has:
+        field: type
+        kind: void_type
+    - has:
         field: parameters
         not:
           has:

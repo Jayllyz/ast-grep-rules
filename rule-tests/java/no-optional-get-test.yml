@@ -65,3 +65,9 @@ invalid:
             return nameOpt.get();
         }
     }
+  - |
+    class A {
+        int f(List<Integer> l) {
+            return l.stream().max(Comparator.naturalOrder()).get() + l.stream().reduce(Integer::sum).get();
+        }
+    }

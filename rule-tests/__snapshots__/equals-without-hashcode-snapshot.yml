@@ -1,16 +1,7 @@
 id: equals-without-hashcode
 snapshots:
-  ? |
-    class Foo {
-        private int id;
-        public boolean equals(Object o) {
-            return o instanceof Foo f && f.id == id;
-        }
-        public boolean equals(Foo other) {
-            return other.id == id;
-        }
-    }
-  : labels:
+  "class Foo {\n    private int id;\n    public boolean equals(Object o) {\n        return o instanceof Foo f && f.id == id;\n    }\n    public boolean equals(Foo other) {\n        return other.id == id;\n    }\n}\n":
+    labels:
     - source: |-
         class Foo {
             private int id;
@@ -24,6 +15,18 @@ snapshots:
       style: primary
       start: 0
       end: 202
+    - source: Object
+      style: secondary
+      start: 58
+      end: 64
+    - source: Object o
+      style: secondary
+      start: 58
+      end: 66
+    - source: (Object o)
+      style: secondary
+      start: 57
+      end: 67
     - source: equals
       style: secondary
       start: 51
@@ -35,13 +38,8 @@ snapshots:
       style: secondary
       start: 36
       end: 124
-  ? |
-    class Foo {
-        public boolean equals(Object o) {
-            return o instanceof Foo;
-        }
-    }
-  : labels:
+  "class Foo {\n    public boolean equals(Object o) {\n        return o instanceof Foo;\n    }\n}\n":
+    labels:
     - source: |-
         class Foo {
             public boolean equals(Object o) {
@@ -51,6 +49,18 @@ snapshots:
       style: primary
       start: 0
       end: 90
+    - source: Object
+      style: secondary
+      start: 38
+      end: 44
+    - source: Object o
+      style: secondary
+      start: 38
+      end: 46
+    - source: (Object o)
+      style: secondary
+      start: 37
+      end: 47
     - source: equals
       style: secondary
       start: 31
@@ -62,3 +72,37 @@ snapshots:
       style: secondary
       start: 16
       end: 88
+  "class Foo {\n    public boolean equals(final java.lang.Object o) {\n        return o instanceof Foo;\n    }\n}\n":
+    labels:
+    - source: |-
+        class Foo {
+            public boolean equals(final java.lang.Object o) {
+                return o instanceof Foo;
+            }
+        }
+      style: primary
+      start: 0
+      end: 106
+    - source: java.lang.Object
+      style: secondary
+      start: 44
+      end: 60
+    - source: final java.lang.Object o
+      style: secondary
+      start: 38
+      end: 62
+    - source: (final java.lang.Object o)
+      style: secondary
+      start: 37
+      end: 63
+    - source: equals
+      style: secondary
+      start: 31
+      end: 37
+    - source: |-
+        public boolean equals(final java.lang.Object o) {
+                return o instanceof Foo;
+            }
+      style: secondary
+      start: 16
+      end: 104

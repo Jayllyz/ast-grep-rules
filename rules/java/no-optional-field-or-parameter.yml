@@ -31,7 +31,7 @@ rule:
         any:
           - kind: field_declaration
           - kind: formal_parameter
-        stopBy: end
+        field: type
     - not:
         inside:
           kind: class_declaration

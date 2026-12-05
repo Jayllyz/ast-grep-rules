@@ -47,7 +47,7 @@ See [`rules/`](rules) for the full rule definitions, grouped into `jpa/`, `perfo
 
 ### Java hygiene & correctness
 
-- [`controller-endpoint-requires-operation`](rules/java/controller-endpoint-requires-operation.yml): every `@*Mapping` handler needs `@Operation`/`@ApiOperation` OpenAPI docs.
+- [`controller-endpoint-requires-operation`](rules/java/controller-endpoint-requires-operation.yml): every `@*Mapping` handler in a `@RestController`/`@Controller` needs `@Operation`/`@ApiOperation` OpenAPI docs.
 - [`no-empty-catch-block`](rules/java/no-empty-catch-block.yml): no silently swallowed exceptions.
 - [`no-catch-throwable`](rules/java/no-catch-throwable.yml): don't catch `Throwable`/`Error`.
 - [`no-return-in-finally`](rules/java/no-return-in-finally.yml): no `return`/`throw` inside a `finally` block.
@@ -59,12 +59,12 @@ See [`rules/`](rules) for the full rule definitions, grouped into `jpa/`, `perfo
 - [`no-legacy-synchronized-collection`](rules/java/no-legacy-synchronized-collection.yml): no `new Vector()`/`Stack()`/`Hashtable()`.
 - [`no-raw-type-instantiation`](rules/java/no-raw-type-instantiation.yml): no raw `new ArrayList()`/`HashMap()`/etc.
 - [`no-boxed-type-constructor`](rules/java/no-boxed-type-constructor.yml): no `new Integer(...)`/`new Boolean(...)`/etc., use `valueOf()` or autoboxing.
-- [`no-new-string`](rules/java/no-new-string.yml): no `new String(...)`, use the literal/argument directly.
+- [`no-new-string`](rules/java/no-new-string.yml): no `new String()`/`new String("literal")`, use the literal/argument directly.
 - [`no-bigdecimal-double-constructor`](rules/java/no-bigdecimal-double-constructor.yml): no `new BigDecimal(double)`, use `valueOf` or the `String` ctor.
 - [`prefer-isempty`](rules/java/prefer-isempty.yml): use `isEmpty()` instead of `size()/length() == 0` or `equals("")`.
 - [`instanceof-pattern-variable`](rules/java/instanceof-pattern-variable.yml): use `if (x instanceof Foo f)` instead of a separate `instanceof` check plus cast.
 - [`sealed-switch-default-throw`](rules/java/sealed-switch-default-throw.yml): a pattern-matching `switch` with a throwing `default` usually means the type should be sealed.
-- [`no-debug-print`](rules/java/no-debug-print.yml): no `System.out/err.println`/`printStackTrace()` outside test code, route through a logger instead.
+- [`no-debug-print`](rules/java/no-debug-print.yml): no `System.out/err.print*`/`printStackTrace()` outside test code, route through a logger instead.
 - [`no-system-gc`](rules/java/no-system-gc.yml): no `System.gc()`/`Runtime.getRuntime().gc()`.
 - [`no-runtime-exec`](rules/java/no-runtime-exec.yml): no `Runtime.getRuntime().exec(...)`, use `ProcessBuilder`.
 - [`no-java-deserialization`](rules/java/no-java-deserialization.yml): no `ObjectInputStream.readObject()`/`readUnshared()` on untrusted bytes, a remote-code-execution vector.

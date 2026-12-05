@@ -23,6 +23,10 @@ valid:
             super.finalize();
         }
     }
+  - |
+    class Order {
+        Order finalize() { return this; }
+    }
 invalid:
   - |
     class Foo {

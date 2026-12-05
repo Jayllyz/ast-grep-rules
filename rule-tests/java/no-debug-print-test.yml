@@ -9,12 +9,6 @@ valid:
   - |
     class Foo {
         void bar() {
-            System.out.print("no newline");
-        }
-    }
-  - |
-    class Foo {
-        void bar() {
             try {
                 doThing();
             } catch (Exception e) {
@@ -50,5 +44,22 @@ invalid:
             } catch (Exception e) {
                 e.printStackTrace();
             }
+        }
+    }
+  - |
+    class A {
+        void f() {
+            System.out.print("x");
+            System.out.printf("%d", 1);
+            System.err.format("a");
+        }
+    }
+  - |
+    class Outer {
+        void f() {
+            System.out.println("x");
+        }
+        static class Cli {
+            public static void main(String[] a) {}
         }
     }

@@ -1,11 +1,51 @@
 id: no-field-injection
 snapshots:
-  ? |
-    class FooService {
-        @Autowired
-        private BarService bar;
-    }
-  : labels:
+  "class A {\n    @javax.inject.Inject\n    private Foo foo;\n}\n":
+    labels:
+    - source: |-
+        @javax.inject.Inject
+            private Foo foo;
+      style: primary
+      start: 14
+      end: 55
+    - source: javax.inject.Inject
+      style: secondary
+      start: 15
+      end: 34
+    - source: "@javax.inject.Inject"
+      style: secondary
+      start: 14
+      end: 34
+    - source: |-
+        @javax.inject.Inject
+            private
+      style: secondary
+      start: 14
+      end: 46
+  "class A {\n    @org.springframework.beans.factory.annotation.Autowired\n    private Foo foo;\n}\n":
+    labels:
+    - source: |-
+        @org.springframework.beans.factory.annotation.Autowired
+            private Foo foo;
+      style: primary
+      start: 14
+      end: 90
+    - source: org.springframework.beans.factory.annotation.Autowired
+      style: secondary
+      start: 15
+      end: 69
+    - source: "@org.springframework.beans.factory.annotation.Autowired"
+      style: secondary
+      start: 14
+      end: 69
+    - source: |-
+        @org.springframework.beans.factory.annotation.Autowired
+            private
+      style: secondary
+      start: 14
+      end: 81
+  "class FooService {\n    @Autowired\n    private BarService bar;\n}\n":
+    labels:
     - source: |-
         @Autowired
             private BarService bar;
@@ -16,7 +56,7 @@ snapshots:
       style: secondary
       start: 24
       end: 33
-    - source: '@Autowired'
+    - source: "@Autowired"
       style: secondary
       start: 23
       end: 33
@@ -26,12 +66,8 @@ snapshots:
       style: secondary
       start: 23
       end: 45
-  ? |
-    class FooService {
-        @Autowired(required = false)
-        private BarService bar;
-    }
-  : labels:
+  "class FooService {\n    @Autowired(required = false)\n    private BarService bar;\n}\n":
+    labels:
     - source: |-
         @Autowired(required = false)
             private BarService bar;
@@ -42,7 +78,7 @@ snapshots:
       style: secondary
       start: 24
       end: 33
-    - source: '@Autowired(required = false)'
+    - source: "@Autowired(required = false)"
       style: secondary
       start: 23
       end: 51
@@ -52,12 +88,8 @@ snapshots:
       style: secondary
       start: 23
       end: 63
-  ? |
-    class FooService {
-        @Inject
-        private BarService bar;
-    }
-  : labels:
+  "class FooService {\n    @Inject\n    private BarService bar;\n}\n":
+    labels:
     - source: |-
         @Inject
             private BarService bar;
@@ -68,7 +100,7 @@ snapshots:
       style: secondary
       start: 24
       end: 30
-    - source: '@Inject'
+    - source: "@Inject"
       style: secondary
       start: 23
       end: 30

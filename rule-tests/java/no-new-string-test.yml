@@ -42,6 +42,18 @@ valid:
             String s = new String("value=" + suffix);
         }
     }
+  - |
+    class A {
+        String f(Object o) throws Exception {
+            return new String((byte[]) o, "UTF-8");
+        }
+    }
+  - |
+    class A {
+        String f(byte[] a, byte[] b, boolean c) throws Exception {
+            return new String(c ? a : b, "UTF-8");
+        }
+    }
 invalid:
   - |
     class Foo {
@@ -54,4 +66,8 @@ invalid:
         void bar() {
             String s = new java.lang.String("hello");
         }
+    }
+  - |
+    class Foo {
+        String s = new String();
     }

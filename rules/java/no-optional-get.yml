@@ -26,5 +26,5 @@ constraints:
   OPT:
     any:
       - regex: "(?i).*(optional|opt|maybe)$"
-      - regex: "\\.(findFirst|findAny|reduce|max|min|or)\\(\\)$"
+      - regex: "\\.(findFirst|findAny|reduce|max|min|or)\\(.*\\)$"
       - regex: "^Optional\\..*$"

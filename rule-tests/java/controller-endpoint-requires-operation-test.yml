@@ -28,29 +28,53 @@ valid:
         @io.swagger.v3.oas.annotations.Operation(summary = "y")
         public String post() { return "x"; }
     }
+  - |
+    @FeignClient(name = "users")
+    interface UserClient {
+        @GetMapping("/users/{id}")
+        User get(@PathVariable long id);
+    }
+  - |
+    @RestController
+    class C {
+        @Hidden
+        @GetMapping("/internal")
+        String x() { return ""; }
+    }
 invalid:
   - |
+    @RestController
     class FooController {
         @GetMapping("/x")
         public String get() { return "x"; }
     }
   - |
+    @RestController
     class FooController {
         @PostMapping
         public String post() { return "x"; }
     }
   - |
+    @RestController
     class FooController {
         @PutMapping("/{id}")
         public void put() {}
     }
   - |
+    @RestController
     class FooController {
         @RequestMapping("/legacy")
         public void legacy() {}
     }
   - |
+    @RestController
     class FooController {
         @org.springframework.web.bind.annotation.GetMapping("/x")
         public String get() { return "x"; }
+    }
+  - |
+    @Controller
+    class C {
+        @GetMapping("/page")
+        String page() { return "page"; }
     }
