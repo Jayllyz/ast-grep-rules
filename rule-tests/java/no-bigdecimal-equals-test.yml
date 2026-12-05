@@ -1,0 +1,57 @@
+id: no-bigdecimal-equals
+valid:
+  - |
+    class Foo {
+        boolean bar(BigDecimal amount) {
+            return amount.compareTo(BigDecimal.ZERO) == 0;
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(BigDecimal amount) {
+            return amount.signum() == 0;
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(String a, String b) {
+            return a.equals(b);
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(Object o) {
+            return o.equals(new BigInteger("1"));
+        }
+    }
+invalid:
+  - |
+    class Foo {
+        boolean bar(BigDecimal amount) {
+            return amount.equals(BigDecimal.ZERO);
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(BigDecimal amount) {
+            return BigDecimal.ONE.equals(amount);
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(BigDecimal price) {
+            return price.equals(new BigDecimal("9.99"));
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(BigDecimal price) {
+            return Objects.equals(price, BigDecimal.TEN);
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(BigDecimal price) {
+            return price.equals(BigDecimal.valueOf(5));
+        }
+    }
