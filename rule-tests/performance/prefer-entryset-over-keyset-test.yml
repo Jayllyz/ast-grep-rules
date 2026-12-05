@@ -31,6 +31,19 @@ valid:
             use(map.get("x"));
         }
     }
+  - |
+    class Foo {
+        void bar(Map<String, Properties> files, List<String> names) {
+            for (String name : names) {
+                Optional<String> first = files.keySet().stream()
+                        .filter(k -> k.endsWith(name))
+                        .findFirst();
+                if (first.isPresent()) {
+                    Properties p = files.get(first.get());
+                }
+            }
+        }
+    }
 invalid:
   - |
     class Foo {
