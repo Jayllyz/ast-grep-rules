@@ -14,9 +14,19 @@ rule:
     - pattern: $S.matches($R)
     - pattern: $S.replaceAll($A, $B)
     - pattern: $S.replaceFirst($A, $B)
-    - pattern: $S.split($R)
+    - all:
+        - pattern: $S.split($P)
+        # JDK fast path: a single non-meta char or an escaped char skips regex compilation
+        - not:
+            has:
+              field: arguments
+              has:
+                kind: string_literal
+                regex: '^"([^.$|()\[{^?*+\\]|\\\\[^0-9a-zA-Z])"$'
 constraints:
   R:
+    kind: string_literal
+  P:
     kind: string_literal
   A:
     kind: string_literal
