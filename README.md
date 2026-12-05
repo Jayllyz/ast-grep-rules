@@ -64,7 +64,6 @@ See [`rules/`](rules) for the full rule definitions, grouped into `jpa/`, `perfo
 - [`prefer-isempty`](rules/java/prefer-isempty.yml): use `isEmpty()` instead of `size()/length() == 0` or `equals("")`.
 - [`instanceof-pattern-variable`](rules/java/instanceof-pattern-variable.yml): use `if (x instanceof Foo f)` instead of a separate `instanceof` check plus cast.
 - [`sealed-switch-default-throw`](rules/java/sealed-switch-default-throw.yml): a pattern-matching `switch` with a throwing `default` usually means the type should be sealed.
-- [`no-wildcard-import`](rules/java/no-wildcard-import.yml): no `import java.util.*;`, import the specific types used.
 - [`no-debug-print`](rules/java/no-debug-print.yml): no `System.out/err.println`/`printStackTrace()` outside test code, route through a logger instead.
 - [`no-system-gc`](rules/java/no-system-gc.yml): no `System.gc()`/`Runtime.getRuntime().gc()`.
 - [`no-runtime-exec`](rules/java/no-runtime-exec.yml): no `Runtime.getRuntime().exec(...)`, use `ProcessBuilder`.
