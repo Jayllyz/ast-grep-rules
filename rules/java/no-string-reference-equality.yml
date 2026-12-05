@@ -1,0 +1,18 @@
+id: no-string-reference-equality
+language: java
+severity: error
+message: >-
+  == and != compare string references, not content. It only works by
+  accident for interned literals and fails for runtime strings (request
+  params, JSON, DB values). Use "lit".equals(s) (null-safe),
+  Objects.equals(a, b), or a switch on the string for several branches.
+metadata:
+  category: java
+rule:
+  kind: binary_expression
+  all:
+    - has:
+        field: operator
+        regex: "^(==|!=)$"
+    - has:
+        kind: string_literal

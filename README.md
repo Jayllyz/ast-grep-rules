@@ -60,6 +60,7 @@ See [`rules/`](rules) for the full rule definitions, grouped into `jpa/`, `perfo
 - [`no-raw-type-instantiation`](rules/java/no-raw-type-instantiation.yml): no raw `new ArrayList()`/`HashMap()`/etc.
 - [`no-boxed-type-constructor`](rules/java/no-boxed-type-constructor.yml): no `new Integer(...)`/`new Boolean(...)`/etc., use `valueOf()` or autoboxing.
 - [`no-new-string`](rules/java/no-new-string.yml): no `new String()`/`new String("literal")`, use the literal/argument directly.
+- [`no-string-reference-equality`](rules/java/no-string-reference-equality.yml): no `==`/`!=` against a string literal, use `"lit".equals(s)`, `Objects.equals(a, b)` or a `switch` on the string.
 - [`no-bigdecimal-double-constructor`](rules/java/no-bigdecimal-double-constructor.yml): no `new BigDecimal(double)`, use `valueOf` or the `String` ctor.
 - [`prefer-isempty`](rules/java/prefer-isempty.yml): use `isEmpty()` instead of `size()/length() == 0` or `equals("")`.
 - [`instanceof-pattern-variable`](rules/java/instanceof-pattern-variable.yml): use `if (x instanceof Foo f)` instead of a separate `instanceof` check plus cast.
