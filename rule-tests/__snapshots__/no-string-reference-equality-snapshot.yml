@@ -1,0 +1,30 @@
+id: no-string-reference-equality
+snapshots:
+  "class Foo {\n    boolean bar(String input) {\n        return \"x\" != input;\n    }\n}\n":
+    labels:
+    - source: "\"x\" != input"
+      style: primary
+      start: 59
+      end: 71
+    - source: "!="
+      style: secondary
+      start: 63
+      end: 65
+    - source: "\"x\""
+      style: secondary
+      start: 59
+      end: 62
+  "class Foo {\n    boolean bar(String status) {\n        return status == \"ACTIVE\";\n    }\n}\n":
+    labels:
+    - source: status == "ACTIVE"
+      style: primary
+      start: 60
+      end: 78
+    - source: ==
+      style: secondary
+      start: 67
+      end: 69
+    - source: "\"ACTIVE\""
+      style: secondary
+      start: 70
+      end: 78
