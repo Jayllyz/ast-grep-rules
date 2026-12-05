@@ -39,6 +39,7 @@ See [`rules/`](rules) for the full rule definitions, grouped into `jpa/`, `perfo
 - [`prefer-entryset-over-keyset`](rules/performance/prefer-entryset-over-keyset.yml): no `keySet()` + `get(key)`, iterate `entrySet()` instead.
 - [`prefer-anymatch`](rules/performance/prefer-anymatch.yml): use `anyMatch(p)`/`noneMatch(p)` instead of `filter(p).findFirst().isPresent()` or `filter(p).count() > 0`.
 - [`prefer-min-max-over-sorted`](rules/performance/prefer-min-max-over-sorted.yml): use `min(cmp)`/`max(cmp)` instead of `sorted(cmp).findFirst()`.
+- [`prefer-toarray-empty`](rules/performance/prefer-toarray-empty.yml): use `toArray(new T[0])` or `toArray(T[]::new)` instead of `toArray(new T[c.size()])`.
 - [`no-string-matches`](rules/performance/no-string-matches.yml): no `String.matches`/`replaceAll`/`replaceFirst`/`split`, reuse a precompiled `Pattern`.
 - [`no-regex-compile-in-loop`](rules/performance/no-regex-compile-in-loop.yml): don't `Pattern.compile(...)` inside a loop, hoist it to a `static final` field.
 - [`no-simpledateformat-in-loop`](rules/performance/no-simpledateformat-in-loop.yml): don't build a `SimpleDateFormat` inside a loop, hoist it out.

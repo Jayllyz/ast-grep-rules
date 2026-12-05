@@ -1,0 +1,33 @@
+id: prefer-toarray-empty
+valid:
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            String[] x = list.toArray(new String[0]);
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            String[] x = list.toArray(String[]::new);
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            String[] x = list.toArray(new String[5]);
+        }
+    }
+invalid:
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            String[] x = list.toArray(new String[list.size()]);
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            String[] x = this.list.toArray(new String[this.list.size()]);
+        }
+    }

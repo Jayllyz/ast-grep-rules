@@ -1,0 +1,11 @@
+id: prefer-toarray-empty
+language: java
+severity: hint
+message: >-
+  toArray(new T[c.size()]) is slower on modern JVMs than toArray(new T[0])
+  or toArray(T[]::new): the presized array must be zeroed first, and it
+  can be wrong-sized if the collection changes concurrently.
+metadata:
+  category: performance
+rule:
+  pattern: $C.toArray(new $T[$C.size()])
