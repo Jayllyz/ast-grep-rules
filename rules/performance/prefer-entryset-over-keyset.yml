@@ -10,12 +10,8 @@ metadata:
 rule:
   pattern: $MAP.keySet()
   inside:
-    any:
-      - kind: enhanced_for_statement
-      - kind: for_statement
-      - kind: while_statement
-      - kind: do_statement
-    stopBy: end
+    kind: enhanced_for_statement
+    pattern: 'for ($T $KEY : $MAP.keySet()) $BODY'
     has:
-      pattern: $MAP.get($A)
+      pattern: $MAP.get($KEY)
       stopBy: end
