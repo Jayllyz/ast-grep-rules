@@ -1,0 +1,13 @@
+id: prefer-min-max-over-sorted
+language: java
+severity: hint
+message: >-
+  sorted().findFirst() buffers and sorts every element (O(n log n)) to
+  keep one. Use min(comparator), or max(comparator) for a reversed
+  order: a single O(n) pass with no buffering.
+metadata:
+  category: performance
+rule:
+  any:
+    - pattern: $S.sorted($$$C).findFirst()
+    - pattern: $S.sorted($$$C).findAny()

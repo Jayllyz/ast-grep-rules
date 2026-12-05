@@ -1,0 +1,20 @@
+id: prefer-min-max-over-sorted
+snapshots:
+  "class Foo {\n    void bar(List<String> list, String a, String b, Comparator<String> cmp) {\n        Optional<String> x = list.stream().sorted().findFirst();\n    }\n}\n":
+    labels:
+    - source: list.stream().sorted().findFirst()
+      style: primary
+      start: 119
+      end: 153
+  "class Foo {\n    void bar(List<String> list, String a, String b, Comparator<String> cmp) {\n        Optional<String> x = list.stream().sorted(Comparator.reverseOrder()).findAny();\n    }\n}\n":
+    labels:
+    - source: list.stream().sorted(Comparator.reverseOrder()).findAny()
+      style: primary
+      start: 119
+      end: 176
+  "class Foo {\n    void bar(List<String> list, String a, String b, Comparator<String> cmp) {\n        Optional<String> x = list.stream().sorted(cmp).findFirst();\n    }\n}\n":
+    labels:
+    - source: list.stream().sorted(cmp).findFirst()
+      style: primary
+      start: 119
+      end: 156
