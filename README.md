@@ -37,6 +37,7 @@ See [`rules/`](rules) for the full rule definitions, grouped into `jpa/`, `perfo
 
 - [`collectors-tolist-to-stream-tolist`](rules/performance/collectors-tolist-to-stream-tolist.yml): use `Stream.toList()` instead of `.collect(Collectors.toList())`.
 - [`prefer-entryset-over-keyset`](rules/performance/prefer-entryset-over-keyset.yml): no `keySet()` + `get(key)`, iterate `entrySet()` instead.
+- [`no-containskey-then-get`](rules/performance/no-containskey-then-get.yml): no `containsKey(k)` then `get(k)`/`put(k, ...)` on the same map, use one `get` with a null check, `computeIfAbsent` or `putIfAbsent`.
 - [`prefer-anymatch`](rules/performance/prefer-anymatch.yml): use `anyMatch(p)`/`noneMatch(p)` instead of `filter(p).findFirst().isPresent()` or `filter(p).count() > 0`.
 - [`prefer-min-max-over-sorted`](rules/performance/prefer-min-max-over-sorted.yml): use `min(cmp)`/`max(cmp)` instead of `sorted(cmp).findFirst()`.
 - [`prefer-toarray-empty`](rules/performance/prefer-toarray-empty.yml): use `toArray(new T[0])` or `toArray(T[]::new)` instead of `toArray(new T[c.size()])`.
