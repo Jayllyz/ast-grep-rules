@@ -13,3 +13,15 @@ rule:
   any:
     - pattern: $STREAM.collect(Collectors.toList())
     - pattern: $STREAM.collect(java.util.stream.Collectors.toList())
+  # Collections.sort/shuffle mutate the list, which Stream.toList() forbids
+  not:
+    inside:
+      kind: argument_list
+      inside:
+        any:
+          - pattern: Collections.sort($$$)
+          - pattern: Collections.shuffle($$$)
+constraints:
+  # skip non-stream receivers such as Reactor's Flux.collect
+  STREAM:
+    regex: '\b(stream|parallelStream)\(|\bStream\.\w+\('

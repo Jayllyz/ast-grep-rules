@@ -73,3 +73,9 @@ invalid:
             return s.split(",\\s*");
         }
     }
+  - |
+    class Foo {
+        String[] bar(String s) {
+            return s.split("\\s+", 2);
+        }
+    }

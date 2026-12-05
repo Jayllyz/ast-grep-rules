@@ -1,38 +1,19 @@
 id: no-stringbuffer
 snapshots:
-  ? |
-    class Foo {
-        String bar() {
-            StringBuffer sb = new StringBuffer(16);
-            return sb.toString();
-        }
-    }
-  : labels:
+  "class Foo {\n    String bar() {\n        StringBuffer sb = new StringBuffer(16);\n        return sb.toString();\n    }\n}\n":
+    labels:
     - source: new StringBuffer(16)
       style: primary
       start: 57
       end: 77
-  ? |
-    class Foo {
-        String bar(String a, String b) {
-            StringBuffer sb = new StringBuffer();
-            sb.append(a).append(b);
-            return sb.toString();
-        }
-    }
-  : labels:
+  "class Foo {\n    String bar(String a, String b) {\n        StringBuffer sb = new StringBuffer();\n        sb.append(a).append(b);\n        return sb.toString();\n    }\n}\n":
+    labels:
     - source: new StringBuffer()
       style: primary
       start: 75
       end: 93
-  ? |
-    class Foo {
-        StringBuffer bar(String a) {
-            StringBuffer sb = new StringBuffer(a);
-            return sb;
-        }
-    }
-  : labels:
+  "class Foo {\n    StringBuffer bar(String a) {\n        StringBuffer sb = new StringBuffer(a);\n        return sb;\n    }\n}\n":
+    labels:
     - source: new StringBuffer(a)
       style: primary
       start: 71

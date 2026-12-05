@@ -1,17 +1,7 @@
 id: no-regex-compile-in-loop
 snapshots:
-  ? |
-    class Foo {
-        boolean bar(List<String> xs) {
-            for (String x : xs) {
-                if (Pattern.compile("[a-z]+").matcher(x).matches()) {
-                    return true;
-                }
-            }
-            return false;
-        }
-    }
-  : labels:
+  "class Foo {\n    boolean bar(List<String> xs) {\n        for (String x : xs) {\n            if (Pattern.compile(\"[a-z]+\").matcher(x).matches()) {\n                return true;\n            }\n        }\n        return false;\n    }\n}\n":
+    labels:
     - source: Pattern.compile("[a-z]+")
       style: primary
       start: 93
@@ -25,18 +15,16 @@ snapshots:
       style: secondary
       start: 55
       end: 195
-  ? |
-    class Foo {
-        boolean bar(List<String> xs) {
-            for (int i = 0; i < xs.size(); i++) {
-                if (Pattern.compile("[a-z]+").matcher(xs.get(i)).matches()) {
-                    return true;
-                }
-            }
-            return false;
-        }
-    }
-  : labels:
+    - source: "\"[a-z]+\""
+      style: secondary
+      start: 109
+      end: 117
+    - source: "\"[a-z]+\""
+      style: secondary
+      start: 109
+      end: 117
+  "class Foo {\n    boolean bar(List<String> xs) {\n        for (int i = 0; i < xs.size(); i++) {\n            if (Pattern.compile(\"[a-z]+\").matcher(xs.get(i)).matches()) {\n                return true;\n            }\n        }\n        return false;\n    }\n}\n":
+    labels:
     - source: Pattern.compile("[a-z]+")
       style: primary
       start: 109
@@ -50,18 +38,16 @@ snapshots:
       style: secondary
       start: 55
       end: 219
-  ? |
-    class Foo {
-        boolean bar(List<String> xs) {
-            int i = 0;
-            while (i < xs.size()) {
-                Pattern.compile("[a-z]+");
-                i++;
-            }
-            return false;
-        }
-    }
-  : labels:
+    - source: "\"[a-z]+\""
+      style: secondary
+      start: 125
+      end: 133
+    - source: "\"[a-z]+\""
+      style: secondary
+      start: 125
+      end: 133
+  "class Foo {\n    boolean bar(List<String> xs) {\n        int i = 0;\n        while (i < xs.size()) {\n            Pattern.compile(\"[a-z]+\");\n            i++;\n        }\n        return false;\n    }\n}\n":
+    labels:
     - source: Pattern.compile("[a-z]+")
       style: primary
       start: 110
@@ -74,17 +60,16 @@ snapshots:
       style: secondary
       start: 74
       end: 163
-  ? |
-    class Foo {
-        void bar(List<String> xs) {
-            int i = 0;
-            do {
-                Pattern.compile("[a-z]+");
-                i++;
-            } while (i < xs.size());
-        }
-    }
-  : labels:
+    - source: "\"[a-z]+\""
+      style: secondary
+      start: 126
+      end: 134
+    - source: "\"[a-z]+\""
+      style: secondary
+      start: 126
+      end: 134
+  "class Foo {\n    void bar(List<String> xs) {\n        int i = 0;\n        do {\n            Pattern.compile(\"[a-z]+\");\n            i++;\n        } while (i < xs.size());\n    }\n}\n":
+    labels:
     - source: Pattern.compile("[a-z]+")
       style: primary
       start: 88
@@ -97,3 +82,11 @@ snapshots:
       style: secondary
       start: 71
       end: 164
+    - source: "\"[a-z]+\""
+      style: secondary
+      start: 104
+      end: 112
+    - source: "\"[a-z]+\""
+      style: secondary
+      start: 104
+      end: 112

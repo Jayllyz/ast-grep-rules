@@ -56,6 +56,33 @@ valid:
             log.info("[{}] update {}", trigger, all ? "all" : "params: " + String.join(", ", p));
         }
     }
+  - |
+    class Foo {
+        void bar() {
+            if (log.isDebugEnabled()) {
+                log.debug("x=" + expensive());
+            }
+        }
+    }
+  - |
+    class Foo {
+        void bar(long id) {
+            sink.error("bad " + id);
+        }
+    }
+  - |
+    class Foo {
+        void bar() {
+            log.info("a" + CONSTANT_NAME);
+            log.info("hello " + Foo.BAR);
+        }
+    }
+  - |
+    class Foo {
+        void bar(Map<String, Integer> m) {
+            log.debug("total={}", m.get("a") + m.get("b"));
+        }
+    }
 invalid:
   - |
     class Foo {

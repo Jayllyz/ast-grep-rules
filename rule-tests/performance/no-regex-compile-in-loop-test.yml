@@ -21,6 +21,30 @@ valid:
             return s.matches("[a-z]+");
         }
     }
+  - |
+    class Foo {
+        void bar(List<String> xs) {
+            for (String x : xs) {
+                Runnable r = () -> Pattern.compile("a+");
+            }
+        }
+    }
+  - |
+    class Foo {
+        void bar(String line) {
+            for (String s : Pattern.compile(",").split(line)) {
+                use(s);
+            }
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> keys) {
+            for (String k : keys) {
+                Pattern.compile(k).matcher("x").find();
+            }
+        }
+    }
 invalid:
   - |
     class Foo {

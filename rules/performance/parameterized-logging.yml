@@ -10,30 +10,38 @@ message: >-
 metadata:
   category: performance
 rule:
-  any:
-    - pattern: $LOG.trace($$$ARGS)
-    - pattern: $LOG.debug($$$ARGS)
-    - pattern: $LOG.info($$$ARGS)
-    - pattern: $LOG.warn($$$ARGS)
-    - pattern: $LOG.error($$$ARGS)
-  has:
-    field: arguments
-    has:
-      kind: binary_expression
-      all:
-        - has:
-            kind: string_literal
-            stopBy: end
-        - any:
+  kind: method_invocation
+  all:
+    - has:
+        field: object
+        regex: '(?i)^(this\.)?(log|logger)$'
+    - has:
+        field: name
+        regex: ^(trace|debug|info|warn|error)$
+    - has:
+        field: arguments
+        has:
+          kind: binary_expression
+          all:
+            # only walk the + chain, so literals nested in calls like m.get("a") don't count
             - has:
-                kind: identifier
-                stopBy: end
+                kind: string_literal
+                stopBy: { not: { kind: binary_expression } }
             - has:
-                kind: method_invocation
-                stopBy: end
-            - has:
-                kind: field_access
-                stopBy: end
-            - has:
-                kind: array_access
-                stopBy: end
+                stopBy: { not: { kind: binary_expression } }
+                any:
+                  - kind: method_invocation
+                  - kind: array_access
+                  # UPPER_SNAKE constants are usually compile-time constants
+                  - kind: identifier
+                    not: { regex: '^[A-Z][A-Z0-9_]*$' }
+                  - kind: field_access
+                    not: { regex: '\.[A-Z][A-Z0-9_]*$' }
+  not:
+    inside:
+      kind: if_statement
+      stopBy: end
+      has:
+        field: condition
+        stopBy: end
+        regex: ^is(Trace|Debug|Info|Warn|Error)Enabled$

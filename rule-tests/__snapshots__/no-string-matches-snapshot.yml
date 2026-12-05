@@ -24,6 +24,12 @@ snapshots:
       style: primary
       start: 56
       end: 72
+  "class Foo {\n    String[] bar(String s) {\n        return s.split(\"\\\\s+\", 2);\n    }\n}\n":
+    labels:
+    - source: s.split("\\s+", 2)
+      style: primary
+      start: 56
+      end: 74
   "class Foo {\n    boolean bar(String s) {\n        return s.matches(\"[0-9]+\");\n    }\n}\n":
     labels:
     - source: s.matches("[0-9]+")

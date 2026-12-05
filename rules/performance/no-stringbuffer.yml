@@ -9,3 +9,12 @@ metadata:
   category: performance
 rule:
   pattern: new StringBuffer($$$ARGS)
+  # Matcher.appendReplacement/appendTail only take StringBuffer before Java 9
+  not:
+    inside:
+      kind: method_declaration
+      stopBy: end
+      has:
+        kind: identifier
+        regex: ^append(Replacement|Tail)$
+        stopBy: end

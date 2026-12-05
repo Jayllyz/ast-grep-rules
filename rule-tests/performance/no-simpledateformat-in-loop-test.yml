@@ -21,6 +21,24 @@ valid:
             return DateTimeFormatter.ofPattern("yyyy-MM-dd").format(d);
         }
     }
+  - |
+    class Foo {
+        void bar(List<String> xs) {
+            for (String x : xs) {
+                Supplier<SimpleDateFormat> s = () -> new SimpleDateFormat("yyyy");
+            }
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> xs) {
+            for (String x : xs) {
+                Object o = new Object() {
+                    SimpleDateFormat g() { return new SimpleDateFormat("yyyy"); }
+                };
+            }
+        }
+    }
 invalid:
   - |
     class Foo {

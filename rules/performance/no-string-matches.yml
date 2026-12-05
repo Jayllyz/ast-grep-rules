@@ -15,7 +15,9 @@ rule:
     - pattern: $S.replaceAll($A, $B)
     - pattern: $S.replaceFirst($A, $B)
     - all:
-        - pattern: $S.split($P)
+        - any:
+            - pattern: $S.split($P)
+            - pattern: $S.split($P, $N)
         # JDK fast path: a single non-meta char or an escaped char skips regex compilation
         - not:
             has:
