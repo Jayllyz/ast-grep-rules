@@ -1,0 +1,32 @@
+id: prefer-anymatch
+snapshots:
+  "class Foo {\n    void bar(List<String> list, String a, String b, Comparator<String> cmp) {\n        boolean x = list.stream().filter(s -> s.isEmpty()).count() == 0;\n    }\n}\n":
+    labels:
+    - source: list.stream().filter(s -> s.isEmpty()).count() == 0
+      style: primary
+      start: 110
+      end: 161
+  "class Foo {\n    void bar(List<String> list, String a, String b, Comparator<String> cmp) {\n        boolean x = list.stream().filter(s -> s.isEmpty()).count() > 0;\n    }\n}\n":
+    labels:
+    - source: list.stream().filter(s -> s.isEmpty()).count() > 0
+      style: primary
+      start: 110
+      end: 160
+  "class Foo {\n    void bar(List<String> list, String a, String b, Comparator<String> cmp) {\n        boolean x = list.stream().filter(s -> s.isEmpty()).findAny().isPresent();\n    }\n}\n":
+    labels:
+    - source: list.stream().filter(s -> s.isEmpty()).findAny().isPresent()
+      style: primary
+      start: 110
+      end: 170
+  "class Foo {\n    void bar(List<String> list, String a, String b, Comparator<String> cmp) {\n        boolean x = list.stream().filter(s -> s.isEmpty()).findFirst().isEmpty();\n    }\n}\n":
+    labels:
+    - source: list.stream().filter(s -> s.isEmpty()).findFirst().isEmpty()
+      style: primary
+      start: 110
+      end: 170
+  "class Foo {\n    void bar(List<String> list, String a, String b, Comparator<String> cmp) {\n        boolean x = list.stream().filter(s -> s.isEmpty()).findFirst().isPresent();\n    }\n}\n":
+    labels:
+    - source: list.stream().filter(s -> s.isEmpty()).findFirst().isPresent()
+      style: primary
+      start: 110
+      end: 172

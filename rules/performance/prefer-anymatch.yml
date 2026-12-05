@@ -1,0 +1,19 @@
+id: prefer-anymatch
+language: java
+severity: hint
+message: >-
+  filter(p).count() walks the whole stream, and filter(p).findFirst()
+  .isPresent() builds an Optional just to test it. anyMatch(p) and
+  noneMatch(p) say the intent and stop at the first match.
+metadata:
+  category: performance
+rule:
+  any:
+    - pattern: $S.filter($P).findFirst().isPresent()
+    - pattern: $S.filter($P).findAny().isPresent()
+    - pattern: $S.filter($P).findFirst().isEmpty()
+    - pattern: $S.filter($P).findAny().isEmpty()
+    - pattern: $S.filter($P).count() > 0
+    - pattern: $S.filter($P).count() != 0
+    - pattern: $S.filter($P).count() >= 1
+    - pattern: $S.filter($P).count() == 0
