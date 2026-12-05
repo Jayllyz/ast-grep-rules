@@ -1,0 +1,14 @@
+id: prefer-toarray-empty
+snapshots:
+  "class Foo {\n    void bar(List<String> list, String a, String b, Comparator<String> cmp) {\n        String[] x = list.toArray(new String[list.size()]);\n    }\n}\n":
+    labels:
+    - source: list.toArray(new String[list.size()])
+      style: primary
+      start: 111
+      end: 148
+  "class Foo {\n    void bar(List<String> list, String a, String b, Comparator<String> cmp) {\n        String[] x = this.list.toArray(new String[this.list.size()]);\n    }\n}\n":
+    labels:
+    - source: this.list.toArray(new String[this.list.size()])
+      style: primary
+      start: 111
+      end: 158
