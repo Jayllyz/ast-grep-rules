@@ -1,13 +1,7 @@
 id: criteria-requires-metamodel
 snapshots:
-  ? |
-    import jakarta.persistence.criteria.*;
-    class Foo {
-        Object bar(Join<Order, Item> itemJoin) {
-            return itemJoin.get("sku");
-        }
-    }
-  : labels:
+  "import jakarta.persistence.criteria.*;\nclass Foo {\n    Object bar(Join<Order, Item> itemJoin) {\n        return itemJoin.get(\"sku\");\n    }\n}\n":
+    labels:
     - source: itemJoin.get("sku")
       style: primary
       start: 111
@@ -20,11 +14,11 @@ snapshots:
       style: secondary
       start: 111
       end: 119
-    - source: '"sku"'
+    - source: "\"sku\""
       style: secondary
       start: 124
       end: 129
-    - source: '"sku"'
+    - source: "\"sku\""
       style: secondary
       start: 124
       end: 129
@@ -42,14 +36,8 @@ snapshots:
       style: secondary
       start: 0
       end: 140
-  ? |
-    import jakarta.persistence.criteria.Path;
-    class Foo {
-        Object bar(Path<Order> path) {
-            return path.get("status");
-        }
-    }
-  : labels:
+  "import jakarta.persistence.criteria.Path;\nclass Foo {\n    Object bar(Path<Order> path) {\n        return path.get(\"status\");\n    }\n}\n":
+    labels:
     - source: path.get("status")
       style: primary
       start: 104
@@ -62,11 +50,11 @@ snapshots:
       style: secondary
       start: 104
       end: 108
-    - source: '"status"'
+    - source: "\"status\""
       style: secondary
       start: 113
       end: 121
-    - source: '"status"'
+    - source: "\"status\""
       style: secondary
       start: 113
       end: 121
@@ -84,14 +72,8 @@ snapshots:
       style: secondary
       start: 0
       end: 132
-  ? |
-    import jakarta.persistence.criteria.Root;
-    class Foo {
-        Object bar(Root<Order> orderRoot) {
-            return orderRoot.get("status");
-        }
-    }
-  : labels:
+  "import jakarta.persistence.criteria.Root;\nclass Foo {\n    Object bar(Root<Order> orderRoot) {\n        return orderRoot.get(\"status\");\n    }\n}\n":
+    labels:
     - source: orderRoot.get("status")
       style: primary
       start: 109
@@ -104,11 +86,11 @@ snapshots:
       style: secondary
       start: 109
       end: 118
-    - source: '"status"'
+    - source: "\"status\""
       style: secondary
       start: 123
       end: 131
-    - source: '"status"'
+    - source: "\"status\""
       style: secondary
       start: 123
       end: 131
@@ -126,14 +108,8 @@ snapshots:
       style: secondary
       start: 0
       end: 142
-  ? |
-    import jakarta.persistence.criteria.Root;
-    class Foo {
-        Object bar(Root<Order> root) {
-            return root.fetch("items");
-        }
-    }
-  : labels:
+  "import jakarta.persistence.criteria.Root;\nclass Foo {\n    Object bar(Root<Order> root) {\n        return root.fetch(\"items\");\n    }\n}\n":
+    labels:
     - source: root.fetch("items")
       style: primary
       start: 104
@@ -146,11 +122,11 @@ snapshots:
       style: secondary
       start: 104
       end: 108
-    - source: '"items"'
+    - source: "\"items\""
       style: secondary
       start: 115
       end: 122
-    - source: '"items"'
+    - source: "\"items\""
       style: secondary
       start: 115
       end: 122
@@ -168,14 +144,8 @@ snapshots:
       style: secondary
       start: 0
       end: 133
-  ? |
-    import jakarta.persistence.criteria.Root;
-    class Foo {
-        Object bar(Root<Order> root) {
-            return root.get("customer").get("name");
-        }
-    }
-  : labels:
+  "import jakarta.persistence.criteria.Root;\nclass Foo {\n    Object bar(Root<Order> root) {\n        return root.get(\"customer\").get(\"name\");\n    }\n}\n":
+    labels:
     - source: root.get("customer")
       style: primary
       start: 104
@@ -188,11 +158,11 @@ snapshots:
       style: secondary
       start: 104
       end: 108
-    - source: '"customer"'
+    - source: "\"customer\""
       style: secondary
       start: 113
       end: 123
-    - source: '"customer"'
+    - source: "\"customer\""
       style: secondary
       start: 113
       end: 123
@@ -210,14 +180,8 @@ snapshots:
       style: secondary
       start: 0
       end: 146
-  ? |
-    import jakarta.persistence.criteria.Root;
-    class Foo {
-        Object bar(Root<Order> root) {
-            return root.join("items").get("sku");
-        }
-    }
-  : labels:
+  "import jakarta.persistence.criteria.Root;\nclass Foo {\n    Object bar(Root<Order> root) {\n        return root.join(\"items\").get(\"sku\");\n    }\n}\n":
+    labels:
     - source: root.join("items")
       style: primary
       start: 104
@@ -230,11 +194,11 @@ snapshots:
       style: secondary
       start: 104
       end: 108
-    - source: '"items"'
+    - source: "\"items\""
       style: secondary
       start: 114
       end: 121
-    - source: '"items"'
+    - source: "\"items\""
       style: secondary
       start: 114
       end: 121
@@ -252,14 +216,8 @@ snapshots:
       style: secondary
       start: 0
       end: 143
-  ? |
-    import jakarta.persistence.criteria.Root;
-    class Foo {
-        Object bar(Root<Order> root) {
-            return root.join("items");
-        }
-    }
-  : labels:
+  "import jakarta.persistence.criteria.Root;\nclass Foo {\n    Object bar(Root<Order> root) {\n        return root.join(\"items\");\n    }\n}\n":
+    labels:
     - source: root.join("items")
       style: primary
       start: 104
@@ -272,11 +230,11 @@ snapshots:
       style: secondary
       start: 104
       end: 108
-    - source: '"items"'
+    - source: "\"items\""
       style: secondary
       start: 114
       end: 121
-    - source: '"items"'
+    - source: "\"items\""
       style: secondary
       start: 114
       end: 121
@@ -294,14 +252,8 @@ snapshots:
       style: secondary
       start: 0
       end: 132
-  ? |
-    import jakarta.persistence.criteria.Root;
-    class Foo {
-        Object bar(Root<Order> root) {
-            return root.joinList("items");
-        }
-    }
-  : labels:
+  "import jakarta.persistence.criteria.Root;\nclass Foo {\n    Object bar(Root<Order> root) {\n        return root.joinList(\"items\");\n    }\n}\n":
+    labels:
     - source: root.joinList("items")
       style: primary
       start: 104
@@ -314,11 +266,11 @@ snapshots:
       style: secondary
       start: 104
       end: 108
-    - source: '"items"'
+    - source: "\"items\""
       style: secondary
       start: 118
       end: 125
-    - source: '"items"'
+    - source: "\"items\""
       style: secondary
       start: 118
       end: 125
@@ -336,14 +288,8 @@ snapshots:
       style: secondary
       start: 0
       end: 136
-  ? |
-    import jakarta.persistence.criteria.Root;
-    class Foo {
-        Predicate bar(Root<Order> root, CriteriaBuilder cb) {
-            return cb.equal(root.get("status"), "NEW");
-        }
-    }
-  : labels:
+  "import jakarta.persistence.criteria.Root;\nclass Foo {\n    Predicate bar(Root<Order> root, CriteriaBuilder cb) {\n        return cb.equal(root.get(\"status\"), \"NEW\");\n    }\n}\n":
+    labels:
     - source: root.get("status")
       style: primary
       start: 136
@@ -356,11 +302,11 @@ snapshots:
       style: secondary
       start: 136
       end: 140
-    - source: '"status"'
+    - source: "\"status\""
       style: secondary
       start: 145
       end: 153
-    - source: '"status"'
+    - source: "\"status\""
       style: secondary
       start: 145
       end: 153
@@ -378,14 +324,8 @@ snapshots:
       style: secondary
       start: 0
       end: 172
-  ? |
-    import jakarta.persistence.criteria.Root;
-    class Foo {
-        Specification<Order> bar() {
-            return (root, query, cb) -> cb.equal(root.get("status"), "NEW");
-        }
-    }
-  : labels:
+  "import jakarta.persistence.criteria.Root;\nclass Foo {\n    Specification<Order> bar() {\n        return (root, query, cb) -> cb.equal(root.get(\"status\"), \"NEW\");\n    }\n}\n":
+    labels:
     - source: root.get("status")
       style: primary
       start: 132
@@ -398,11 +338,11 @@ snapshots:
       style: secondary
       start: 132
       end: 136
-    - source: '"status"'
+    - source: "\"status\""
       style: secondary
       start: 141
       end: 149
-    - source: '"status"'
+    - source: "\"status\""
       style: secondary
       start: 141
       end: 149
@@ -420,14 +360,8 @@ snapshots:
       style: secondary
       start: 0
       end: 168
-  ? |
-    import javax.persistence.criteria.Root;
-    class Foo {
-        Object bar(Root<Order> root) {
-            return root.get("status");
-        }
-    }
-  : labels:
+  "import javax.persistence.criteria.Root;\nclass Foo {\n    Object bar(Root<Order> root) {\n        return root.get(\"status\");\n    }\n}\n":
+    labels:
     - source: root.get("status")
       style: primary
       start: 102
@@ -440,11 +374,11 @@ snapshots:
       style: secondary
       start: 102
       end: 106
-    - source: '"status"'
+    - source: "\"status\""
       style: secondary
       start: 111
       end: 119
-    - source: '"status"'
+    - source: "\"status\""
       style: secondary
       start: 111
       end: 119

@@ -1,100 +1,55 @@
 id: no-findall-for-count-or-filter
 snapshots:
-  ? |
-    class Foo {
-        List<Order> bar(OrderRepository repo) {
-            return repo.findAll().stream().filter(o -> o.isOpen()).toList();
-        }
-    }
-  : labels:
+  "class Foo {\n    List<Order> bar(OrderRepository repo) {\n        return repo.findAll().stream().filter(o -> o.isOpen()).toList();\n    }\n}\n":
+    labels:
     - source: repo.findAll().stream().filter(o -> o.isOpen())
       style: primary
       start: 71
       end: 118
-  ? |
-    class Foo {
-        boolean bar(OrderRepository repo) {
-            return repo.findAll().isEmpty();
-        }
-    }
-  : labels:
+  "class Foo {\n    boolean bar(OrderRepository repo) {\n        return repo.findAll().isEmpty();\n    }\n}\n":
+    labels:
     - source: repo.findAll().isEmpty()
       style: primary
       start: 67
       end: 91
-  ? |
-    class Foo {
-        boolean bar(OrderRepository repo) {
-            return repo.findAll().stream().anyMatch(Order::isOpen);
-        }
-    }
-  : labels:
+  "class Foo {\n    boolean bar(OrderRepository repo) {\n        return repo.findAll().stream().anyMatch(Order::isOpen);\n    }\n}\n":
+    labels:
     - source: repo.findAll().stream().anyMatch(Order::isOpen)
       style: primary
       start: 67
       end: 114
-  ? |
-    class Foo {
-        boolean bar(OrderRepository repo) {
-            return repo.findAll().stream().noneMatch(Order::isOpen);
-        }
-    }
-  : labels:
+  "class Foo {\n    boolean bar(OrderRepository repo) {\n        return repo.findAll().stream().noneMatch(Order::isOpen);\n    }\n}\n":
+    labels:
     - source: repo.findAll().stream().noneMatch(Order::isOpen)
       style: primary
       start: 67
       end: 115
-  ? |
-    class Foo {
-        int bar() {
-            return orderDao.findAll().size();
-        }
-    }
-  : labels:
+  "class Foo {\n    int bar() {\n        return orderDao.findAll().size();\n    }\n}\n":
+    labels:
     - source: orderDao.findAll().size()
       style: primary
       start: 43
       end: 68
-  ? |
-    class Foo {
-        int bar() {
-            return this.orderRepo.findAll().size();
-        }
-    }
-  : labels:
+  "class Foo {\n    int bar() {\n        return this.orderRepo.findAll().size();\n    }\n}\n":
+    labels:
     - source: this.orderRepo.findAll().size()
       style: primary
       start: 43
       end: 74
-  ? |
-    class Foo {
-        int bar(OrderRepository repo) {
-            return repo.findAll().size();
-        }
-    }
-  : labels:
+  "class Foo {\n    int bar(OrderRepository repo) {\n        return repo.findAll().size();\n    }\n}\n":
+    labels:
     - source: repo.findAll().size()
       style: primary
       start: 63
       end: 84
-  ? |
-    class Foo {
-        int bar(OrderRepository repo, Sort sort) {
-            return repo.findAll(sort).size();
-        }
-    }
-  : labels:
+  "class Foo {\n    int bar(OrderRepository repo, Sort sort) {\n        return repo.findAll(sort).size();\n    }\n}\n":
+    labels:
     - source: repo.findAll(sort).size()
       style: primary
       start: 74
       end: 99
-  ? |
-    class Foo {
-        long bar(OrderRepository repo) {
-            return repo.findAll().stream().count();
-        }
-    }
-  : labels:
+  "class Foo {\n    long bar(OrderRepository repo) {\n        return repo.findAll().stream().count();\n    }\n}\n":
+    labels:
     - source: repo.findAll().stream().count()
       style: primary
       start: 64

@@ -1,13 +1,7 @@
 id: generated-value-requires-strategy
 snapshots:
-  ? |
-    @Entity
-    class Order {
-        @Id
-        @GeneratedValue
-        private Long id;
-    }
-  : labels:
+  "@Entity\nclass Order {\n    @Id\n    @GeneratedValue\n    private Long id;\n}\n":
+    labels:
     - source: |-
         @Id
             @GeneratedValue
@@ -19,7 +13,7 @@ snapshots:
       style: secondary
       start: 35
       end: 49
-    - source: '@GeneratedValue'
+    - source: "@GeneratedValue"
       style: secondary
       start: 34
       end: 49
@@ -30,14 +24,8 @@ snapshots:
       style: secondary
       start: 26
       end: 61
-  ? |
-    @Entity
-    class Order {
-        @Id
-        @GeneratedValue()
-        private Long id;
-    }
-  : labels:
+  "@Entity\nclass Order {\n    @Id\n    @GeneratedValue()\n    private Long id;\n}\n":
+    labels:
     - source: |-
         @Id
             @GeneratedValue()
@@ -49,7 +37,7 @@ snapshots:
       style: secondary
       start: 35
       end: 49
-    - source: '@GeneratedValue()'
+    - source: "@GeneratedValue()"
       style: secondary
       start: 34
       end: 51
@@ -60,14 +48,8 @@ snapshots:
       style: secondary
       start: 26
       end: 63
-  ? |
-    @Entity
-    class Order {
-        @Id
-        @GeneratedValue(generator = "order_seq")
-        private Long id;
-    }
-  : labels:
+  "@Entity\nclass Order {\n    @Id\n    @GeneratedValue(generator = \"order_seq\")\n    private Long id;\n}\n":
+    labels:
     - source: |-
         @Id
             @GeneratedValue(generator = "order_seq")
@@ -79,7 +61,7 @@ snapshots:
       style: secondary
       start: 35
       end: 49
-    - source: '@GeneratedValue(generator = "order_seq")'
+    - source: "@GeneratedValue(generator = \"order_seq\")"
       style: secondary
       start: 34
       end: 74
@@ -90,14 +72,8 @@ snapshots:
       style: secondary
       start: 26
       end: 86
-  ? |
-    @Entity
-    class Order {
-        @Id
-        @GeneratedValue(strategy = GenerationType.AUTO)
-        private Long id;
-    }
-  : labels:
+  "@Entity\nclass Order {\n    @Id\n    @GeneratedValue(strategy = GenerationType.AUTO)\n    private Long id;\n}\n":
+    labels:
     - source: |-
         @Id
             @GeneratedValue(strategy = GenerationType.AUTO)
@@ -133,7 +109,7 @@ snapshots:
       style: secondary
       start: 50
       end: 80
-    - source: '@GeneratedValue(strategy = GenerationType.AUTO)'
+    - source: "@GeneratedValue(strategy = GenerationType.AUTO)"
       style: secondary
       start: 34
       end: 81
@@ -144,14 +120,8 @@ snapshots:
       style: secondary
       start: 26
       end: 93
-  ? |
-    @Entity
-    class Order {
-        @Id
-        @GeneratedValue(strategy = GenerationType.AUTO, generator = "order_seq")
-        private Long id;
-    }
-  : labels:
+  "@Entity\nclass Order {\n    @Id\n    @GeneratedValue(strategy = GenerationType.AUTO, generator = \"order_seq\")\n    private Long id;\n}\n":
+    labels:
     - source: |-
         @Id
             @GeneratedValue(strategy = GenerationType.AUTO, generator = "order_seq")
@@ -187,7 +157,7 @@ snapshots:
       style: secondary
       start: 50
       end: 80
-    - source: '@GeneratedValue(strategy = GenerationType.AUTO, generator = "order_seq")'
+    - source: "@GeneratedValue(strategy = GenerationType.AUTO, generator = \"order_seq\")"
       style: secondary
       start: 34
       end: 106

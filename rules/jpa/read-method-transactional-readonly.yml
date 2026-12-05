@@ -25,6 +25,19 @@ rule:
     - has:
         field: name
         regex: "^(find|get|read|query|count|exists|is|fetch|load|search)[A-Z].*$"
+    # These write by design, so readOnly = true would be wrong.
+    - not:
+        has:
+          field: name
+          regex: "(OrCreate|AndSave|OrUpdate)"
+    # jakarta.transaction.Transactional has no readOnly attribute.
+    - not:
+        inside:
+          kind: program
+          stopBy: end
+          has:
+            kind: import_declaration
+            regex: "jakarta\\.transaction\\.Transactional"
     - has:
         kind: modifiers
         has:

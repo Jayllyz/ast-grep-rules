@@ -28,6 +28,22 @@ valid:
             return Optional.empty();
         }
     }
+  - |
+    interface R {
+        java.util.Optional<U> findById(Long id);
+    }
+  - |
+    interface R {
+        Mono<U> findById(Long id);
+    }
+  - |
+    interface R {
+        CompletableFuture<U> findById(Long id);
+    }
+  - |
+    interface R {
+        Uni<U> findById(Long id);
+    }
 invalid:
   - |
     interface CustomerRepository {

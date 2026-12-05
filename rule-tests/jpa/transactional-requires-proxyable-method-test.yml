@@ -46,6 +46,12 @@ valid:
         }
         private void helper() {}
     }
+  - |
+    class Foo {
+        @Transactional
+        @Operation(description = "not final at all")
+        public void bar() {}
+    }
 invalid:
   - |
     class Foo {

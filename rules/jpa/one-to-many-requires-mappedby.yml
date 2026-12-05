@@ -10,25 +10,37 @@ metadata:
   category: jpa
 rule:
   kind: field_declaration
-  has:
-    kind: modifiers
-    has:
-      any:
-        - kind: marker_annotation
-          has:
-            field: name
-            regex: "^OneToMany$"
-        - kind: annotation
-          all:
-            - has:
+  all:
+    - has:
+        kind: modifiers
+        has:
+          any:
+            - kind: marker_annotation
+              has:
                 field: name
                 regex: "^OneToMany$"
-            - not:
-                has:
-                  field: arguments
-                  has:
-                    kind: element_value_pair
+            - kind: annotation
+              all:
+                - has:
+                    field: name
+                    regex: "^OneToMany$"
+                - not:
                     has:
-                      field: key
-                      regex: "^mappedBy$"
-                  stopBy: end
+                      field: arguments
+                      has:
+                        kind: element_value_pair
+                        has:
+                          field: key
+                          regex: "^mappedBy$"
+                      stopBy: end
+    # An explicit join column/table is a deliberate unidirectional mapping.
+    - not:
+        has:
+          kind: modifiers
+          has:
+            any:
+              - kind: annotation
+              - kind: marker_annotation
+            has:
+              field: name
+              regex: "^(JoinColumn|JoinTable)$"

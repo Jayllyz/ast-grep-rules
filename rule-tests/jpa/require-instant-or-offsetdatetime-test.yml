@@ -27,6 +27,22 @@ valid:
         private Date createdAt;
         private LocalDateTime placedAt;
     }
+  - |
+    @Entity
+    class Order {
+        @Transient
+        private Date cached;
+    }
+  - |
+    @Entity
+    class Order {
+        private static Date EPOCH;
+    }
+  - |
+    @Entity
+    class Order {
+        private java.sql.Date birth;
+    }
 invalid:
   - |
     @Entity

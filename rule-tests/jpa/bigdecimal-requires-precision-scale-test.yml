@@ -32,6 +32,31 @@ valid:
         @Column(precision = 12, scale = 2)
         private BigDecimal amount;
     }
+  - |
+    @Entity
+    class Order {
+        @Transient
+        private BigDecimal total;
+    }
+  - |
+    @Entity
+    class Order {
+        @Formula("(select 1)")
+        private BigDecimal calc;
+    }
+  - |
+    @Entity
+    class Order {
+        @Column(columnDefinition = "numeric(19,2)")
+        private BigDecimal price;
+    }
+  - |
+    @Entity
+    class Order {
+        static class Dto {
+            BigDecimal x;
+        }
+    }
 invalid:
   - |
     @Entity

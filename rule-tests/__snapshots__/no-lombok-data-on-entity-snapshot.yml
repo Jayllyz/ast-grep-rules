@@ -1,11 +1,7 @@
 id: no-lombok-data-on-entity
 snapshots:
-  ? |
-    @Data
-    @Entity
-    class Order {
-    }
-  : labels:
+  "@Data\n@Entity\nclass Order {\n}\n":
+    labels:
     - source: |-
         @Data
         @Entity
@@ -18,7 +14,7 @@ snapshots:
       style: secondary
       start: 7
       end: 13
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 6
       end: 13
@@ -32,7 +28,7 @@ snapshots:
       style: secondary
       start: 1
       end: 5
-    - source: '@Data'
+    - source: "@Data"
       style: secondary
       start: 0
       end: 5
@@ -42,12 +38,8 @@ snapshots:
       style: secondary
       start: 0
       end: 13
-  ? |
-    @Entity
-    @Data
-    class Order {
-    }
-  : labels:
+  "@Entity\n@Data\nclass Order {\n}\n":
+    labels:
     - source: |-
         @Entity
         @Data
@@ -60,7 +52,7 @@ snapshots:
       style: secondary
       start: 1
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
@@ -74,7 +66,7 @@ snapshots:
       style: secondary
       start: 9
       end: 13
-    - source: '@Data'
+    - source: "@Data"
       style: secondary
       start: 8
       end: 13
@@ -84,12 +76,8 @@ snapshots:
       style: secondary
       start: 0
       end: 13
-  ? |
-    @Entity
-    @Data(staticConstructor = "of")
-    class Order {
-    }
-  : labels:
+  "@Entity\n@Data(staticConstructor = \"of\")\nclass Order {\n}\n":
+    labels:
     - source: |-
         @Entity
         @Data(staticConstructor = "of")
@@ -102,7 +90,7 @@ snapshots:
       style: secondary
       start: 1
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
@@ -116,7 +104,7 @@ snapshots:
       style: secondary
       start: 9
       end: 13
-    - source: '@Data(staticConstructor = "of")'
+    - source: "@Data(staticConstructor = \"of\")"
       style: secondary
       start: 8
       end: 39
@@ -126,12 +114,8 @@ snapshots:
       style: secondary
       start: 0
       end: 39
-  ? |
-    @Entity
-    @EqualsAndHashCode
-    class Order {
-    }
-  : labels:
+  "@Entity\n@EqualsAndHashCode\nclass Order {\n}\n":
+    labels:
     - source: |-
         @Entity
         @EqualsAndHashCode
@@ -144,7 +128,7 @@ snapshots:
       style: secondary
       start: 1
       end: 7
-    - source: '@Entity'
+    - source: "@Entity"
       style: secondary
       start: 0
       end: 7
@@ -158,7 +142,7 @@ snapshots:
       style: secondary
       start: 9
       end: 26
-    - source: '@EqualsAndHashCode'
+    - source: "@EqualsAndHashCode"
       style: secondary
       start: 8
       end: 26
@@ -168,3 +152,41 @@ snapshots:
       style: secondary
       start: 0
       end: 26
+  "@Entity(name = \"Foo\")\n@Data\nclass Foo {\n}\n":
+    labels:
+    - source: |-
+        @Entity(name = "Foo")
+        @Data
+        class Foo {
+        }
+      style: primary
+      start: 0
+      end: 41
+    - source: Entity
+      style: secondary
+      start: 1
+      end: 7
+    - source: "@Entity(name = \"Foo\")"
+      style: secondary
+      start: 0
+      end: 21
+    - source: |-
+        @Entity(name = "Foo")
+        @Data
+      style: secondary
+      start: 0
+      end: 27
+    - source: Data
+      style: secondary
+      start: 23
+      end: 27
+    - source: "@Data"
+      style: secondary
+      start: 22
+      end: 27
+    - source: |-
+        @Entity(name = "Foo")
+        @Data
+      style: secondary
+      start: 0
+      end: 27

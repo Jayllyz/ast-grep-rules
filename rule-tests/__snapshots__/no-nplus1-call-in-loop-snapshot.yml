@@ -1,14 +1,7 @@
 id: no-nplus1-call-in-loop
 snapshots:
-  ? |
-    class Foo {
-        void bar(List<Long> ids) {
-            for (Long id : ids) {
-                orderRepository.findAll();
-            }
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(List<Long> ids) {\n        for (Long id : ids) {\n            orderRepository.findAll();\n        }\n    }\n}\n":
+    labels:
     - source: orderRepository.findAll()
       style: primary
       start: 85
@@ -28,15 +21,8 @@ snapshots:
       style: secondary
       start: 85
       end: 100
-  ? |
-    class Foo {
-        void bar(List<Long> ids) {
-            for (Long id : ids) {
-                orderRepository.findById(id);
-            }
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(List<Long> ids) {\n        for (Long id : ids) {\n            orderRepository.findById(id);\n        }\n    }\n}\n":
+    labels:
     - source: orderRepository.findById(id)
       style: primary
       start: 85
@@ -56,15 +42,8 @@ snapshots:
       style: secondary
       start: 85
       end: 100
-  ? |
-    class Foo {
-        void bar(List<Long> ids) {
-            for (Long id : ids) {
-                orderRepository.findByStatus(id);
-            }
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(List<Long> ids) {\n        for (Long id : ids) {\n            orderRepository.findByStatus(id);\n        }\n    }\n}\n":
+    labels:
     - source: orderRepository.findByStatus(id)
       style: primary
       start: 85
@@ -84,15 +63,8 @@ snapshots:
       style: secondary
       start: 85
       end: 100
-  ? |
-    class Foo {
-        void bar(List<Long> ids) {
-            for (Long id : ids) {
-                orders.findByStatus(id);
-            }
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(List<Long> ids) {\n        for (Long id : ids) {\n            orders.findByStatus(id);\n        }\n    }\n}\n":
+    labels:
     - source: orders.findByStatus(id)
       style: primary
       start: 85
@@ -112,16 +84,90 @@ snapshots:
       style: secondary
       start: 92
       end: 104
-  ? |
-    class Foo {
-        void bar(List<Long> ids) {
-            int i = 0;
-            while (i < ids.size()) {
-                orderDao.getById(ids.get(i++));
-            }
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(List<Long> ids) {\n        for (Long id : ids) {\n            userRepository.count();\n            userRepository.delete(id);\n        }\n    }\n}\n":
+    labels:
+    - source: userRepository.count()
+      style: primary
+      start: 85
+      end: 107
+    - source: count
+      style: secondary
+      start: 100
+      end: 105
+    - source: |-
+        for (Long id : ids) {
+                    userRepository.count();
+                    userRepository.delete(id);
+                }
+      style: secondary
+      start: 51
+      end: 157
+    - source: userRepository
+      style: secondary
+      start: 85
+      end: 99
+  "class Foo {\n    void bar(List<Long> ids) {\n        ids.forEach(id -> userRepository.findById(id));\n    }\n}\n":
+    labels:
+    - source: userRepository.findById(id)
+      style: primary
+      start: 69
+      end: 96
+    - source: findById
+      style: secondary
+      start: 84
+      end: 92
+    - source: forEach
+      style: secondary
+      start: 55
+      end: 62
+    - source: ids.forEach(id -> userRepository.findById(id))
+      style: secondary
+      start: 51
+      end: 97
+    - source: (id -> userRepository.findById(id))
+      style: secondary
+      start: 62
+      end: 97
+    - source: id -> userRepository.findById(id)
+      style: secondary
+      start: 63
+      end: 96
+    - source: userRepository
+      style: secondary
+      start: 69
+      end: 83
+  "class Foo {\n    void bar(List<Long> ids) {\n        ids.stream().map(id -> userRepository.findById(id).get()).toList();\n    }\n}\n":
+    labels:
+    - source: userRepository.findById(id)
+      style: primary
+      start: 74
+      end: 101
+    - source: findById
+      style: secondary
+      start: 89
+      end: 97
+    - source: map
+      style: secondary
+      start: 64
+      end: 67
+    - source: ids.stream().map(id -> userRepository.findById(id).get())
+      style: secondary
+      start: 51
+      end: 108
+    - source: (id -> userRepository.findById(id).get())
+      style: secondary
+      start: 67
+      end: 108
+    - source: id -> userRepository.findById(id).get()
+      style: secondary
+      start: 68
+      end: 107
+    - source: userRepository
+      style: secondary
+      start: 74
+      end: 88
+  "class Foo {\n    void bar(List<Long> ids) {\n        int i = 0;\n        while (i < ids.size()) {\n            orderDao.getById(ids.get(i++));\n        }\n    }\n}\n":
+    labels:
     - source: orderDao.getById(ids.get(i++))
       style: primary
       start: 107

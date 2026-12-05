@@ -55,6 +55,13 @@ valid:
             return root.get(Order_.status);
         }
     }
+  - |
+    import jakarta.persistence.EntityManager;
+    class Foo {
+        String bar(JsonNode root) {
+            return root.get("name").asText();
+        }
+    }
 invalid:
   - |
     import jakarta.persistence.criteria.Root;

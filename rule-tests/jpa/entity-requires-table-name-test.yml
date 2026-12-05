@@ -51,3 +51,9 @@ invalid:
         @Id
         private Long id;
     }
+  - |
+    @Entity(name = "Foo")
+    class Foo {
+        @Id
+        private Long id;
+    }

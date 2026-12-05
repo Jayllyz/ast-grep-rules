@@ -1,11 +1,7 @@
 id: enumerated-requires-string
 snapshots:
-  ? |
-    class Order {
-        @Enumerated
-        private Status status;
-    }
-  : labels:
+  "class Order {\n    @Enumerated\n    private Status status;\n}\n":
+    labels:
     - source: |-
         @Enumerated
             private Status status;
@@ -16,7 +12,7 @@ snapshots:
       style: secondary
       start: 19
       end: 29
-    - source: '@Enumerated'
+    - source: "@Enumerated"
       style: secondary
       start: 18
       end: 29
@@ -26,12 +22,8 @@ snapshots:
       style: secondary
       start: 18
       end: 41
-  ? |
-    class Order {
-        @Enumerated()
-        private Status status;
-    }
-  : labels:
+  "class Order {\n    @Enumerated()\n    private Status status;\n}\n":
+    labels:
     - source: |-
         @Enumerated()
             private Status status;
@@ -42,7 +34,7 @@ snapshots:
       style: secondary
       start: 19
       end: 29
-    - source: '@Enumerated()'
+    - source: "@Enumerated()"
       style: secondary
       start: 18
       end: 31
@@ -52,12 +44,8 @@ snapshots:
       style: secondary
       start: 18
       end: 43
-  ? |
-    class Order {
-        @Enumerated(EnumType.ORDINAL)
-        private Status status;
-    }
-  : labels:
+  "class Order {\n    @Enumerated(EnumType.ORDINAL)\n    private Status status;\n}\n":
+    labels:
     - source: |-
         @Enumerated(EnumType.ORDINAL)
             private Status status;
@@ -68,7 +56,7 @@ snapshots:
       style: secondary
       start: 19
       end: 29
-    - source: '@Enumerated(EnumType.ORDINAL)'
+    - source: "@Enumerated(EnumType.ORDINAL)"
       style: secondary
       start: 18
       end: 47
@@ -78,12 +66,30 @@ snapshots:
       style: secondary
       start: 18
       end: 59
-  ? |
-    class Order {
-        @Enumerated(jakarta.persistence.EnumType.ORDINAL)
-        private Status status;
-    }
-  : labels:
+  "class Order {\n    @Enumerated(ORDINAL)\n    private Status status;\n}\n":
+    labels:
+    - source: |-
+        @Enumerated(ORDINAL)
+            private Status status;
+      style: primary
+      start: 18
+      end: 65
+    - source: Enumerated
+      style: secondary
+      start: 19
+      end: 29
+    - source: "@Enumerated(ORDINAL)"
+      style: secondary
+      start: 18
+      end: 38
+    - source: |-
+        @Enumerated(ORDINAL)
+            private
+      style: secondary
+      start: 18
+      end: 50
+  "class Order {\n    @Enumerated(jakarta.persistence.EnumType.ORDINAL)\n    private Status status;\n}\n":
+    labels:
     - source: |-
         @Enumerated(jakarta.persistence.EnumType.ORDINAL)
             private Status status;
@@ -94,7 +100,7 @@ snapshots:
       style: secondary
       start: 19
       end: 29
-    - source: '@Enumerated(jakarta.persistence.EnumType.ORDINAL)'
+    - source: "@Enumerated(jakarta.persistence.EnumType.ORDINAL)"
       style: secondary
       start: 18
       end: 67
@@ -104,12 +110,8 @@ snapshots:
       style: secondary
       start: 18
       end: 79
-  ? |
-    class Order {
-        @Enumerated(value = EnumType.ORDINAL)
-        private Status status;
-    }
-  : labels:
+  "class Order {\n    @Enumerated(value = EnumType.ORDINAL)\n    private Status status;\n}\n":
+    labels:
     - source: |-
         @Enumerated(value = EnumType.ORDINAL)
             private Status status;
@@ -120,7 +122,7 @@ snapshots:
       style: secondary
       start: 19
       end: 29
-    - source: '@Enumerated(value = EnumType.ORDINAL)'
+    - source: "@Enumerated(value = EnumType.ORDINAL)"
       style: secondary
       start: 18
       end: 55

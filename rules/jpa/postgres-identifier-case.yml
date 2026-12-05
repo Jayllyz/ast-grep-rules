@@ -24,7 +24,11 @@ rule:
                 regex: "^name$"
             - has:
                 field: value
-                pattern: $NAME
+                all:
+                  - pattern: $NAME
+                  # An escaped-quote value is already a quoted identifier.
+                  - not:
+                      regex: '^"\\"'
 constraints:
   NAME:
     regex: '"[^"]*[a-z][^"]*[A-Z][^"]*"|"[^"]*[A-Z][^"]*[a-z][^"]*"'

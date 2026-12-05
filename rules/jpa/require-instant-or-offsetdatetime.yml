@@ -11,20 +11,31 @@ metadata:
   category: jpa
 rule:
   kind: field_declaration
-  has:
-    field: type
-    regex: "(^|\\.)(Date|LocalDateTime)$"
-  # Only persisted classes map to a timestamptz column, not DTOs.
-  inside:
-    kind: class_body
-    inside:
-      kind: class_declaration
-      has:
-        kind: modifiers
+  all:
+    - has:
+        field: type
+        regex: "^((java\\.util\\.)?Date|(java\\.time\\.)?LocalDateTime)$"
+    - not:
         has:
-          any:
-            - kind: annotation
-            - kind: marker_annotation
+          kind: modifiers
           has:
-            field: name
-            regex: "^(Entity|Embeddable|MappedSuperclass)$"
+            any:
+              - kind: marker_annotation
+                has:
+                  field: name
+                  regex: "^Transient$"
+              - regex: "^static$"
+    # Only persisted classes map to a timestamptz column, not DTOs.
+    - inside:
+        kind: class_body
+        inside:
+          kind: class_declaration
+          has:
+            kind: modifiers
+            has:
+              any:
+                - kind: annotation
+                - kind: marker_annotation
+              has:
+                field: name
+                regex: "^(Entity|Embeddable|MappedSuperclass)$"

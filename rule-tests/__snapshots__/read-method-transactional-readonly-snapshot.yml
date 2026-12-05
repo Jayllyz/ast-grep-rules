@@ -1,13 +1,7 @@
 id: read-method-transactional-readonly
 snapshots:
-  ? |
-    class CustomerService {
-        @Transactional
-        Customer getById(Long id) {
-            return repo.getById(id);
-        }
-    }
-  : labels:
+  "class CustomerService {\n    @Transactional\n    Customer getById(Long id) {\n        return repo.getById(id);\n    }\n}\n":
+    labels:
     - source: |-
         @Transactional
             Customer getById(Long id) {
@@ -24,22 +18,16 @@ snapshots:
       style: secondary
       start: 29
       end: 42
-    - source: '@Transactional'
+    - source: "@Transactional"
       style: secondary
       start: 28
       end: 42
-    - source: '@Transactional'
+    - source: "@Transactional"
       style: secondary
       start: 28
       end: 42
-  ? |
-    class CustomerService {
-        @Transactional
-        List<Customer> findCustomers() {
-            return repo.findAll();
-        }
-    }
-  : labels:
+  "class CustomerService {\n    @Transactional\n    List<Customer> findCustomers() {\n        return repo.findAll();\n    }\n}\n":
+    labels:
     - source: |-
         @Transactional
             List<Customer> findCustomers() {
@@ -56,22 +44,16 @@ snapshots:
       style: secondary
       start: 29
       end: 42
-    - source: '@Transactional'
+    - source: "@Transactional"
       style: secondary
       start: 28
       end: 42
-    - source: '@Transactional'
+    - source: "@Transactional"
       style: secondary
       start: 28
       end: 42
-  ? |
-    class CustomerService {
-        @Transactional
-        boolean existsByEmail(String email) {
-            return repo.existsByEmail(email);
-        }
-    }
-  : labels:
+  "class CustomerService {\n    @Transactional\n    boolean existsByEmail(String email) {\n        return repo.existsByEmail(email);\n    }\n}\n":
+    labels:
     - source: |-
         @Transactional
             boolean existsByEmail(String email) {
@@ -88,22 +70,16 @@ snapshots:
       style: secondary
       start: 29
       end: 42
-    - source: '@Transactional'
+    - source: "@Transactional"
       style: secondary
       start: 28
       end: 42
-    - source: '@Transactional'
+    - source: "@Transactional"
       style: secondary
       start: 28
       end: 42
-  ? |
-    class CustomerService {
-        @Transactional
-        long countActive() {
-            return repo.count();
-        }
-    }
-  : labels:
+  "class CustomerService {\n    @Transactional\n    long countActive() {\n        return repo.count();\n    }\n}\n":
+    labels:
     - source: |-
         @Transactional
             long countActive() {
@@ -120,11 +96,11 @@ snapshots:
       style: secondary
       start: 29
       end: 42
-    - source: '@Transactional'
+    - source: "@Transactional"
       style: secondary
       start: 28
       end: 42
-    - source: '@Transactional'
+    - source: "@Transactional"
       style: secondary
       start: 28
       end: 42
