@@ -18,4 +18,7 @@ rule:
       - kind: enhanced_for_statement
       - kind: while_statement
       - kind: do_statement
-    stopBy: end
+    stopBy:
+      any:
+        - kind: lambda_expression
+        - kind: class_body

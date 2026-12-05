@@ -1,23 +1,13 @@
 id: collectors-tolist-to-stream-tolist
 snapshots:
-  ? |
-    class Foo {
-        List<String> bad() {
-            return items.stream().collect(java.util.stream.Collectors.toList());
-        }
-    }
-  : labels:
+  "class Foo {\n    List<String> bad() {\n        return items.stream().collect(java.util.stream.Collectors.toList());\n    }\n}\n":
+    labels:
     - source: items.stream().collect(java.util.stream.Collectors.toList())
       style: primary
       start: 52
       end: 112
-  ? |
-    class Foo {
-        List<String> bad() {
-            return items.stream().map(String::trim).collect(Collectors.toList());
-        }
-    }
-  : labels:
+  "class Foo {\n    List<String> bad() {\n        return items.stream().map(String::trim).collect(Collectors.toList());\n    }\n}\n":
+    labels:
     - source: items.stream().map(String::trim).collect(Collectors.toList())
       style: primary
       start: 52

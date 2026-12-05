@@ -14,6 +14,17 @@ valid:
             return "constant";
         }
     }
+  - |
+    class Foo {
+        String bar(Matcher m) {
+            StringBuffer sb = new StringBuffer();
+            while (m.find()) {
+                m.appendReplacement(sb, "x");
+            }
+            m.appendTail(sb);
+            return sb.toString();
+        }
+    }
 invalid:
   - |
     class Foo {

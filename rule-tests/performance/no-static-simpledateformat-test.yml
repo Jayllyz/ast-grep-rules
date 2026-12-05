@@ -29,3 +29,7 @@ invalid:
     class Foo {
         static SimpleDateFormat fmt;
     }
+  - |
+    class Foo {
+        static final DateFormat FMT = new SimpleDateFormat("yyyy-MM-dd");
+    }

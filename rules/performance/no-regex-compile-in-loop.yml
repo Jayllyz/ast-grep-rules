@@ -12,10 +12,20 @@ rule:
   any:
     - pattern: Pattern.compile($$$ARGS)
     - pattern: java.util.regex.Pattern.compile($$$ARGS)
+  # a non-literal regex usually varies per iteration and cannot be hoisted
+  has:
+    field: arguments
+    has:
+      nthChild: 1
+      kind: string_literal
   inside:
+    field: body
+    stopBy:
+      any:
+        - kind: lambda_expression
+        - kind: class_body
     any:
       - kind: for_statement
       - kind: enhanced_for_statement
       - kind: while_statement
       - kind: do_statement
-    stopBy: end

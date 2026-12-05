@@ -2,7 +2,7 @@ id: no-static-simpledateformat
 language: java
 severity: warning
 message: >-
-  A static SimpleDateFormat is shared mutable state: SimpleDateFormat is
+  A static SimpleDateFormat (or DateFormat) is shared mutable state: SimpleDateFormat is
   not thread-safe, so concurrent format/parse calls can throw or return
   wrong results. Use the immutable DateTimeFormatter, or keep the
   formatter per-request or in a ThreadLocal.
@@ -16,4 +16,4 @@ rule:
         regex: "\\bstatic\\b"
     - has:
         field: type
-        regex: "SimpleDateFormat$"
+        regex: "\\b(Simple)?DateFormat$"

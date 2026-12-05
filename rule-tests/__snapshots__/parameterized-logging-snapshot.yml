@@ -6,14 +6,22 @@ snapshots:
       style: primary
       start: 49
       end: 92
+    - source: log
+      style: secondary
+      start: 49
+      end: 52
+    - source: error
+      style: secondary
+      start: 53
+      end: 58
     - source: "\"failed: \""
       style: secondary
       start: 59
       end: 69
-    - source: ex
+    - source: ex.getMessage()
       style: secondary
       start: 72
-      end: 74
+      end: 87
     - source: "\"failed: \" + ex.getMessage()"
       style: secondary
       start: 59
@@ -28,6 +36,14 @@ snapshots:
       style: primary
       start: 49
       end: 76
+    - source: log
+      style: secondary
+      start: 49
+      end: 52
+    - source: debug
+      style: secondary
+      start: 53
+      end: 58
     - source: "\"value=\""
       style: secondary
       start: 59
@@ -50,6 +66,14 @@ snapshots:
       style: primary
       start: 46
       end: 75
+    - source: logger
+      style: secondary
+      start: 46
+      end: 52
+    - source: info
+      style: secondary
+      start: 53
+      end: 57
     - source: "\"count=\""
       style: secondary
       start: 58
@@ -72,6 +96,14 @@ snapshots:
       style: primary
       start: 49
       end: 79
+    - source: log
+      style: secondary
+      start: 49
+      end: 52
+    - source: warn
+      style: secondary
+      start: 53
+      end: 57
     - source: "\"x=\""
       style: secondary
       start: 58
@@ -94,6 +126,14 @@ snapshots:
       style: primary
       start: 44
       end: 65
+    - source: LOG
+      style: secondary
+      start: 44
+      end: 47
+    - source: trace
+      style: secondary
+      start: 48
+      end: 53
     - source: "\"id=\""
       style: secondary
       start: 54

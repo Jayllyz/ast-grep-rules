@@ -1,15 +1,7 @@
 id: no-simpledateformat-in-loop
 snapshots:
-  ? |
-    class Foo {
-        void bar(List<Date> dates) {
-            for (Date d : dates) {
-                SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd");
-                use(fmt.format(d));
-            }
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(List<Date> dates) {\n        for (Date d : dates) {\n            SimpleDateFormat fmt = new SimpleDateFormat(\"yyyy-MM-dd\");\n            use(fmt.format(d));\n        }\n    }\n}\n":
+    labels:
     - source: new SimpleDateFormat("yyyy-MM-dd")
       style: primary
       start: 111
@@ -22,17 +14,8 @@ snapshots:
       style: secondary
       start: 53
       end: 188
-  ? |
-    class Foo {
-        void bar(List<Date> dates) {
-            int i = 0;
-            while (i < dates.size()) {
-                use(new SimpleDateFormat("yyyy-MM-dd").format(dates.get(i)));
-                i++;
-            }
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(List<Date> dates) {\n        int i = 0;\n        while (i < dates.size()) {\n            use(new SimpleDateFormat(\"yyyy-MM-dd\").format(dates.get(i)));\n            i++;\n        }\n    }\n}\n":
+    labels:
     - source: new SimpleDateFormat("yyyy-MM-dd")
       style: primary
       start: 115

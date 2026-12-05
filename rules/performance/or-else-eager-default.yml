@@ -15,4 +15,5 @@ rule:
     field: arguments
     has:
       kind: object_creation_expression
-      stopBy: end
+      # a lambda body runs lazily
+      stopBy: { kind: lambda_expression }

@@ -1,10 +1,7 @@
 id: no-static-simpledateformat
 snapshots:
-  ? |
-    class Foo {
-        private static final SimpleDateFormat FMT = new SimpleDateFormat("yyyy-MM-dd");
-    }
-  : labels:
+  "class Foo {\n    private static final SimpleDateFormat FMT = new SimpleDateFormat(\"yyyy-MM-dd\");\n}\n":
+    labels:
     - source: private static final SimpleDateFormat FMT = new SimpleDateFormat("yyyy-MM-dd");
       style: primary
       start: 16
@@ -17,11 +14,8 @@ snapshots:
       style: secondary
       start: 37
       end: 53
-  ? |
-    class Foo {
-        static SimpleDateFormat fmt;
-    }
-  : labels:
+  "class Foo {\n    static SimpleDateFormat fmt;\n}\n":
+    labels:
     - source: static SimpleDateFormat fmt;
       style: primary
       start: 16
@@ -33,4 +27,18 @@ snapshots:
     - source: SimpleDateFormat
       style: secondary
       start: 23
+      end: 39
+  "class Foo {\n    static final DateFormat FMT = new SimpleDateFormat(\"yyyy-MM-dd\");\n}\n":
+    labels:
+    - source: static final DateFormat FMT = new SimpleDateFormat("yyyy-MM-dd");
+      style: primary
+      start: 16
+      end: 81
+    - source: static final
+      style: secondary
+      start: 16
+      end: 28
+    - source: DateFormat
+      style: secondary
+      start: 29
       end: 39

@@ -12,6 +12,18 @@ valid:
             return items.stream().collect(Collectors.toUnmodifiableList());
         }
     }
+  - |
+    class Foo {
+        Mono<List<String>> good(Flux<String> flux) {
+            return flux.collect(Collectors.toList());
+        }
+    }
+  - |
+    class Foo {
+        void good(List<String> xs) {
+            Collections.sort(xs.stream().collect(Collectors.toList()));
+        }
+    }
 invalid:
   - |
     class Foo {
