@@ -1,0 +1,31 @@
+id: no-bigdecimal-equals
+language: java
+severity: error
+message: >-
+  BigDecimal.equals also compares scale, so 0.00 is not equal to 0 and
+  2.50 is not equal to 2.5. Values parsed from JSON, DB columns or
+  arithmetic often carry a different scale than the constant. Compare
+  numerically with a.compareTo(b) == 0 (or signum() == 0 for zero).
+metadata:
+  category: java
+rule:
+  kind: method_invocation
+  has:
+    field: name
+    regex: "^equals$"
+  any:
+    - has:
+        field: object
+        matches: bigdecimal-value
+    - has:
+        field: arguments
+        has:
+          matches: bigdecimal-value
+utils:
+  bigdecimal-value:
+    any:
+      - kind: field_access
+        regex: "^(java\\.math\\.)?BigDecimal\\.(ZERO|ONE|TWO|TEN)$"
+      - pattern: new BigDecimal($$$)
+      - pattern: new java.math.BigDecimal($$$)
+      - pattern: BigDecimal.valueOf($$$)

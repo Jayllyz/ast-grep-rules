@@ -62,6 +62,7 @@ See [`rules/`](rules) for the full rule definitions, grouped into `jpa/`, `perfo
 - [`no-new-string`](rules/java/no-new-string.yml): no `new String()`/`new String("literal")`, use the literal/argument directly.
 - [`no-string-reference-equality`](rules/java/no-string-reference-equality.yml): no `==`/`!=` against a string literal, use `"lit".equals(s)`, `Objects.equals(a, b)` or a `switch` on the string.
 - [`no-bigdecimal-double-constructor`](rules/java/no-bigdecimal-double-constructor.yml): no `new BigDecimal(double)`, use `valueOf` or the `String` ctor.
+- [`no-bigdecimal-equals`](rules/java/no-bigdecimal-equals.yml): no `equals` against a `BigDecimal` constant or new value (it compares scale), use `compareTo(...) == 0` or `signum() == 0`.
 - [`prefer-isempty`](rules/java/prefer-isempty.yml): use `isEmpty()` instead of `size()/length() == 0` or `equals("")`.
 - [`instanceof-pattern-variable`](rules/java/instanceof-pattern-variable.yml): use `if (x instanceof Foo f)` instead of a separate `instanceof` check plus cast.
 - [`sealed-switch-default-throw`](rules/java/sealed-switch-default-throw.yml): a pattern-matching `switch` with a throwing `default` usually means the type should be sealed.
