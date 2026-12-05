@@ -27,6 +27,17 @@ valid:
     final class Absent<T> {
         static final Absent<Object> INSTANCE = new Absent<>();
     }
+  - |
+    class A {
+        Supplier<String> s = () -> {
+            Optional<String> o = Optional.empty();
+            return o.orElse("");
+        };
+    }
+  - |
+    class A {
+        private final Supplier<Optional<String>> s = null;
+    }
 invalid:
   - |
     class Foo {

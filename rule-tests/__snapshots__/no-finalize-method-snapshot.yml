@@ -1,13 +1,7 @@
 id: no-finalize-method
 snapshots:
-  ? |
-    class Foo {
-        @Override
-        protected void finalize() throws Throwable {
-            super.finalize();
-        }
-    }
-  : labels:
+  "class Foo {\n    @Override\n    protected void finalize() throws Throwable {\n        super.finalize();\n    }\n}\n":
+    labels:
     - source: |-
         @Override
             protected void finalize() throws Throwable {
@@ -20,16 +14,16 @@ snapshots:
       style: secondary
       start: 45
       end: 53
+    - source: void
+      style: secondary
+      start: 40
+      end: 44
     - source: ()
       style: secondary
       start: 53
       end: 55
-  ? |
-    class Foo {
-        protected void finalize() {
-        }
-    }
-  : labels:
+  "class Foo {\n    protected void finalize() {\n    }\n}\n":
+    labels:
     - source: |-
         protected void finalize() {
             }
@@ -40,16 +34,16 @@ snapshots:
       style: secondary
       start: 31
       end: 39
+    - source: void
+      style: secondary
+      start: 26
+      end: 30
     - source: ()
       style: secondary
       start: 39
       end: 41
-  ? |
-    class Foo {
-        public void finalize() {
-        }
-    }
-  : labels:
+  "class Foo {\n    public void finalize() {\n    }\n}\n":
+    labels:
     - source: |-
         public void finalize() {
             }
@@ -60,6 +54,10 @@ snapshots:
       style: secondary
       start: 28
       end: 36
+    - source: void
+      style: secondary
+      start: 23
+      end: 27
     - source: ()
       style: secondary
       start: 36

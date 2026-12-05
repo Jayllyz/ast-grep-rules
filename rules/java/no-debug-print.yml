@@ -24,16 +24,21 @@ metadata:
 rule:
   all:
     - any:
-        - pattern: System.out.println($$$)
-        - pattern: System.err.println($$$)
+        - pattern: System.$STREAM.$PRINT($$$)
         - pattern: $EXC.printStackTrace()
     - not:
         inside:
           kind: class_declaration
           stopBy: end
           has:
-            kind: method_declaration
-            stopBy: end
+            kind: class_body
             has:
-              field: name
-              regex: "^main$"
+              kind: method_declaration
+              has:
+                field: name
+                regex: "^main$"
+constraints:
+  STREAM:
+    regex: "^(out|err)$"
+  PRINT:
+    regex: "^(print|println|printf|format)$"

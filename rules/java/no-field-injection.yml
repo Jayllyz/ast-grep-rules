@@ -22,8 +22,8 @@ rule:
         - kind: marker_annotation
           has:
             field: name
-            regex: "^(Autowired|Inject)$"
+            regex: "(^|\\.)(Autowired|Inject)$"
         - kind: annotation
           has:
             field: name
-            regex: "^(Autowired|Inject)$"
+            regex: "(^|\\.)(Autowired|Inject)$"

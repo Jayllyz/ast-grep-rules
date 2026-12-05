@@ -15,6 +15,12 @@ valid:
             task.stop();
         }
     }
+  - |
+    class A {
+        void f(Worker workerThread) {
+            workerThread.getServer().stop();
+        }
+    }
 invalid:
   - |
     class Foo {

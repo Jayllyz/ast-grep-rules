@@ -19,3 +19,10 @@ invalid:
             return Runtime.getRuntime().exec(cmd);
         }
     }
+  - |
+    class A {
+        void f() throws Exception {
+            Runtime rt = Runtime.getRuntime();
+            rt.exec("ls");
+        }
+    }

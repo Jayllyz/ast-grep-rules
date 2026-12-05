@@ -17,4 +17,8 @@ rule:
     - has:
         field: arguments
         has:
-          kind: decimal_floating_point_literal
+          any:
+            - kind: decimal_floating_point_literal
+            - kind: unary_expression
+              has:
+                kind: decimal_floating_point_literal

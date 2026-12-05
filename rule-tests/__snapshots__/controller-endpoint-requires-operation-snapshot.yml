@@ -1,11 +1,263 @@
 id: controller-endpoint-requires-operation
 snapshots:
-  ? |
-    class FooController {
+  "@Controller\nclass C {\n    @GetMapping(\"/page\")\n    String page() { return \"page\"; }\n}\n":
+    labels:
+    - source: |-
+        @GetMapping("/page")
+            String page() { return "page"; }
+      style: primary
+      start: 26
+      end: 83
+    - source: GetMapping
+      style: secondary
+      start: 27
+      end: 37
+    - source: "@GetMapping(\"/page\")"
+      style: secondary
+      start: 26
+      end: 46
+    - source: "@GetMapping(\"/page\")"
+      style: secondary
+      start: 26
+      end: 46
+    - source: Controller
+      style: secondary
+      start: 1
+      end: 11
+    - source: "@Controller"
+      style: secondary
+      start: 0
+      end: 11
+    - source: "@Controller"
+      style: secondary
+      start: 0
+      end: 11
+    - source: |-
+        @Controller
+        class C {
+            @GetMapping("/page")
+            String page() { return "page"; }
+        }
+      style: secondary
+      start: 0
+      end: 85
+  "@RestController\nclass FooController {\n    @GetMapping(\"/x\")\n    public String get() { return \"x\"; }\n}\n":
+    labels:
+    - source: |-
         @GetMapping("/x")
-        public String get() { return "x"; }
-    }
-  : labels:
+            public String get() { return "x"; }
+      style: primary
+      start: 42
+      end: 99
+    - source: GetMapping
+      style: secondary
+      start: 43
+      end: 53
+    - source: "@GetMapping(\"/x\")"
+      style: secondary
+      start: 42
+      end: 59
+    - source: |-
+        @GetMapping("/x")
+            public
+      style: secondary
+      start: 42
+      end: 70
+    - source: RestController
+      style: secondary
+      start: 1
+      end: 15
+    - source: "@RestController"
+      style: secondary
+      start: 0
+      end: 15
+    - source: "@RestController"
+      style: secondary
+      start: 0
+      end: 15
+    - source: |-
+        @RestController
+        class FooController {
+            @GetMapping("/x")
+            public String get() { return "x"; }
+        }
+      style: secondary
+      start: 0
+      end: 101
+  "@RestController\nclass FooController {\n    @PostMapping\n    public String post() { return \"x\"; }\n}\n":
+    labels:
+    - source: |-
+        @PostMapping
+            public String post() { return "x"; }
+      style: primary
+      start: 42
+      end: 95
+    - source: PostMapping
+      style: secondary
+      start: 43
+      end: 54
+    - source: "@PostMapping"
+      style: secondary
+      start: 42
+      end: 54
+    - source: |-
+        @PostMapping
+            public
+      style: secondary
+      start: 42
+      end: 65
+    - source: RestController
+      style: secondary
+      start: 1
+      end: 15
+    - source: "@RestController"
+      style: secondary
+      start: 0
+      end: 15
+    - source: "@RestController"
+      style: secondary
+      start: 0
+      end: 15
+    - source: |-
+        @RestController
+        class FooController {
+            @PostMapping
+            public String post() { return "x"; }
+        }
+      style: secondary
+      start: 0
+      end: 97
+  "@RestController\nclass FooController {\n    @PutMapping(\"/{id}\")\n    public void put() {}\n}\n":
+    labels:
+    - source: |-
+        @PutMapping("/{id}")
+            public void put() {}
+      style: primary
+      start: 42
+      end: 87
+    - source: PutMapping
+      style: secondary
+      start: 43
+      end: 53
+    - source: "@PutMapping(\"/{id}\")"
+      style: secondary
+      start: 42
+      end: 62
+    - source: |-
+        @PutMapping("/{id}")
+            public
+      style: secondary
+      start: 42
+      end: 73
+    - source: RestController
+      style: secondary
+      start: 1
+      end: 15
+    - source: "@RestController"
+      style: secondary
+      start: 0
+      end: 15
+    - source: "@RestController"
+      style: secondary
+      start: 0
+      end: 15
+    - source: |-
+        @RestController
+        class FooController {
+            @PutMapping("/{id}")
+            public void put() {}
+        }
+      style: secondary
+      start: 0
+      end: 89
+  "@RestController\nclass FooController {\n    @RequestMapping(\"/legacy\")\n    public void legacy() {}\n}\n":
+    labels:
+    - source: |-
+        @RequestMapping("/legacy")
+            public void legacy() {}
+      style: primary
+      start: 42
+      end: 96
+    - source: RequestMapping
+      style: secondary
+      start: 43
+      end: 57
+    - source: "@RequestMapping(\"/legacy\")"
+      style: secondary
+      start: 42
+      end: 68
+    - source: |-
+        @RequestMapping("/legacy")
+            public
+      style: secondary
+      start: 42
+      end: 79
+    - source: RestController
+      style: secondary
+      start: 1
+      end: 15
+    - source: "@RestController"
+      style: secondary
+      start: 0
+      end: 15
+    - source: "@RestController"
+      style: secondary
+      start: 0
+      end: 15
+    - source: |-
+        @RestController
+        class FooController {
+            @RequestMapping("/legacy")
+            public void legacy() {}
+        }
+      style: secondary
+      start: 0
+      end: 98
+  "@RestController\nclass FooController {\n    @org.springframework.web.bind.annotation.GetMapping(\"/x\")\n    public String get() { return \"x\"; }\n}\n":
+    labels:
+    - source: |-
+        @org.springframework.web.bind.annotation.GetMapping("/x")
+            public String get() { return "x"; }
+      style: primary
+      start: 42
+      end: 139
+    - source: org.springframework.web.bind.annotation.GetMapping
+      style: secondary
+      start: 43
+      end: 93
+    - source: "@org.springframework.web.bind.annotation.GetMapping(\"/x\")"
+      style: secondary
+      start: 42
+      end: 99
+    - source: |-
+        @org.springframework.web.bind.annotation.GetMapping("/x")
+            public
+      style: secondary
+      start: 42
+      end: 110
+    - source: RestController
+      style: secondary
+      start: 1
+      end: 15
+    - source: "@RestController"
+      style: secondary
+      start: 0
+      end: 15
+    - source: "@RestController"
+      style: secondary
+      start: 0
+      end: 15
+    - source: |-
+        @RestController
+        class FooController {
+            @org.springframework.web.bind.annotation.GetMapping("/x")
+            public String get() { return "x"; }
+        }
+      style: secondary
+      start: 0
+      end: 141
+  "class FooController {\n    @GetMapping(\"/x\")\n    public String get() { return \"x\"; }\n}\n":
+    labels:
     - source: |-
         @GetMapping("/x")
             public String get() { return "x"; }
@@ -16,7 +268,7 @@ snapshots:
       style: secondary
       start: 27
       end: 37
-    - source: '@GetMapping("/x")'
+    - source: "@GetMapping(\"/x\")"
       style: secondary
       start: 26
       end: 43
@@ -26,12 +278,8 @@ snapshots:
       style: secondary
       start: 26
       end: 54
-  ? |
-    class FooController {
-        @PostMapping
-        public String post() { return "x"; }
-    }
-  : labels:
+  "class FooController {\n    @PostMapping\n    public String post() { return \"x\"; }\n}\n":
+    labels:
     - source: |-
         @PostMapping
             public String post() { return "x"; }
@@ -42,7 +290,7 @@ snapshots:
       style: secondary
       start: 27
       end: 38
-    - source: '@PostMapping'
+    - source: "@PostMapping"
       style: secondary
       start: 26
       end: 38
@@ -52,12 +300,8 @@ snapshots:
       style: secondary
       start: 26
       end: 49
-  ? |
-    class FooController {
-        @PutMapping("/{id}")
-        public void put() {}
-    }
-  : labels:
+  "class FooController {\n    @PutMapping(\"/{id}\")\n    public void put() {}\n}\n":
+    labels:
     - source: |-
         @PutMapping("/{id}")
             public void put() {}
@@ -68,7 +312,7 @@ snapshots:
       style: secondary
       start: 27
       end: 37
-    - source: '@PutMapping("/{id}")'
+    - source: "@PutMapping(\"/{id}\")"
       style: secondary
       start: 26
       end: 46
@@ -78,12 +322,8 @@ snapshots:
       style: secondary
       start: 26
       end: 57
-  ? |
-    class FooController {
-        @RequestMapping("/legacy")
-        public void legacy() {}
-    }
-  : labels:
+  "class FooController {\n    @RequestMapping(\"/legacy\")\n    public void legacy() {}\n}\n":
+    labels:
     - source: |-
         @RequestMapping("/legacy")
             public void legacy() {}
@@ -94,7 +334,7 @@ snapshots:
       style: secondary
       start: 27
       end: 41
-    - source: '@RequestMapping("/legacy")'
+    - source: "@RequestMapping(\"/legacy\")"
       style: secondary
       start: 26
       end: 52
@@ -104,12 +344,8 @@ snapshots:
       style: secondary
       start: 26
       end: 63
-  ? |
-    class FooController {
-        @org.springframework.web.bind.annotation.GetMapping("/x")
-        public String get() { return "x"; }
-    }
-  : labels:
+  "class FooController {\n    @org.springframework.web.bind.annotation.GetMapping(\"/x\")\n    public String get() { return \"x\"; }\n}\n":
+    labels:
     - source: |-
         @org.springframework.web.bind.annotation.GetMapping("/x")
             public String get() { return "x"; }
@@ -120,7 +356,7 @@ snapshots:
       style: secondary
       start: 27
       end: 77
-    - source: '@org.springframework.web.bind.annotation.GetMapping("/x")'
+    - source: "@org.springframework.web.bind.annotation.GetMapping(\"/x\")"
       style: secondary
       start: 26
       end: 83

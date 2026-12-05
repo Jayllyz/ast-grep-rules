@@ -1,23 +1,31 @@
 id: no-runtime-exec
 snapshots:
-  ? |
-    class Foo {
-        Process bar() throws IOException {
-            return Runtime.getRuntime().exec("ls -la");
-        }
-    }
-  : labels:
+  "class A {\n    void f() throws Exception {\n        Runtime rt = Runtime.getRuntime();\n        rt.exec(\"ls\");\n    }\n}\n":
+    labels:
+    - source: rt.exec("ls")
+      style: primary
+      start: 93
+      end: 106
+    - source: Runtime rt = Runtime.getRuntime();
+      style: secondary
+      start: 50
+      end: 84
+    - source: |-
+        void f() throws Exception {
+                Runtime rt = Runtime.getRuntime();
+                rt.exec("ls");
+            }
+      style: secondary
+      start: 14
+      end: 113
+  "class Foo {\n    Process bar() throws IOException {\n        return Runtime.getRuntime().exec(\"ls -la\");\n    }\n}\n":
+    labels:
     - source: Runtime.getRuntime().exec("ls -la")
       style: primary
       start: 66
       end: 101
-  ? |
-    class Foo {
-        Process bar(String cmd) throws IOException {
-            return Runtime.getRuntime().exec(cmd);
-        }
-    }
-  : labels:
+  "class Foo {\n    Process bar(String cmd) throws IOException {\n        return Runtime.getRuntime().exec(cmd);\n    }\n}\n":
+    labels:
     - source: Runtime.getRuntime().exec(cmd)
       style: primary
       start: 76

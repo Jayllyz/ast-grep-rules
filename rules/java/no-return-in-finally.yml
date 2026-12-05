@@ -21,4 +21,5 @@ rule:
           any:
             - kind: lambda_expression
             - kind: object_creation_expression
-          stopBy: end
+          stopBy:
+            kind: finally_clause

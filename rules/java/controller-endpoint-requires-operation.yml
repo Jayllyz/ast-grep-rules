@@ -19,6 +19,19 @@ rule:
           has:
             field: name
             regex: "(^|\\.)(Get|Post|Put|Delete|Patch|Request)Mapping$"
+    # Feign clients reuse the mapping annotations on interfaces.
+    - inside:
+        kind: class_declaration
+        stopBy: end
+        has:
+          kind: modifiers
+          has:
+            any:
+              - kind: marker_annotation
+              - kind: annotation
+            has:
+              field: name
+              regex: "(^|\\.)(RestController|Controller)$"
     - not:
         has:
           kind: modifiers
@@ -28,4 +41,4 @@ rule:
               - kind: annotation
             has:
               field: name
-              regex: "(^|\\.)(Operation|ApiOperation)$"
+              regex: "(^|\\.)(Operation|ApiOperation|Hidden)$"

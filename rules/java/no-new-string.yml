@@ -29,16 +29,13 @@ rule:
     - has:
         field: arguments
         kind: argument_list
-        all:
-          - has:
-              kind: string_literal
-          - not:
-              has:
-                any:
-                  - kind: identifier
-                  - kind: field_access
-                  - kind: method_invocation
-                  - kind: binary_expression
-                  - kind: array_access
-                  - kind: object_creation_expression
-                  - kind: array_creation_expression
+        # Only new String() and new String("literal") are redundant.
+        any:
+          - regex: "^\\(\\s*\\)$"
+          - all:
+              - has:
+                  kind: string_literal
+                  nthChild: 1
+              - not:
+                  has:
+                    nthChild: 2

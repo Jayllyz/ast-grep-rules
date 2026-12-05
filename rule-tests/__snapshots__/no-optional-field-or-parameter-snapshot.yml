@@ -1,10 +1,7 @@
 id: no-optional-field-or-parameter
 snapshots:
-  ? |
-    class Foo {
-        private Optional<String> name;
-    }
-  : fixed: |
+  "class Foo {\n    private Optional<String> name;\n}\n":
+    fixed: |
       class Foo {
           private String name;
       }
@@ -17,11 +14,8 @@ snapshots:
       style: secondary
       start: 16
       end: 46
-  ? |
-    class Foo {
-        void bar(Optional<String> name) {}
-    }
-  : fixed: |
+  "class Foo {\n    void bar(Optional<String> name) {}\n}\n":
+    fixed: |
       class Foo {
           void bar(String name) {}
       }
@@ -34,11 +28,8 @@ snapshots:
       style: secondary
       start: 25
       end: 46
-  ? |
-    class Foo {
-        void bar(String first, @Nullable Optional<String> name) {}
-    }
-  : fixed: |
+  "class Foo {\n    void bar(String first, @Nullable Optional<String> name) {}\n}\n":
+    fixed: |
       class Foo {
           void bar(String first, @Nullable String name) {}
       }
@@ -47,7 +38,7 @@ snapshots:
       style: primary
       start: 49
       end: 65
-    - source: '@Nullable Optional<String> name'
+    - source: "@Nullable Optional<String> name"
       style: secondary
       start: 39
       end: 70

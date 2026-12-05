@@ -17,6 +17,12 @@ valid:
         private void readObject(ObjectInputStream in) {
         }
     }
+  - |
+    class A {
+        JsonObject f(JsonReader reader) {
+            return reader.readObject();
+        }
+    }
 invalid:
   - |
     class Foo {

@@ -9,4 +9,12 @@ message: >-
 metadata:
   category: java
 rule:
-  pattern: Runtime.getRuntime().exec($$$ARGS)
+  any:
+    - pattern: Runtime.getRuntime().exec($$$ARGS)
+    - pattern: $RT.exec($$$ARGS)
+      inside:
+        kind: method_declaration
+        stopBy: end
+        has:
+          pattern: Runtime $RT = $INIT;
+          stopBy: end

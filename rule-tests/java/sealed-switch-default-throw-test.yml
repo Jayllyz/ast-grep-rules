@@ -66,3 +66,21 @@ invalid:
             };
         }
     }
+  - |
+    class X {
+        int f(S s) {
+            return switch (s) {
+                case A a -> 1;
+                default -> { throw new IllegalStateException(); }
+            };
+        }
+    }
+  - |
+    class X {
+        int f(S s) {
+            return switch (s) {
+                case P(int x) -> x;
+                default -> throw new IllegalStateException();
+            };
+        }
+    }

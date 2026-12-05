@@ -1,16 +1,7 @@
 id: sealed-switch-default-throw
 snapshots:
-  ? |
-    class Foo {
-        String handle(Shape shape) {
-            return switch (shape) {
-                case Circle c -> "circle";
-                case Square s -> "square";
-                default -> throw new IllegalStateException("Unexpected value");
-            };
-        }
-    }
-  : labels:
+  "class Foo {\n    String handle(Shape shape) {\n        return switch (shape) {\n            case Circle c -> \"circle\";\n            case Square s -> \"square\";\n            default -> throw new IllegalStateException(\"Unexpected value\");\n        };\n    }\n}\n":
+    labels:
     - source: default -> throw new IllegalStateException("Unexpected value");
       style: primary
       start: 167
@@ -56,16 +47,8 @@ snapshots:
       style: secondary
       start: 75
       end: 240
-  ? |
-    class Foo {
-        String handle(Shape shape) {
-            return switch (shape) {
-                case Circle c -> "circle";
-                default -> throw new AssertionError("Unexpected value");
-            };
-        }
-    }
-  : labels:
+  "class Foo {\n    String handle(Shape shape) {\n        return switch (shape) {\n            case Circle c -> \"circle\";\n            default -> throw new AssertionError(\"Unexpected value\");\n        };\n    }\n}\n":
+    labels:
     - source: default -> throw new AssertionError("Unexpected value");
       style: primary
       start: 128
@@ -110,16 +93,8 @@ snapshots:
       style: secondary
       start: 75
       end: 194
-  ? |
-    class Foo {
-        String handle(Shape shape) {
-            return switch (shape) {
-                case Circle c -> "circle";
-                default -> throw new UnsupportedOperationException("Unexpected value");
-            };
-        }
-    }
-  : labels:
+  "class Foo {\n    String handle(Shape shape) {\n        return switch (shape) {\n            case Circle c -> \"circle\";\n            default -> throw new UnsupportedOperationException(\"Unexpected value\");\n        };\n    }\n}\n":
+    labels:
     - source: default -> throw new UnsupportedOperationException("Unexpected value");
       style: primary
       start: 128
@@ -164,3 +139,95 @@ snapshots:
       style: secondary
       start: 75
       end: 209
+  "class X {\n    int f(S s) {\n        return switch (s) {\n            case A a -> 1;\n            default -> { throw new IllegalStateException(); }\n        };\n    }\n}\n":
+    labels:
+    - source: default -> { throw new IllegalStateException(); }
+      style: primary
+      start: 94
+      end: 143
+    - source: default
+      style: secondary
+      start: 94
+      end: 101
+    - source: IllegalStateException
+      style: secondary
+      start: 117
+      end: 138
+    - source: new IllegalStateException()
+      style: secondary
+      start: 113
+      end: 140
+    - source: throw new IllegalStateException();
+      style: secondary
+      start: 107
+      end: 141
+    - source: A a
+      style: secondary
+      start: 72
+      end: 75
+    - source: A a
+      style: secondary
+      start: 72
+      end: 75
+    - source: case A a
+      style: secondary
+      start: 67
+      end: 75
+    - source: case A a -> 1;
+      style: secondary
+      start: 67
+      end: 81
+    - source: |-
+        {
+                    case A a -> 1;
+                    default -> { throw new IllegalStateException(); }
+                }
+      style: secondary
+      start: 53
+      end: 153
+  "class X {\n    int f(S s) {\n        return switch (s) {\n            case P(int x) -> x;\n            default -> throw new IllegalStateException();\n        };\n    }\n}\n":
+    labels:
+    - source: default -> throw new IllegalStateException();
+      style: primary
+      start: 99
+      end: 144
+    - source: default
+      style: secondary
+      start: 99
+      end: 106
+    - source: IllegalStateException
+      style: secondary
+      start: 120
+      end: 141
+    - source: new IllegalStateException()
+      style: secondary
+      start: 116
+      end: 143
+    - source: throw new IllegalStateException();
+      style: secondary
+      start: 110
+      end: 144
+    - source: P(int x)
+      style: secondary
+      start: 72
+      end: 80
+    - source: P(int x)
+      style: secondary
+      start: 72
+      end: 80
+    - source: case P(int x)
+      style: secondary
+      start: 67
+      end: 80
+    - source: case P(int x) -> x;
+      style: secondary
+      start: 67
+      end: 86
+    - source: |-
+        {
+                    case P(int x) -> x;
+                    default -> throw new IllegalStateException();
+                }
+      style: secondary
+      start: 53
+      end: 154

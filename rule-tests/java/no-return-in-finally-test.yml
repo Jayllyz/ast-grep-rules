@@ -97,3 +97,15 @@ invalid:
             }
         }
     }
+  - |
+    class A {
+        Supplier<Integer> f() {
+            return () -> {
+                try {
+                    return 1;
+                } finally {
+                    return 2;
+                }
+            };
+        }
+    }

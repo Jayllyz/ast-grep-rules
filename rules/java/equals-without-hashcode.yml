@@ -29,6 +29,22 @@ rule:
           field: name
           regex: "^equals$"
         stopBy: end
+        all:
+          - not:
+              has:
+                kind: modifiers
+                regex: "\\bstatic\\b"
+          - has:
+              field: parameters
+              all:
+                - has:
+                    kind: formal_parameter
+                    has:
+                      field: type
+                      regex: "^(java\\.lang\\.)?Object$"
+                - not:
+                    has:
+                      nthChild: 2
     - not:
         has:
           kind: method_declaration

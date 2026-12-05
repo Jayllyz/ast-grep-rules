@@ -1,16 +1,29 @@
 id: no-return-in-finally
 snapshots:
-  ? |
-    class Foo {
-        int bar() {
-            try {
-                return compute();
-            } finally {
-                return -1;
-            }
-        }
-    }
-  : labels:
+  "class A {\n    Supplier<Integer> f() {\n        return () -> {\n            try {\n                return 1;\n            } finally {\n                return 2;\n            }\n        };\n    }\n}\n":
+    labels:
+    - source: |-
+        try {
+                        return 1;
+                    } finally {
+                        return 2;
+                    }
+      style: primary
+      start: 73
+      end: 168
+    - source: return 2;
+      style: secondary
+      start: 145
+      end: 154
+    - source: |-
+        finally {
+                        return 2;
+                    }
+      style: secondary
+      start: 119
+      end: 168
+  "class Foo {\n    int bar() {\n        try {\n            return compute();\n        } finally {\n            return -1;\n        }\n    }\n}\n":
+    labels:
     - source: |-
         try {
                     return compute();
@@ -31,19 +44,8 @@ snapshots:
       style: secondary
       start: 82
       end: 124
-  ? |
-    class Foo {
-        void bar() {
-            try {
-                compute();
-            } catch (Exception e) {
-                handle(e);
-            } finally {
-                throw new IllegalStateException(e);
-            }
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar() {\n        try {\n            compute();\n        } catch (Exception e) {\n            handle(e);\n        } finally {\n            throw new IllegalStateException(e);\n        }\n    }\n}\n":
+    labels:
     - source: |-
         try {
                     compute();
@@ -66,19 +68,8 @@ snapshots:
       style: secondary
       start: 131
       end: 198
-  ? |
-    class Foo {
-        void bar(boolean flag) {
-            try {
-                compute();
-            } finally {
-                if (flag) {
-                    return;
-                }
-            }
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(boolean flag) {\n        try {\n            compute();\n        } finally {\n            if (flag) {\n                return;\n            }\n        }\n    }\n}\n":
+    labels:
     - source: |-
         try {
                     compute();
@@ -103,21 +94,8 @@ snapshots:
       style: secondary
       start: 88
       end: 169
-  ? |
-    class Foo {
-        void bar(boolean flag) {
-            try {
-                compute();
-            } finally {
-                while (flag) {
-                    if (flag) {
-                        return;
-                    }
-                }
-            }
-        }
-    }
-  : labels:
+  "class Foo {\n    void bar(boolean flag) {\n        try {\n            compute();\n        } finally {\n            while (flag) {\n                if (flag) {\n                    return;\n                }\n            }\n        }\n    }\n}\n":
+    labels:
     - source: |-
         try {
                     compute();
