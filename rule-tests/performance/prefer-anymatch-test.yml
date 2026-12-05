@@ -1,0 +1,57 @@
+id: prefer-anymatch
+valid:
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            boolean x = list.stream().anyMatch(s -> s.isEmpty());
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            boolean x = list.stream().noneMatch(s -> s.isEmpty());
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            boolean x = list.stream().filter(s -> s.isEmpty()).count() > 5;
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            Optional<String> x = list.stream().filter(s -> s.isEmpty()).findFirst();
+        }
+    }
+invalid:
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            boolean x = list.stream().filter(s -> s.isEmpty()).findFirst().isPresent();
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            boolean x = list.stream().filter(s -> s.isEmpty()).findAny().isPresent();
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            boolean x = list.stream().filter(s -> s.isEmpty()).count() > 0;
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            boolean x = list.stream().filter(s -> s.isEmpty()).count() == 0;
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            boolean x = list.stream().filter(s -> s.isEmpty()).findFirst().isEmpty();
+        }
+    }
