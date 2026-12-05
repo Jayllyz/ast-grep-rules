@@ -1,0 +1,39 @@
+id: no-tolowercase-equals
+valid:
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            boolean x = a.equalsIgnoreCase(b);
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            String x = a.toLowerCase();
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            boolean x = a.equals(b);
+        }
+    }
+invalid:
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            boolean x = a.toLowerCase().equals(b);
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            boolean x = a.toUpperCase().equals(b.toUpperCase());
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            boolean x = a.toLowerCase(Locale.ROOT).equals("abc");
+        }
+    }

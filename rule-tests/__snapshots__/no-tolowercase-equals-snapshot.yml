@@ -1,0 +1,20 @@
+id: no-tolowercase-equals
+snapshots:
+  "class Foo {\n    void bar(List<String> list, String a, String b, Comparator<String> cmp) {\n        boolean x = a.toLowerCase().equals(b);\n    }\n}\n":
+    labels:
+    - source: a.toLowerCase().equals(b)
+      style: primary
+      start: 110
+      end: 135
+  "class Foo {\n    void bar(List<String> list, String a, String b, Comparator<String> cmp) {\n        boolean x = a.toLowerCase(Locale.ROOT).equals(\"abc\");\n    }\n}\n":
+    labels:
+    - source: a.toLowerCase(Locale.ROOT).equals("abc")
+      style: primary
+      start: 110
+      end: 150
+  "class Foo {\n    void bar(List<String> list, String a, String b, Comparator<String> cmp) {\n        boolean x = a.toUpperCase().equals(b.toUpperCase());\n    }\n}\n":
+    labels:
+    - source: a.toUpperCase().equals(b.toUpperCase())
+      style: primary
+      start: 110
+      end: 149
