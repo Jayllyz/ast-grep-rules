@@ -1,0 +1,13 @@
+id: no-tolowercase-equals
+language: java
+severity: hint
+message: >-
+  Lowercasing or uppercasing a string just to compare it allocates a new
+  string on every call. Use a.equalsIgnoreCase(b): no allocation, and it
+  does not depend on the default locale.
+metadata:
+  category: performance
+rule:
+  any:
+    - pattern: $A.toLowerCase($$$L).equals($B)
+    - pattern: $A.toUpperCase($$$L).equals($B)
