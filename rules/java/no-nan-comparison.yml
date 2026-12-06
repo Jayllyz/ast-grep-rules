@@ -1,0 +1,16 @@
+id: no-nan-comparison
+language: java
+severity: error
+message: >-
+  NaN is not equal to anything, itself included, so `== NaN` is always false
+  and `!= NaN` always true. Use `Double.isNaN(x)` or `Float.isNaN(x)`.
+metadata:
+  category: java
+rule:
+  kind: binary_expression
+  all:
+    - has:
+        field: operator
+        regex: ^[!=]=$
+    - has:
+        regex: ^(Double|Float)\.NaN$

@@ -1,0 +1,13 @@
+id: no-negated-compareto
+language: java
+severity: warning
+message: >-
+  compareTo and compare may return Integer.MIN_VALUE, which stays negative
+  when negated. Swap the operands or use `Comparator.reversed()` instead.
+metadata:
+  category: java
+rule:
+  kind: unary_expression
+  any:
+    - pattern: -$X.compareTo($$$)
+    - pattern: -$X.compare($$$)

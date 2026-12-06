@@ -1,0 +1,20 @@
+id: no-collection-modified-with-itself
+snapshots:
+  "class Foo {\n    boolean bar() { return this.items.containsAll(this.items); }\n}\n":
+    labels:
+    - source: this.items.containsAll(this.items)
+      style: primary
+      start: 39
+      end: 73
+  "class Foo {\n    void bar(List<String> a) { a.addAll(a); }\n}\n":
+    labels:
+    - source: a.addAll(a)
+      style: primary
+      start: 43
+      end: 54
+  "class Foo {\n    void bar(Set<String> s) { s.removeAll(s); }\n}\n":
+    labels:
+    - source: s.removeAll(s)
+      style: primary
+      start: 42
+      end: 56

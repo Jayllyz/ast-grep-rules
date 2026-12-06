@@ -1,0 +1,8 @@
+id: no-throw-null
+snapshots:
+  "class Foo {\n    void bar() { throw null; }\n}\n":
+    labels:
+    - source: throw null;
+      style: primary
+      start: 29
+      end: 40

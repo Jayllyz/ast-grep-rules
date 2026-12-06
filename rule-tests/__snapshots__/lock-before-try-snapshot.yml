@@ -1,0 +1,14 @@
+id: lock-before-try
+snapshots:
+  "class Foo {\n    void bar() {\n        lock.lock();\n        count++;\n        lock.unlock();\n    }\n}\n":
+    labels:
+    - source: lock.lock();
+      style: primary
+      start: 37
+      end: 49
+  "class Foo {\n    void bar() {\n        lock.lock();\n        count++;\n        try {\n            use();\n        } finally {\n            lock.unlock();\n        }\n    }\n}\n":
+    labels:
+    - source: lock.lock();
+      style: primary
+      start: 37
+      end: 49

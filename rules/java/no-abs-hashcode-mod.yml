@@ -1,0 +1,14 @@
+id: no-abs-hashcode-mod
+language: java
+severity: warning
+message: >-
+  `Math.abs` returns a negative result for Integer.MIN_VALUE, which
+  hashCode() and nextInt() can produce. Use `Math.floorMod(x, n)` or
+  `random.nextInt(n)` instead.
+metadata:
+  category: java
+rule:
+  any:
+    - pattern: Math.abs($X.hashCode())
+    - pattern: Math.abs($X.nextInt())
+    - pattern: Math.abs($X.nextLong())

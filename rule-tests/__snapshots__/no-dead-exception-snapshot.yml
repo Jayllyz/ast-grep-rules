@@ -1,0 +1,30 @@
+id: no-dead-exception
+snapshots:
+  "class Foo {\n    void bar() { new AssertionError(); }\n}\n":
+    labels:
+    - source: new AssertionError()
+      style: primary
+      start: 29
+      end: 49
+    - source: new AssertionError();
+      style: secondary
+      start: 29
+      end: 50
+    - source: AssertionError
+      style: secondary
+      start: 33
+      end: 47
+  "class Foo {\n    void bar(boolean ok) {\n        if (!ok) {\n            new IllegalStateException(\"bad\");\n        }\n    }\n}\n":
+    labels:
+    - source: new IllegalStateException("bad")
+      style: primary
+      start: 70
+      end: 102
+    - source: new IllegalStateException("bad");
+      style: secondary
+      start: 70
+      end: 103
+    - source: IllegalStateException
+      style: secondary
+      start: 74
+      end: 95

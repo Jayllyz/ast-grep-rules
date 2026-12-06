@@ -1,0 +1,15 @@
+id: no-dead-exception
+language: java
+severity: error
+message: >-
+  This exception is created but never thrown, so the error path does
+  nothing. Add the missing `throw`.
+metadata:
+  category: java
+rule:
+  kind: object_creation_expression
+  inside:
+    kind: expression_statement
+  has:
+    field: type
+    regex: (Exception|Error)$

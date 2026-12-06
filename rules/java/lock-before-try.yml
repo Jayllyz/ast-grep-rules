@@ -1,0 +1,18 @@
+id: lock-before-try
+language: java
+severity: warning
+message: >-
+  Call `lock()` directly before the `try` whose finally calls `unlock()`.
+  Any exception thrown in between leaves the lock held forever.
+metadata:
+  category: java
+rule:
+  pattern: $L.lock();
+  not:
+    precedes:
+      kind: try_statement
+      stopBy:
+        not:
+          any:
+            - kind: line_comment
+            - kind: block_comment

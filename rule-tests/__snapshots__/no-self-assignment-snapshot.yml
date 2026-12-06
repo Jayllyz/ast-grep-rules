@@ -1,0 +1,14 @@
+id: no-self-assignment
+snapshots:
+  "class Foo {\n    int x;\n    void set(int y) { this.x = this.x; }\n}\n":
+    labels:
+    - source: this.x = this.x
+      style: primary
+      start: 45
+      end: 60
+  "class Foo {\n    void bar(int count) { count = count; }\n}\n":
+    labels:
+    - source: count = count
+      style: primary
+      start: 38
+      end: 51

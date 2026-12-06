@@ -1,0 +1,11 @@
+id: no-throw-null
+valid:
+  - |
+    class Foo {
+        void bar() { throw new IllegalStateException(); }
+    }
+invalid:
+  - |
+    class Foo {
+        void bar() { throw null; }
+    }

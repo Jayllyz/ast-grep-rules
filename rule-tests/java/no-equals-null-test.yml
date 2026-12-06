@@ -1,0 +1,23 @@
+id: no-equals-null
+valid:
+  - |
+    class Foo {
+        boolean bar(String s) { return s == null; }
+    }
+  - |
+    class Foo {
+        boolean bar(String s, String t) { return s.equals(t); }
+    }
+  - |
+    class Foo {
+        boolean bar(String s) { return Objects.equals(s, null); }
+    }
+invalid:
+  - |
+    class Foo {
+        boolean bar(String s) { return s.equals(null); }
+    }
+  - |
+    class Foo {
+        boolean bar(Foo f) { return f.name().equals(null); }
+    }

@@ -1,0 +1,14 @@
+id: no-negated-compareto
+snapshots:
+  "class Foo {\n    int bar(Comparator<String> c, String a, String b) { return -c.compare(a, b); }\n}\n":
+    labels:
+    - source: -c.compare(a, b)
+      style: primary
+      start: 75
+      end: 91
+  "class Foo {\n    int bar(String a, String b) { return -a.compareTo(b); }\n}\n":
+    labels:
+    - source: -a.compareTo(b)
+      style: primary
+      start: 53
+      end: 68

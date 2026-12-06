@@ -1,0 +1,23 @@
+id: no-collection-modified-with-itself
+valid:
+  - |
+    class Foo {
+        void bar(List<String> a, List<String> b) { a.addAll(b); }
+    }
+  - |
+    class Foo {
+        void bar(List<String> a) { a.add(a.size()); }
+    }
+invalid:
+  - |
+    class Foo {
+        void bar(List<String> a) { a.addAll(a); }
+    }
+  - |
+    class Foo {
+        void bar(Set<String> s) { s.removeAll(s); }
+    }
+  - |
+    class Foo {
+        boolean bar() { return this.items.containsAll(this.items); }
+    }

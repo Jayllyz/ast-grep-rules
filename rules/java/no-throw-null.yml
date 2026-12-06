@@ -1,0 +1,10 @@
+id: no-throw-null
+language: java
+severity: error
+message: >-
+  `throw null` throws a NullPointerException with no message, hiding the
+  real error. Throw a specific exception instead.
+metadata:
+  category: java
+rule:
+  pattern: throw null;

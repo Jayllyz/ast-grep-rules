@@ -1,0 +1,21 @@
+id: no-self-assignment
+valid:
+  - |
+    class Foo {
+        int x;
+        void set(int x) { this.x = x; }
+    }
+  - |
+    class Foo {
+        void bar(int a, int b) { a = b; }
+    }
+invalid:
+  - |
+    class Foo {
+        void bar(int count) { count = count; }
+    }
+  - |
+    class Foo {
+        int x;
+        void set(int y) { this.x = this.x; }
+    }

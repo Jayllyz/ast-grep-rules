@@ -1,0 +1,30 @@
+id: no-nan-comparison
+snapshots:
+  "class Foo {\n    boolean bar(double d) { return d == Double.NaN; }\n}\n":
+    labels:
+    - source: d == Double.NaN
+      style: primary
+      start: 47
+      end: 62
+    - source: ==
+      style: secondary
+      start: 49
+      end: 51
+    - source: Double.NaN
+      style: secondary
+      start: 52
+      end: 62
+  "class Foo {\n    boolean bar(float f) { return Float.NaN != f; }\n}\n":
+    labels:
+    - source: Float.NaN != f
+      style: primary
+      start: 46
+      end: 60
+    - source: "!="
+      style: secondary
+      start: 56
+      end: 58
+    - source: Float.NaN
+      style: secondary
+      start: 46
+      end: 55

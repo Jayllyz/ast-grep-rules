@@ -1,0 +1,15 @@
+id: no-collection-modified-with-itself
+language: java
+severity: error
+message: >-
+  Passing a collection to its own bulk method is a bug: `addAll` may loop or
+  throw, `removeAll` clears it, and `retainAll` or `containsAll` do nothing.
+  Check which collection was meant.
+metadata:
+  category: java
+rule:
+  any:
+    - pattern: $C.addAll($C)
+    - pattern: $C.removeAll($C)
+    - pattern: $C.retainAll($C)
+    - pattern: $C.containsAll($C)
