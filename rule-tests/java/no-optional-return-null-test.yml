@@ -1,0 +1,42 @@
+id: no-optional-return-null
+valid:
+  - |
+    class Foo {
+        Optional<String> find() { return Optional.empty(); }
+    }
+  - |
+    class Foo {
+        String find() { return null; }
+    }
+  - |
+    class Foo {
+        Optional<Supplier<String>> find() {
+            return Optional.of(() -> { return null; });
+        }
+    }
+  - |
+    class Foo {
+        Optional<Callable<String>> find() {
+            return Optional.of(new Callable<String>() {
+                public String call() { return null; }
+            });
+        }
+    }
+invalid:
+  - |
+    class Foo {
+        Optional<String> find(boolean ok) {
+            if (!ok) {
+                return null;
+            }
+            return Optional.of("x");
+        }
+    }
+  - |
+    class Foo {
+        Boolean flag() { return null; }
+    }
+  - |
+    class Foo {
+        OptionalInt size() { return null; }
+    }

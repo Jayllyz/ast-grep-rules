@@ -1,0 +1,14 @@
+id: no-abs-hashcode-mod
+snapshots:
+  "class Foo {\n    int bar(Object o, int n) { return Math.abs(o.hashCode()) % n; }\n}\n":
+    labels:
+    - source: Math.abs(o.hashCode())
+      style: primary
+      start: 50
+      end: 72
+  "class Foo {\n    int bar(Random r) { return Math.abs(r.nextInt()); }\n}\n":
+    labels:
+    - source: Math.abs(r.nextInt())
+      style: primary
+      start: 43
+      end: 64

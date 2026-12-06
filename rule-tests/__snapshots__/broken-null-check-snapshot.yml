@@ -1,0 +1,80 @@
+id: broken-null-check
+snapshots:
+  "class Foo {\n    boolean bar(Foo f) {\n        return f.n != null || f.n.isEmpty();\n    }\n}\n":
+    labels:
+    - source: f.n != null || f.n.isEmpty()
+      style: primary
+      start: 52
+      end: 80
+    - source: f.n
+      style: secondary
+      start: 67
+      end: 70
+    - source: f.n.isEmpty()
+      style: secondary
+      start: 67
+      end: 80
+  "class Foo {\n    boolean bar(Node n) {\n        return n == null && n.value > 0;\n    }\n}\n":
+    labels:
+    - source: n == null && n.value > 0
+      style: primary
+      start: 53
+      end: 77
+    - source: "n"
+      style: secondary
+      start: 66
+      end: 67
+    - source: n.value
+      style: secondary
+      start: 66
+      end: 73
+    - source: n.value > 0
+      style: secondary
+      start: 66
+      end: 77
+  "class Foo {\n    boolean bar(String s) {\n        return null == s && s.length() > 0;\n    }\n}\n":
+    labels:
+    - source: null == s && s.length() > 0
+      style: primary
+      start: 55
+      end: 82
+    - source: s
+      style: secondary
+      start: 68
+      end: 69
+    - source: s.length()
+      style: secondary
+      start: 68
+      end: 78
+    - source: s.length() > 0
+      style: secondary
+      start: 68
+      end: 82
+  "class Foo {\n    boolean bar(String s) {\n        return s != null || s.isEmpty();\n    }\n}\n":
+    labels:
+    - source: s != null || s.isEmpty()
+      style: primary
+      start: 55
+      end: 79
+    - source: s
+      style: secondary
+      start: 68
+      end: 69
+    - source: s.isEmpty()
+      style: secondary
+      start: 68
+      end: 79
+  "class Foo {\n    boolean bar(String s) {\n        return s == null && s.isEmpty();\n    }\n}\n":
+    labels:
+    - source: s == null && s.isEmpty()
+      style: primary
+      start: 55
+      end: 79
+    - source: s
+      style: secondary
+      start: 68
+      end: 69
+    - source: s.isEmpty()
+      style: secondary
+      start: 68
+      end: 79

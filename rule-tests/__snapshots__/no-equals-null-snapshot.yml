@@ -1,0 +1,14 @@
+id: no-equals-null
+snapshots:
+  "class Foo {\n    boolean bar(Foo f) { return f.name().equals(null); }\n}\n":
+    labels:
+    - source: f.name().equals(null)
+      style: primary
+      start: 44
+      end: 65
+  "class Foo {\n    boolean bar(String s) { return s.equals(null); }\n}\n":
+    labels:
+    - source: s.equals(null)
+      style: primary
+      start: 47
+      end: 61

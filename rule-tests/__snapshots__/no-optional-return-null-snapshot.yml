@@ -1,0 +1,50 @@
+id: no-optional-return-null
+snapshots:
+  "class Foo {\n    Boolean flag() { return null; }\n}\n":
+    labels:
+    - source: return null;
+      style: primary
+      start: 33
+      end: 45
+    - source: Boolean
+      style: secondary
+      start: 16
+      end: 23
+    - source: Boolean flag() { return null; }
+      style: secondary
+      start: 16
+      end: 47
+  "class Foo {\n    Optional<String> find(boolean ok) {\n        if (!ok) {\n            return null;\n        }\n        return Optional.of(\"x\");\n    }\n}\n":
+    labels:
+    - source: return null;
+      style: primary
+      start: 83
+      end: 95
+    - source: Optional<String>
+      style: secondary
+      start: 16
+      end: 32
+    - source: |-
+        Optional<String> find(boolean ok) {
+                if (!ok) {
+                    return null;
+                }
+                return Optional.of("x");
+            }
+      style: secondary
+      start: 16
+      end: 144
+  "class Foo {\n    OptionalInt size() { return null; }\n}\n":
+    labels:
+    - source: return null;
+      style: primary
+      start: 37
+      end: 49
+    - source: OptionalInt
+      style: secondary
+      start: 16
+      end: 27
+    - source: OptionalInt size() { return null; }
+      style: secondary
+      start: 16
+      end: 51

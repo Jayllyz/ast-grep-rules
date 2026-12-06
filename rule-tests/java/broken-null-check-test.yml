@@ -1,0 +1,57 @@
+id: broken-null-check
+valid:
+  - |
+    class Foo {
+        boolean bar(String s) {
+            return s != null && s.isEmpty();
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(String s) {
+            return s == null || s.isEmpty();
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(String s, String t) {
+            return s == null && t.isEmpty();
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(Node n) {
+            return n == null && Node.count() > 0;
+        }
+    }
+invalid:
+  - |
+    class Foo {
+        boolean bar(String s) {
+            return s == null && s.isEmpty();
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(String s) {
+            return s != null || s.isEmpty();
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(String s) {
+            return null == s && s.length() > 0;
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(Node n) {
+            return n == null && n.value > 0;
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(Foo f) {
+            return f.n != null || f.n.isEmpty();
+        }
+    }

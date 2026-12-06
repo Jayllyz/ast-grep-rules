@@ -1,0 +1,10 @@
+id: no-self-assignment
+language: java
+severity: error
+message: >-
+  Assigning a variable to itself has no effect and usually hides a typo,
+  such as a missing `this.` or a wrong parameter name.
+metadata:
+  category: java
+rule:
+  pattern: $X = $X

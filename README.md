@@ -51,6 +51,17 @@ See [`rules/`](rules) for the full rule definitions, grouped into `jpa/`, `perfo
 - [`no-empty-catch-block`](rules/java/no-empty-catch-block.yml): no silently swallowed exceptions.
 - [`no-catch-throwable`](rules/java/no-catch-throwable.yml): don't catch `Throwable`/`Error`.
 - [`no-return-in-finally`](rules/java/no-return-in-finally.yml): no `return`/`throw` inside a `finally` block.
+- [`broken-null-check`](rules/java/broken-null-check.yml): no `x == null && x.m()` or `x != null || x.m()`, the dereference runs only when `x` is null.
+- [`no-self-assignment`](rules/java/no-self-assignment.yml): no `x = x`, usually a missing `this.` or wrong name.
+- [`no-equals-null`](rules/java/no-equals-null.yml): no `x.equals(null)`, use `x == null`.
+- [`no-nan-comparison`](rules/java/no-nan-comparison.yml): no `== Double.NaN`/`Float.NaN`, use `Double.isNaN(x)`.
+- [`no-throw-null`](rules/java/no-throw-null.yml): no `throw null`, throw a specific exception.
+- [`no-dead-exception`](rules/java/no-dead-exception.yml): no `new XException(...)` statement without `throw`.
+- [`no-collection-modified-with-itself`](rules/java/no-collection-modified-with-itself.yml): no `c.addAll(c)`/`removeAll(c)`/`retainAll(c)`/`containsAll(c)`.
+- [`no-negated-compareto`](rules/java/no-negated-compareto.yml): no `-a.compareTo(b)`, `Integer.MIN_VALUE` stays negative; swap operands.
+- [`no-abs-hashcode-mod`](rules/java/no-abs-hashcode-mod.yml): no `Math.abs(x.hashCode())`/`Math.abs(rnd.nextInt())`, use `Math.floorMod`.
+- [`no-optional-return-null`](rules/java/no-optional-return-null.yml): no `return null` from an `Optional`/`Boolean` method.
+- [`lock-before-try`](rules/java/lock-before-try.yml): `lock()` must be directly followed by the `try` that unlocks.
 - [`no-finalize-method`](rules/java/no-finalize-method.yml): no `Object.finalize()` overrides.
 - [`no-optional-get`](rules/java/no-optional-get.yml): no bare `Optional.get()`, prefer `orElseThrow()`/`orElse()`.
 - [`no-optional-field-or-parameter`](rules/java/no-optional-field-or-parameter.yml): `Optional` should only be used as a return type.

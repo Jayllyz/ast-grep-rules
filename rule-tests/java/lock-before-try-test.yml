@@ -1,0 +1,54 @@
+id: lock-before-try
+valid:
+  - |
+    class Foo {
+        void bar() {
+            lock.lock();
+            try {
+                count++;
+            } finally {
+                lock.unlock();
+            }
+        }
+    }
+  - |
+    class Foo {
+        void bar() {
+            if (lock.tryLock()) {
+                try { count++; } finally { lock.unlock(); }
+            }
+        }
+    }
+  - |
+    class Foo {
+        void bar() {
+            lock.lock();
+            // guarded section
+            try {
+                count++;
+            } finally {
+                lock.unlock();
+            }
+        }
+    }
+invalid:
+  - |
+    class Foo {
+        void bar() {
+            lock.lock();
+            count++;
+            try {
+                use();
+            } finally {
+                lock.unlock();
+            }
+        }
+    }
+  - |
+    class Foo {
+        void bar() {
+            lock.lock();
+            count++;
+            lock.unlock();
+        }
+    }

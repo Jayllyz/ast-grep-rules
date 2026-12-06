@@ -1,0 +1,31 @@
+id: broken-null-check
+language: java
+severity: error
+message: >-
+  Short-circuit evaluation reaches the right operand only when the value is
+  null, so dereferencing it there always throws NullPointerException.
+  Use `x != null && x.m()` or `x == null || x.m()` instead.
+metadata:
+  category: java
+rule:
+  all:
+    - any:
+        - pattern: $X == null && $R
+        - pattern: null == $X && $R
+        - pattern: $X != null || $R
+        - pattern: null != $X || $R
+    - has:
+        field: right
+        any:
+          - matches: dereference
+          - has:
+              matches: dereference
+              stopBy: end
+utils:
+  dereference:
+    any:
+      - kind: method_invocation
+      - kind: field_access
+    has:
+      field: object
+      pattern: $X

@@ -1,0 +1,31 @@
+id: no-dead-exception
+valid:
+  - |
+    class Foo {
+        void bar() { throw new IllegalStateException("bad"); }
+    }
+  - |
+    class Foo {
+        Exception bar() { return new IllegalStateException("bad"); }
+    }
+  - |
+    class Foo {
+        void bar() { Exception e = new RuntimeException(); log(e); }
+    }
+  - |
+    class Foo {
+        void bar() { new Worker(); }
+    }
+invalid:
+  - |
+    class Foo {
+        void bar(boolean ok) {
+            if (!ok) {
+                new IllegalStateException("bad");
+            }
+        }
+    }
+  - |
+    class Foo {
+        void bar() { new AssertionError(); }
+    }

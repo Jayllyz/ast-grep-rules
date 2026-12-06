@@ -1,0 +1,19 @@
+id: no-nan-comparison
+valid:
+  - |
+    class Foo {
+        boolean bar(double d) { return Double.isNaN(d); }
+    }
+  - |
+    class Foo {
+        boolean bar(double d) { return d == Double.MAX_VALUE; }
+    }
+invalid:
+  - |
+    class Foo {
+        boolean bar(double d) { return d == Double.NaN; }
+    }
+  - |
+    class Foo {
+        boolean bar(float f) { return Float.NaN != f; }
+    }

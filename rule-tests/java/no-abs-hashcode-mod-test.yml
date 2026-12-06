@@ -1,0 +1,23 @@
+id: no-abs-hashcode-mod
+valid:
+  - |
+    class Foo {
+        int bar(Object o, int n) { return Math.floorMod(o.hashCode(), n); }
+    }
+  - |
+    class Foo {
+        int bar(int x) { return Math.abs(x); }
+    }
+  - |
+    class Foo {
+        int bar(Random r) { return Math.abs(r.nextInt(10)); }
+    }
+invalid:
+  - |
+    class Foo {
+        int bar(Object o, int n) { return Math.abs(o.hashCode()) % n; }
+    }
+  - |
+    class Foo {
+        int bar(Random r) { return Math.abs(r.nextInt()); }
+    }

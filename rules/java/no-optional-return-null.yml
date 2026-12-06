@@ -1,0 +1,20 @@
+id: no-optional-return-null
+language: java
+severity: error
+message: >-
+  Returning null from a method declared as Optional or Boolean breaks
+  callers that do not expect null. Return `Optional.empty()` or a real
+  boolean.
+metadata:
+  category: java
+rule:
+  pattern: return null;
+  inside:
+    kind: method_declaration
+    has:
+      field: type
+      regex: ^(Optional(<.*>)?|OptionalInt|OptionalLong|OptionalDouble|Boolean)$
+    stopBy:
+      any:
+        - kind: method_declaration
+        - kind: lambda_expression

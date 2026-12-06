@@ -1,0 +1,10 @@
+id: no-equals-null
+language: java
+severity: error
+message: >-
+  `x.equals(null)` is always false for a correct equals, and throws
+  NullPointerException when x is null. Use `x == null`.
+metadata:
+  category: java
+rule:
+  pattern: $X.equals(null)

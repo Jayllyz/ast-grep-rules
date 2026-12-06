@@ -1,0 +1,19 @@
+id: no-negated-compareto
+valid:
+  - |
+    class Foo {
+        int bar(String a, String b) { return b.compareTo(a); }
+    }
+  - |
+    class Foo {
+        int bar(int a) { return -a; }
+    }
+invalid:
+  - |
+    class Foo {
+        int bar(String a, String b) { return -a.compareTo(b); }
+    }
+  - |
+    class Foo {
+        int bar(Comparator<String> c, String a, String b) { return -c.compare(a, b); }
+    }
