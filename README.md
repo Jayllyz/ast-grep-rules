@@ -37,6 +37,11 @@ See [`rules/`](rules) for the full rule definitions, grouped into `jpa/`, `perfo
 
 - [`collectors-tolist-to-stream-tolist`](rules/performance/collectors-tolist-to-stream-tolist.yml): use `Stream.toList()` instead of `.collect(Collectors.toList())`.
 - [`prefer-entryset-over-keyset`](rules/performance/prefer-entryset-over-keyset.yml): no `keySet()` + `get(key)`, iterate `entrySet()` instead.
+- [`no-containskey-then-get`](rules/performance/no-containskey-then-get.yml): no `containsKey(k)` then `get(k)`/`put(k, ...)` on the same map, use one `get` with a null check, `computeIfAbsent` or `putIfAbsent`.
+- [`prefer-anymatch`](rules/performance/prefer-anymatch.yml): use `anyMatch(p)`/`noneMatch(p)` instead of `filter(p).findFirst().isPresent()` or `filter(p).count() > 0`.
+- [`prefer-min-max-over-sorted`](rules/performance/prefer-min-max-over-sorted.yml): use `min(cmp)`/`max(cmp)` instead of `sorted(cmp).findFirst()`.
+- [`prefer-toarray-empty`](rules/performance/prefer-toarray-empty.yml): use `toArray(new T[0])` or `toArray(T[]::new)` instead of `toArray(new T[c.size()])`.
+- [`no-tolowercase-equals`](rules/performance/no-tolowercase-equals.yml): use `a.equalsIgnoreCase(b)` instead of `a.toLowerCase().equals(b)`.
 - [`no-string-matches`](rules/performance/no-string-matches.yml): no `String.matches`/`replaceAll`/`replaceFirst`/`split`, reuse a precompiled `Pattern`.
 - [`no-regex-compile-in-loop`](rules/performance/no-regex-compile-in-loop.yml): don't `Pattern.compile(...)` inside a loop, hoist it to a `static final` field.
 - [`no-simpledateformat-in-loop`](rules/performance/no-simpledateformat-in-loop.yml): don't build a `SimpleDateFormat` inside a loop, hoist it out.
@@ -71,7 +76,9 @@ See [`rules/`](rules) for the full rule definitions, grouped into `jpa/`, `perfo
 - [`no-raw-type-instantiation`](rules/java/no-raw-type-instantiation.yml): no raw `new ArrayList()`/`HashMap()`/etc.
 - [`no-boxed-type-constructor`](rules/java/no-boxed-type-constructor.yml): no `new Integer(...)`/`new Boolean(...)`/etc., use `valueOf()` or autoboxing.
 - [`no-new-string`](rules/java/no-new-string.yml): no `new String()`/`new String("literal")`, use the literal/argument directly.
+- [`no-string-reference-equality`](rules/java/no-string-reference-equality.yml): no `==`/`!=` against a string literal, use `"lit".equals(s)`, `Objects.equals(a, b)` or a `switch` on the string.
 - [`no-bigdecimal-double-constructor`](rules/java/no-bigdecimal-double-constructor.yml): no `new BigDecimal(double)`, use `valueOf` or the `String` ctor.
+- [`no-bigdecimal-equals`](rules/java/no-bigdecimal-equals.yml): no `equals` against a `BigDecimal` constant or new value (it compares scale), use `compareTo(...) == 0` or `signum() == 0`.
 - [`prefer-isempty`](rules/java/prefer-isempty.yml): use `isEmpty()` instead of `size()/length() == 0` or `equals("")`.
 - [`instanceof-pattern-variable`](rules/java/instanceof-pattern-variable.yml): use `if (x instanceof Foo f)` instead of a separate `instanceof` check plus cast.
 - [`sealed-switch-default-throw`](rules/java/sealed-switch-default-throw.yml): a pattern-matching `switch` with a throwing `default` usually means the type should be sealed.

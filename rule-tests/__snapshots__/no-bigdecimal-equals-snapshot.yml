@@ -1,0 +1,88 @@
+id: no-bigdecimal-equals
+snapshots:
+  "class Foo {\n    boolean bar(BigDecimal amount) {\n        return BigDecimal.ONE.equals(amount);\n    }\n}\n":
+    labels:
+    - source: BigDecimal.ONE.equals(amount)
+      style: primary
+      start: 64
+      end: 93
+    - source: BigDecimal.ONE
+      style: secondary
+      start: 64
+      end: 78
+    - source: equals
+      style: secondary
+      start: 79
+      end: 85
+  "class Foo {\n    boolean bar(BigDecimal amount) {\n        return amount.equals(BigDecimal.ZERO);\n    }\n}\n":
+    labels:
+    - source: amount.equals(BigDecimal.ZERO)
+      style: primary
+      start: 64
+      end: 94
+    - source: BigDecimal.ZERO
+      style: secondary
+      start: 78
+      end: 93
+    - source: BigDecimal.ZERO
+      style: secondary
+      start: 78
+      end: 93
+    - source: equals
+      style: secondary
+      start: 71
+      end: 77
+  "class Foo {\n    boolean bar(BigDecimal price) {\n        return Objects.equals(price, BigDecimal.TEN);\n    }\n}\n":
+    labels:
+    - source: Objects.equals(price, BigDecimal.TEN)
+      style: primary
+      start: 63
+      end: 100
+    - source: BigDecimal.TEN
+      style: secondary
+      start: 85
+      end: 99
+    - source: BigDecimal.TEN
+      style: secondary
+      start: 85
+      end: 99
+    - source: equals
+      style: secondary
+      start: 71
+      end: 77
+  "class Foo {\n    boolean bar(BigDecimal price) {\n        return price.equals(BigDecimal.valueOf(5));\n    }\n}\n":
+    labels:
+    - source: price.equals(BigDecimal.valueOf(5))
+      style: primary
+      start: 63
+      end: 98
+    - source: BigDecimal.valueOf(5)
+      style: secondary
+      start: 76
+      end: 97
+    - source: BigDecimal.valueOf(5)
+      style: secondary
+      start: 76
+      end: 97
+    - source: equals
+      style: secondary
+      start: 69
+      end: 75
+  "class Foo {\n    boolean bar(BigDecimal price) {\n        return price.equals(new BigDecimal(\"9.99\"));\n    }\n}\n":
+    labels:
+    - source: price.equals(new BigDecimal("9.99"))
+      style: primary
+      start: 63
+      end: 99
+    - source: new BigDecimal("9.99")
+      style: secondary
+      start: 76
+      end: 98
+    - source: new BigDecimal("9.99")
+      style: secondary
+      start: 76
+      end: 98
+    - source: equals
+      style: secondary
+      start: 69
+      end: 75

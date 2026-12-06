@@ -1,0 +1,25 @@
+id: no-containskey-then-get
+language: java
+severity: hint
+message: >-
+  containsKey(k) followed by get(k) or put(k, ...) on the same map does two
+  hash lookups, and on a ConcurrentHashMap the check-then-put is a race.
+  Use one get(k) with a null check (only if the map never stores null
+  values), computeIfAbsent(k, x -> create()) for lazy creation, or
+  putIfAbsent(k, v) for a cheap value. Keep computeIfAbsent lambdas short
+  and never modify the same map inside them.
+metadata:
+  category: performance
+rule:
+  kind: if_statement
+  all:
+    - has:
+        field: condition
+        stopBy: end
+        pattern: $M.containsKey($K)
+    - has:
+        field: consequence
+        stopBy: end
+        any:
+          - pattern: $M.get($K)
+          - pattern: $M.put($K, $$$)

@@ -1,0 +1,39 @@
+id: prefer-min-max-over-sorted
+valid:
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            Optional<String> x = list.stream().min(cmp);
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            List<String> x = list.stream().sorted().limit(3).toList();
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            List<String> x = list.stream().sorted(cmp).toList();
+        }
+    }
+invalid:
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            Optional<String> x = list.stream().sorted().findFirst();
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            Optional<String> x = list.stream().sorted(cmp).findFirst();
+        }
+    }
+  - |
+    class Foo {
+        void bar(List<String> list, String a, String b, Comparator<String> cmp) {
+            Optional<String> x = list.stream().sorted(Comparator.reverseOrder()).findAny();
+        }
+    }

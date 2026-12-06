@@ -1,0 +1,39 @@
+id: no-string-reference-equality
+valid:
+  - |
+    class Foo {
+        boolean bar(String s) {
+            return "ACTIVE".equals(s);
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(String s) {
+            return s == null;
+        }
+    }
+  - |
+    class Foo {
+        String bar(String s) {
+            return s + "suffix";
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(int a, int b) {
+            return a == b;
+        }
+    }
+invalid:
+  - |
+    class Foo {
+        boolean bar(String status) {
+            return status == "ACTIVE";
+        }
+    }
+  - |
+    class Foo {
+        boolean bar(String input) {
+            return "x" != input;
+        }
+    }
